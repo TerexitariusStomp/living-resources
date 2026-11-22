@@ -1,0 +1,79 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+# Procurement pipeline — bids, prizes, and set-aside lanes
+
+Revenue not debt: contracts are the cleanest money in the whole map.
+This file tracks live opportunities, the standing saved-search setup,
+and bid artifacts. Status key matches FUNDING.md.
+
+## Live / triaged opportunities
+
+| Notice | Agency | Due | Est. | Verdict |
+|---|---|---|---|---|
+| **PF260495TC — 96 Songmeter Mini (or equiv)** | WA WDFW | **Dec 8, 2026** | ~$51k + 1yr IDIQ tail | **Biddable** — or-equivalent; needs photoable unit + 3 deviations (below) |
+| 140FF027Q0090 — chickadee acoustic analysis | US FWS | Dec 4, 2026 | services | Marginal — needs bioacoustics partner (spec asks wildlife-biologist skills) |
+| 1240BD27Q0008 — 523 mini recorders | USDA FS | closed Nov 16 | — | Recurs ~2×/yr → next ~mid-2027, v2 target |
+| Space Force EM RFI (FA8810-26-RFI-EM) | USSF/SYD 810 | closed Feb 2026 | — | Program continues → watch for solicitation |
+| VEDDER/DING USA — low-SWaP sensing | dual-use | cohort 1 closed | — | Watch cohort 2 |
+| IID Salton Sea station O&M (SRFP-532 class) | IID | recurs | — | Register PlanetBids now |
+| DC DOEE FY27 acoustic transmitters | DC DOEE | FY27 forecast | — | Forecast lane |
+| MSU2026116 water network | Miss. State | Dec 9 | ~$200k+ | Integrator scope — sub-pitch only |
+| USM ocean buoys | USM | Dec 3 | — | Needs 3-yr references → 2028+ |
+| CPW GPS ear tags | CO CPW | Dec 11 | — | Excluded: attach-to-animal |
+
+## WDFW PF260495TC — bid decision package
+
+Spec matrix outcome: meets ~95% of lines. **Deviations to file
+("Describe Fully If Not As Specified"):**
+
+1. Runtime: *"~150h continuous on 8×AA; 530h+ recorded audio across
+   ~90-day duty-cycled deployment; unlimited on integrated 2W solar +
+   Li-ion — no battery service trips."*
+2. GPS: onboard UC6580/L76K fix stored to file metadata (GUANO) —
+   exceeds phone-set location.
+3. Config: BLE-serial config + SD `aru.json` file (vs vendor phone app).
+4. Warranty: 2-yr advance-replacement offered.
+
+**Draft question for coordinator (send before Dec 1 to
+tina.carollo@dfw.wa.gov):**
+> Will WDFW consider an equivalent recorder meeting the acoustic
+> specifications (16-bit PCM .wav, omni built-in mic, programmable
+> schedules, SDXC, IP67) with documented deviations on battery runtime
+> (duty-cycled/solar power architecture), location method (onboard GNSS
+> fix vs phone-set), and configuration interface (BLE/SD-file vs
+> companion app)?
+
+**Process requirements:** WEBS registration · Statewide Vendor Payment ·
+WA UBI · completed 9-page form · literature + photo (real unit, not
+render) · FOB destination freight in price · quote firm 60 days.
+
+## Standing setup (week 1 actions)
+
+- **SAM.gov saved searches:** PSC 5835; NAICS 334310, 334513, 334220;
+  keywords: "acoustic recorder", "bio-acoustic", "autonomous recording
+  unit", "air quality sensor", "environmental monitoring", "hydrophone"
+  → email alerts on
+- **State portals:** WA WEBS · CA Cal eProcure · IID PlanetBids ·
+  CO BidNet (VSS) · TX SmartBuy/ESBD
+- **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
+  per-agency pages (NOAA, DOI, USDA, EPA)
+- **Teaming:** identify primes on turnkey awards; pitch node as
+  acoustic/telemetry layer — 13 CFR 125.11 makes sub performance count
+  as our past performance
+
+## Two-device bid platform
+
+`hardware/V2.md` — Land (all land bids) + Water (underwater/water-
+quality) cover every found procurement class. Loaded cost ~$99–110;
+bid $250 target / $150 floor vs incumbent $499–599. The product files:
+- `firmware/node/wavaru.py` — GUANO+WAV ARU mode (the "Kaleidoscope-
+  compatible" deliverable)
+- `tools/bench/power_profile.py` — measured runtime → datasheet
+
+## Bid rules
+
+1. Never quote BOM as price — loaded cost + margin only.
+2. Every "as specified" claim must trace to a measured number or a
+   verified part rating.
+3. Sub-first for past performance; prime only what we can provably ship.
+4. No animal-attached products — the minimum-disruption rule outranks
+   revenue.

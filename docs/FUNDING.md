@@ -81,6 +81,18 @@ routine if an equity raise requires it.
 | Canadian Space Agency AO | up to $250k | Periodic | watching | Needs Canadian partner — consortium option |
 | DePIN-native funds (EV3, Borderless) | varies | Rolling | outreach drafted — no founder channel found | The network is literally DePIN-shaped. EV3 pitches require a mutual connection (no form); Borderless public form is LP inquiry, not founder pitch — direct email hello@borderlesscapital.io is the honest channel. Draft: `docs/funding/applications/depin-pitch.md` |
 
+## Lane F — government procurement (revenue, not debt)
+
+Full pipeline + bid artifacts: **`docs/funding/procurement.md`**
+
+| Opportunity | Amount | Timing | Status | Next action |
+|---|---|---|---|---|
+| WDFW PF260495TC — 96 acoustic recorders | ~$51k + 1yr IDIQ | due **Dec 8, 2026** | **BIDDABLE** | deviation question to coordinator before Dec 1; WEBS + Statewide Vendor reg; needs photoable unit |
+| Recurring federal recorder buys (FS/USGS/Navy/FWS) | $50–500k | ~2×/yr, next ~mid-2027 | watching | the v2 platform's target cycle — spec-beating datasheet |
+| FWS chickadee acoustic analysis | services | due Dec 4, 2026 | marginal | needs bioacoustics partner |
+| IID Salton Sea station O&M | — | recurs | watching | PlanetBids vendor registration |
+| usa.gov/challenges prizes | varies | rolling | watching | Challenge.gov sunset Mar 2026 — agency pages now |
+
 ## Staging
 
 ```

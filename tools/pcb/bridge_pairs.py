@@ -95,8 +95,8 @@ for fp in board.GetFootprints():
         cx, cy = pos.x / MM, pos.y / MM
         nc = p.GetNetCode()
         layers = set()
-        for ly in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu,
-                   pcbnew.B_Cu):
+        for ly in (pcbnew.F_Cu,
+                                       pcbnew.B_Cu):
             if p.IsOnLayer(ly):
                 layers.add(ly)
         if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH or \

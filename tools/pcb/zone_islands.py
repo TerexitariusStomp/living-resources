@@ -18,7 +18,7 @@ import pcbnew
 
 PCB = sys.argv[1]
 TW = 0.25
-CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 BUCK = 1.0
 
 board = pcbnew.LoadBoard(PCB)

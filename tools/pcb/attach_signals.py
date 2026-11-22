@@ -7,7 +7,7 @@ pads that the stitch router + plane pass left behind. Usage:
 import sys, heapq, pcbnew
 
 PCB = sys.argv[1]
-CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 GS = 0.3                 # raster pitch, mm
 CLR = 0.22               # clearance vs foreign copper, mm
 TW2 = 0.125              # half-width of the tracks we emit, mm

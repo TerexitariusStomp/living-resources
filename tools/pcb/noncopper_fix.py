@@ -19,7 +19,7 @@ import pcbnew
 PCB, DRC = sys.argv[1], sys.argv[2]
 board = pcbnew.LoadBoard(PCB)
 drc = json.load(open(DRC))
-CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 MIN_DRILL = 300000
 
 tracks_by_uuid = {t.m_Uuid.AsString(): t for t in board.GetTracks()}

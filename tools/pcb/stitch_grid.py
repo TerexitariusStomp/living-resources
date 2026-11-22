@@ -20,7 +20,7 @@ TW = 0.25
 CLR = 0.2
 VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_MARG = VIA_D / 2 + CLR + 0.02
-CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 BUCK = 1.0
 
 board = pcbnew.LoadBoard(PCB)

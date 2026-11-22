@@ -57,8 +57,8 @@ def junctions(item, pointmap, padpts, bodymap, nc):
                     if ot is item:
                         continue
                     try:
-                        sx1, sy1 = ot.GetStart().x / 1e6, ot.GetStart().y / 1e6
-                        sx2, sy2 = ot.GetEnd().x / 1e6, ot.GetEnd().y / 1e6
+                        sx1, sy1 = ot.GetStartX() / 1e6, ot.GetStartY() / 1e6
+                        sx2, sy2 = ot.GetEndX() / 1e6, ot.GetEndY() / 1e6
                         dx, dy = sx2 - sx1, sy2 - sy1
                         L2 = dx * dx + dy * dy
                         tt = 0 if L2 == 0 else max(0, min(
@@ -66,8 +66,11 @@ def junctions(item, pointmap, padpts, bodymap, nc):
                         dd = math.hypot(x - (sx1 + dx * tt),
                                         y - (sy1 + dy * tt))
                     except Exception:
-                        px, py = ot.GetPosition().x / 1e6, \
-                            ot.GetPosition().y / 1e6
+                        try:
+                            px, py = ot.GetPosition().x / 1e6, \
+                                ot.GetPosition().y / 1e6
+                        except Exception:
+                            px, py = ot.GetX() / 1e6, ot.GetY() / 1e6
                         dd = math.hypot(x - px, y - py)
                     if dd < 0.2:
                         n += 1
@@ -81,10 +84,13 @@ def junctions(item, pointmap, padpts, bodymap, nc):
 
 def endpoints(item):
     try:
-        return [(item.GetStart().x / 1e6, item.GetStart().y / 1e6),
-                (item.GetEnd().x / 1e6, item.GetEnd().y / 1e6)]
+        return [(item.GetStartX() / 1e6, item.GetStartY() / 1e6),
+                (item.GetEndX() / 1e6, item.GetEndY() / 1e6)]
     except Exception:
-        return [(item.GetPosition().x / 1e6, item.GetPosition().y / 1e6)]
+        try:
+            return [(item.GetPosition().x / 1e6, item.GetPosition().y / 1e6)]
+        except Exception:
+            return [(item.GetX() / 1e6, item.GetY() / 1e6)]
 
 
 def length(item):
@@ -110,6 +116,15 @@ for rnd in range(ROUNDS):
     print('round', rnd, ':', len(viol), 'violations,',
           len(pairs), 'item pairs')
     board = pcbnew.LoadBoard(PCB)
+    for _try in range(4):
+        if hasattr(board, 'GetTracks'):
+            break
+        import time; time.sleep(0.3)
+        board = pcbnew.LoadBoard(PCB)
+    else:
+        print('LoadBoard flake: retrying via fresh process')
+        subprocess.run([sys.executable, __file__, PCB])
+        sys.exit(0)
     by_uuid = {}
     for t in board.GetTracks():
         by_uuid[t.m_Uuid.AsString()] = t
@@ -128,14 +143,17 @@ for rnd in range(ROUNDS):
     for t in by_uuid.values():
         nc2 = t.GetNetCode()
         try:
-            x1, y1 = t.GetStart().x / 1e6, t.GetStart().y / 1e6
-            x2, y2 = t.GetEnd().x / 1e6, t.GetEnd().y / 1e6
+            x1, y1 = t.GetStartX() / 1e6, t.GetStartY() / 1e6
+            x2, y2 = t.GetEndX() / 1e6, t.GetEndY() / 1e6
             pts = [(x1, y1), (x2, y2)]
             n = max(1, int(math.hypot(x2 - x1, y2 - y1)))
             pts += [(x1 + (x2 - x1) * s / n, y1 + (y2 - y1) * s / n)
                     for s in range(1, n)]
         except Exception:
-            pts = [(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6)]
+            try:
+                pts = [(t.GetPosition().x / 1e6, t.GetPosition().y / 1e6)]
+            except Exception:
+                pts = [(t.GetX() / 1e6, t.GetY() / 1e6)]
         for x, y in pts:
             bodymap[(nc2, int(x // 1.0), int(y // 1.0))].append(t)
     # score each item: how many violations it participates in
