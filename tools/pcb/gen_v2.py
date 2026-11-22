@@ -34,6 +34,15 @@ BOARD_W, BOARD_H = 100.0, 100.0
 
 board = pcbnew.NewBoard(os.path.abspath(OUT))
 board.GetDesignSettings().m_SolderMaskMinWidth = pcbnew.FromMM(0)
+# FreeRouting emits 0.2 mm tracks / ~0.15 mm clearance — legal at
+# JLC/Fusion class; design rules must accept them before DSN export.
+_ds = board.GetDesignSettings()
+try:
+    _ds.m_TrackMinWidth = pcbnew.FromMM(0.15)
+    _ds.m_MinClearance = pcbnew.FromMM(0.15)
+except Exception:
+    pass
+del _ds
 
 # ---------------------------------------------------------------- nets
 NET_NAMES = [
@@ -199,8 +208,9 @@ place("Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm", "U3", "SGM721",
                           "3": "MIC2_PRE", "4": "LP_ADC_MIC2",
                           "5": "GND", "6": "MIC_EN", "7": "+3V3",
                           "8": "GND"})
-aux_pads = [(1, 0, -2.0, 1.5, 2.0), (2, 0, 0, 1.5, 2.0),
-            (3, 0, 2.0, 1.5, 2.0)]
+# 2.0 mm pitch, 1.4 mm pad height -> 0.6 mm gap (was 2.0 -> touching)
+aux_pads = [(1, 0, -2.0, 1.5, 1.4), (2, 0, 0, 1.5, 1.4),
+            (3, 0, 2.0, 1.5, 1.4)]
 module_fp("J_AUX", "AUX-3.5mm", (8, 68), aux_pads)
 module_net("J_AUX", {"1": "MIC2_PRE", "2": "AUX_DET", "3": "GND"})
 
@@ -314,7 +324,9 @@ place(HDR, "PinHeader_1x05_P2.54mm_Vertical", "MPM1", "SPS30-HDR",
 # ============================== power section =======================
 # USB-C -> polyfuse+TVS -> BQ24074 IN; OUT=VSYS, BAT=sled; diode-OR
 # (VSYS, VBAT_RAW, HARV) -> VIN -> TPS630252 -> +3V3.
-place("Connector_USB.pretty", "USB_C_Receptacle_Amphenol_12401548E4-2A",
+# HRO 16-pin mid-mount: SMD signal pads (no PTH B-row to collide),
+# JLC-stock class. Same A/B pad naming as the Amphenol part.
+place("Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
       "J_USB", "USB-C", (50, 92),
       pin_nets={"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
                 "A4": "USB_5V", "B4": "USB_5V", "A9": "USB_5V",
@@ -417,23 +429,30 @@ NEWPOS = {
     "C3": (41, 43), "C4": (59, 43), "C5": (59, 53), "C6": (41, 53),
     "J_SD1": (64, 80),
     "MIC1": (8, 30), "U3": (15, 35), "J_AUX": (8, 42),
-    "U7": (15, 50), "C_A1": (11, 46), "R_B1": (11, 48), "R_B2": (22, 50),
-    "J_HEADS": (8, 64), "PIR1": (8, 22), "J_SWD": (60, 28),
+    # hydro AFE row: C_A1/R_B1 clear U7's courtyard (was colliding)
+    "U7": (15, 50), "C_A1": (11, 42.5), "R_B1": (9, 48), "R_B2": (22, 50),
+    # PIR1 clears MIC1; FID3 clears J_HEADS
+    "J_HEADS": (8, 64), "PIR1": (8, 19), "J_SWD": (60, 28),
     "MENV1": (70, 38), "MLUX1": (78, 38), "MC4D1": (74, 50),
     "R6": (82, 46), "R7": (82, 49),
     "MLOR1": (84, 14), "J_ANT": (97.5, 14), "MGPS1": (48, 74),
-    "U4": (66, 64), "MS31": (80, 72), "Q1": (70, 66),
-    "J_EMIT": (70, 74), "MPM1": (94, 78),
-    "J_USB": (16, 92), "R_CC": (22, 88), "F1": (26, 93), "D3": (30, 96),
+    # Q1/J_EMIT pulled west of the SD socket + XIAO courtyard
+    "U4": (66, 64), "MS31": (82, 72), "Q1": (60, 68),
+    "J_EMIT": (40, 72), "MPM1": (94, 70),
+    "J_USB": (16, 92), "R_CC": (26, 89), "F1": (26, 93), "D3": (30, 96),
     "U5": (38, 88), "R_ISET": (34, 84), "R_ILIM": (34, 91),
     "R_ITERM": (43, 84), "C_TMR": (43, 91), "C_VSYS": (44, 94),
-    "C_BAT": (30, 84), "J_BAT1": (8, 84), "R_NTC": (12, 78),
-    "J_HARV": (20, 76), "D_HARV": (20, 82),
+    "C_BAT": (30, 84), "J_BAT1": (8, 84), "R_NTC": (14, 82),
+    # D_HARV drops below J_HARV's courtyard
+    "J_HARV": (20, 76), "D_HARV": (20, 84),
     "D_OR": (52, 84), "D_OR2": (52, 90),
-    "U6": (62, 88), "L1": (58, 93), "C_IN": (68, 84), "C_OUT": (68, 93),
-    "U8": (78, 86), "L2": (76, 92), "D_BST": (82, 82),
+    # U6/L1 drop below J_SD1's courtyard; C_IN east of it
+    "U6": (62, 91), "L1": (56, 94), "C_IN": (73, 88), "C_OUT": (68, 93),
+    "U8": (78, 86), "L2": (76, 92), "D_BST": (84, 79),
     "R_FB1": (86, 90), "R_FB2": (86, 95), "C_BST": (82, 92),
-    "J_5V": (94, 88), "R2": (52, 30), "LED1": (56, 30),
+    # J_5V clears H4 + MPM1
+    "J_5V": (90, 87), "R2": (52, 30), "LED1": (56, 30),
+    "C2": (36, 46), "C3": (40.5, 46.5), "FID2": (86, 8), "FID3": (16, 78),
 }
 for _ref, _pos in NEWPOS.items():
     FPS[_ref].SetPosition(VECTOR2I_MM(*_pos))
@@ -502,15 +521,21 @@ def chain(pads, netname, width=TRACK):
 for _ref in FPS:
     rec_center(_ref)
 
-# -- GND: zone on BOTH copper layers — SMD pads connect by thermal
-# relief on F.Cu, PTH/stitching vias carry B.Cu. No per-pad stubs (they
-# collide with fine-pitch neighbours).
-for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+# -- pours: GND on both layers; +3V3 second pour on B.Cu at lower
+# priority so PTH/SMD +3V3 pads attach through the plane, not stubs.
+for layer, netname, prio in ((pcbnew.F_Cu, "GND", 0),
+                             (pcbnew.B_Cu, "GND", 0),
+                             (pcbnew.B_Cu, "+3V3", 1)):
     zone = pcbnew.ZONE(board)
     zone.SetLayer(layer)
-    zone.SetNet(net("GND"))
+    zone.SetNet(net(netname))
+    try:
+        zone.SetAssignedPriority(prio)
+    except AttributeError:
+        pass
     zone.SetMinThickness(pcbnew.FromMM(0.15))
     try:
+        zone.SetLocalClearance(pcbnew.FromMM(0.6))
         zone.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     except AttributeError:
         pass
@@ -521,27 +546,61 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         zone.Outline().Append(VECTOR2I_MM(px, py))
     board.Add(zone)
 
-# GND stubs for pads the zone can't reach (bottom-pad SMD, castellated
-# module edges): outward-axis stub -> via into B.Cu plane.
+# plane stubs for pads the zones can't reach (bottom-pad SMD,
+# castellated module edges): outward-axis stub -> via into B.Cu pour.
+# GND and +3V3 only — signal stubs belong to the router. Skip a stub
+# when its via would land on a foreign pad or crowd another stub via.
+import math as _m
+_PADS = []
+for _ref in FPS:
+    for _p in FPS[_ref].Pads():
+        _pos = _p.GetPosition()
+        _nm = _p.GetNet().GetNetname() if _p.GetNet() else ""
+        _PADS.append((pcbnew.ToMM(_pos.x), pcbnew.ToMM(_pos.y), _nm))
+_VIAS = []
+
+
+def _stub_ok(vp, nm, gp=None):
+    for px, py, pnm in _PADS:
+        if pnm and pnm != nm:
+            if _m.hypot(vp[0] - px, vp[1] - py) < 1.0:
+                return False
+            if gp is not None:
+                # sample the stub corridor for foreign pads it clips
+                for t in (0.35, 0.65):
+                    mx = gp[0] + (vp[0] - gp[0]) * t
+                    my = gp[1] + (vp[1] - gp[1]) * t
+                    if _m.hypot(mx - px, my - py) < 0.75:
+                        return False
+    for vx, vy, vnm in _VIAS:
+        if _m.hypot(vp[0] - vx, vp[1] - vy) < (0.8 if vnm == nm else 1.1):
+            return False
+    return True
+
+
 for ref in FPS:
     for p in FPS[ref].Pads():
-        if p.GetNet() and p.GetNet().GetNetname() == "GND" and \
-                p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+        if p.GetNet() and p.GetNet().GetNetname() in ("GND", "+3V3") \
+                and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
             pos = p.GetPosition()
             gp = (pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y))
-            vp = stub_out(gp, 2.0)
-            if not (2 < vp[0] < 98 and 2 < vp[1] < 98):
+            nm = p.GetNet().GetNetname()
+            vp = stub_out(gp, 1.4)
+            if not (2 < vp[0] < 98 and 2 < vp[1] < 98) \
+                    or not _stub_ok(vp, nm, gp):
                 continue
-            seg([gp, vp], pcbnew.F_Cu, TRACK, "GND")
-            via(vp, "GND")
+            seg([gp, vp], pcbnew.F_Cu, 0.25, nm)
+            via(vp, nm, w=0.6, drill=0.3)
+            _VIAS.append((vp[0], vp[1], nm))
 
-# plane stitching vias — dense enough that stub vias always land in a
-# filled pocket (tracks severing the plane were leaving islands)
+# plane stitching vias — same foreign-pad/co-located guard as stubs
 for pos in [(25, 25), (60, 62), (35, 60), (70, 75), (88, 34), (20, 80),
             (50, 75), (90, 50), (57, 57), (45, 50), (55, 55), (30, 55),
             (65, 48), (50, 60), (40, 46), (65, 68), (25, 62), (72, 42),
             (42, 60), (58, 46), (35, 50), (48, 68)]:
-    via(pos, "GND")
+    if _stub_ok(pos, "GND"):
+        via(pos, "GND")
+        _VIAS.append((pos[0], pos[1], "GND"))
 
 # fill zones so DRC sees GND connectivity
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
