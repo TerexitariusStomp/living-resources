@@ -92,7 +92,7 @@ Full pipeline + bid artifacts: **`docs/funding/procurement.md`**
 | WDFW PF260495TC — 96 acoustic recorders | $51k + 1yr IDIQ | due **Dec 8, 2026** | **BIDDABLE** | WEBS registered + IFB pulled; quote drafted (`forms/PF260495TC-quote-draft.md`); SWV DocuSign awaiting signature; needs Tina's answers + photoable unit |
 | Recurring federal recorder buys (FS/USGS/Navy/FWS) | $50–500k | ~2×/yr, next ~mid-2027 | watching | the v2 platform's target cycle — spec-beating datasheet |
 | FWS chickadee acoustic analysis | services | due Dec 4, 2026 | marginal | needs bioacoustics partner |
-| IID Salton Sea station O&M | — | recurs | watching | PlanetBids vendor registration |
+| IID Salton Sea station O&M | — | recurs | registered | PlanetBids vendor acct live 2026-11-22 — watch bid board |
 | usa.gov/challenges prizes | varies | rolling | watching | Challenge.gov sunset Mar 2026 — agency pages now |
 
 ## Staging

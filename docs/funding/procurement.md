@@ -70,9 +70,15 @@ on lowest responsive responsible price outright.
 - **State portals:** WA WEBS **REGISTERED + VERIFIED 2026-11-22**
   (login confirmed; commodity profile now covers 220-34/220-61 —
   the codes WA acoustic-recorder buys are posted under) ·
-  CA Cal eProcure · IID PlanetBids · CO BidNet (VSS) · TX SmartBuy/ESBD.
-  **Blocked 2026-11-22:** IID PlanetBids (portal 56032) needs business
-  address + tax ID — not in repo, user supplies.
+  CA Cal eProcure · IID PlanetBids **REGISTERED + VERIFIED
+  2026-11-22** (portal 56032, dashboard live — "Welcome, Treetable
+  LLC"; LLC + FEIN 86-1264694, 8 categories incl. 22000
+  measuring/monitoring instruments, 72500/73000 radio-comm,
+  80300 sound systems, 92600 environmental+ecological svcs,
+  49300 env-science lab equip, 28700 electronic equip; Emergency
+  Operations = No) · CO BidNet (VSS) · TX SmartBuy/ESBD.
+  **Blocked 2026-11-22:** CA Cal eProcure, CO BidNet, TX ESBD still
+  need accounts.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
   per-agency pages (NOAA, DOI, USDA, EPA). 2026-11-22 sweep: EPA has
   no active challenges; Halt the Hitchhiker is phase-gated to Phase 1
