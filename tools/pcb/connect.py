@@ -25,9 +25,9 @@ import pcbnew
 PCB = sys.argv[1]
 
 GS = 0.15
-TW = 0.25
+TW = 0.2                    # match FreeRouting + the board's 0.15 rule
 TW2 = TW / 2
-CLR = 0.2
+CLR = 0.22                  # binding rule is the 0.2 mm zone clearance
 MARG = TW2 + CLR + 0.02
 VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_MARG = VIA_D / 2 + CLR + 0.02
@@ -220,7 +220,8 @@ def free(l, qx, qy, nc):
     if (round(qx / GS), round(qy / GS), l) in hole_cells:
         return False
     return hit(l, qx, qy, MARG, nc) is None and \
-        via_hit(qx, qy, MARG, nc) is None
+        via_hit(qx, qy, MARG, nc) is None and \
+        not zone_blocked(l, qx, qy, nc, MARG)
 
 
 def via_legal(qx, qy, nc):
@@ -231,6 +232,8 @@ def via_legal(qx, qy, nc):
         if in_keepout(l, qx, qy):
             return False
         if hit(l, qx, qy, VIA_MARG, nc) is not None:
+            return False
+        if zone_blocked(l, qx, qy, nc, VIA_MARG):
             return False
     return via_hit(qx, qy, VIA_MARG, nc) is None
 
@@ -470,6 +473,9 @@ def mincut(seeds, goals, nc, maxpop=3000000, maxcost=None):
             if in_keepout(l, qx, qy):
                 veto = True
                 break
+            if zone_blocked(l, qx, qy, nc, VIA_MARG):
+                veto = True
+                break
             bl = cell_blockers(l, qx, qy, nc, VIA_MARG)
             if any(isinstance(b, pcbnew.PAD) for b in bl):
                 veto = True
@@ -498,6 +504,8 @@ def mincut(seeds, goals, nc, maxpop=3000000, maxcost=None):
                     (nx2, ny2, nl) in hole_cells:
                 continue
             else:
+                if zone_blocked(nl, nx2 * GS, ny2 * GS, nc, MARG):
+                    continue        # pour is never ripped
                 bl = [b for b in cell_blockers(nl, nx2 * GS, ny2 * GS,
                                              nc, MARG)
                       if not isinstance(b, pcbnew.PAD)]
@@ -560,7 +568,7 @@ def emit_path(path, nc, seeds=None, goals=None):
         (x1, y1, l1), (x2, y2, l2) = out[i], out[i + 1]
         if l1 != l2:
             add_via(x1, y1, nc)
-        else:
+        elif math.hypot(x2 - x1, y2 - y1) >= 0.03:
             add_track(x1, y1, x2, y2, l1, nc)
     return len(out) - 1
 
@@ -576,6 +584,35 @@ try:
     pcbnew.ZONE_FILLER(board).Fill(zones)
 except Exception:
     pass
+
+# filled pour copper is a hard obstacle for foreign nets (the spatial
+# index only holds tracks/vias/pads — without this, emitted paths slice
+# straight through the GND plane) and free space for the same net.
+zone_polys = []          # (bbox, polys, netcode, layer) — hold proxies
+for z in zones:
+    _znc = z.GetNetCode()
+    if _znc <= 0:
+        continue
+    for l in set(z.GetLayerSet().Seq()) & set(CU):
+        try:
+            pl = z.GetFilledPolysList(l)
+        except Exception:
+            continue
+        if pl is not None and not pl.IsEmpty():
+            zone_polys.append((pl.BBox(), pl, _znc, l))
+
+
+def zone_blocked(l, qx, qy, nc, marg):
+    pt = pcbnew.VECTOR2I(int(qx * 1e6), int(qy * 1e6))
+    cl = int(marg * 1e6)
+    for bb, pl, znc, zl in zone_polys:
+        if zl != l or znc == nc:
+            continue
+        if bb.Contains(pt) and pl.Collide(pt, cl):
+            return True
+    return False
+
+
 pour_cells = collections.defaultdict(set)
 for z in zones:
     nc = z.GetNetCode()
@@ -612,6 +649,7 @@ if DRCJSON:
     import json as _json
     _d = _json.load(open(DRCJSON))
     _pairs = 0
+    _cells_cache = {}
     zmap = {z.m_Uuid.AsString(): z for z in board.Zones()}
 
     def zone_cells(z, nc):
@@ -737,20 +775,41 @@ if DRCJSON:
         its = [item_by_uuid.get(i.get('uuid'))
                for i in x.get('items', [])]
         its = [i for i in its if i is not None]
-        if len(its) != 2:
+        if not its:
             continue
-        a, b = its
+        a = its[0]
         nc = a.GetNetCode()
-        if nc <= 0 or nc != b.GetNetCode():
+        if nc <= 0 or (len(its) > 1 and its[1].GetNetCode() != nc):
             continue
+        # Cluster-aware routing: the report names just two items of two
+        # ISLANDED CLUSTERS — wiring the named pair together leaves the
+        # island stranded and the same group resurfaces next DRC.  Seed
+        # from the whole connectivity cluster of `a` and target every
+        # other same-net copper item plus the pour, so each successful
+        # route merges an entire island into the net.
+        try:
+            ida = set(x2.m_Uuid.AsString()
+                      for x2 in conn.GetConnectedItems(a))
+        except Exception:
+            ida = set()
+        ida.add(a.m_Uuid.AsString())
+        if nc not in _cells_cache:
+            cc = []
+            for it in all_tracks + all_pads:
+                if it.GetNetCode() == nc:
+                    cc.append((it.m_Uuid.AsString(),
+                               cells_of_item(it, nc)))
+            _cells_cache[nc] = cc
         seeds = {}
-        for ix, iy, l, anchor in cells_of_item(a, nc):
-            seeds.setdefault((ix, iy, l), anchor)
         goals = {}
-        for ix, iy, l, anchor in cells_of_item(b, nc):
-            goals.setdefault((ix, iy, l), anchor)
+        for u, cs in _cells_cache[nc]:
+            tgt = seeds if u in ida else goals
+            for ix, iy, l, anchor in cs:
+                tgt.setdefault((ix, iy, l), anchor)
         for cell in pour_cells.get(nc, set()):
             goals.setdefault(cell, (cell[0] * GS, cell[1] * GS))
+        for c in list(seeds):
+            goals.pop(c, None)
         if not seeds or not goals:
             continue
         path, seen = bfs(set(seeds), set(goals), nc)

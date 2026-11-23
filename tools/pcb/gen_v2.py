@@ -428,7 +428,7 @@ NEWPOS = {
     "X1": (40, 41), "C1": (37, 42), "C2": (37, 45), "C_VCAP": (58, 57),
     "C3": (41, 43), "C4": (59, 43), "C5": (59, 53), "C6": (41, 53),
     "J_SD1": (64, 80),
-    "MIC1": (8, 30), "U3": (15, 35), "J_AUX": (8, 42),
+    "MIC1": (7, 32), "U3": (13, 36), "J_AUX": (8, 42),
     # hydro AFE row: C_A1/R_B1 clear U7's courtyard (was colliding)
     "U7": (15, 50), "C_A1": (11, 42.5), "R_B1": (9, 48), "R_B2": (22, 50),
     # PIR1 clears MIC1; FID3 clears J_HEADS
@@ -523,9 +523,10 @@ for _ref in FPS:
 
 # -- pours: GND on both layers; +3V3 second pour on B.Cu at lower
 # priority so PTH/SMD +3V3 pads attach through the plane, not stubs.
+# GND must out-prioritize +3V3 on B.Cu — it's the stitch plane
 for layer, netname, prio in ((pcbnew.F_Cu, "GND", 0),
-                             (pcbnew.B_Cu, "GND", 0),
-                             (pcbnew.B_Cu, "+3V3", 1)):
+                             (pcbnew.B_Cu, "+3V3", 1),
+                             (pcbnew.B_Cu, "GND", 2)):
     zone = pcbnew.ZONE(board)
     zone.SetLayer(layer)
     zone.SetNet(net(netname))
