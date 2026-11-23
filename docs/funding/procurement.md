@@ -118,3 +118,19 @@ bid $250 target / $150 floor vs incumbent $499–599. The product files:
 3. Sub-first for past performance; prime only what we can provably ship.
 4. No animal-attached products — the minimum-disruption rule outranks
    revenue.
+
+## 2026-11-23 portal sweep (post-registration)
+
+Swept every portal now accessible: WA WEBS all-codes (118 open) —
+only PF260495TC fits; adjacent hits (acoustic-optical borehole
+televiewer, patrol boat, landfill O&M) out of scope. IID PlanetBids
+(197): nothing open in our categories — Salton Sea O&M recurs, keep
+watching. BidNet national: MSU2026116 confirmed live (12 stations,
+area-velocity flow + samplers + telemetry, closes Dec 9 — same
+integrator/subcontract lane); WI Brown County RFQ-2818 env
+monitoring is a 5-yr landfill *services* contract (labor+lab, not
+devices) — screened out. SAM.gov: no active federal recorder/
+monitoring notices beyond tracked (USGS 140G0226Q0149 sources-sought
+closed Aug 24; FS 523-unit buy closed Nov 16). Cal eProcure + TX
+ESBD searches non-functional for automation. Conclusion: WDFW bid +
+MSU subcontract are the only live lanes this cycle.
