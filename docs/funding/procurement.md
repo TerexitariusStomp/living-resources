@@ -46,12 +46,11 @@ tina.carollo@dfw.wa.gov from terexmaps@gmail.com:**
 (Treetable LLC dba Temple Earth, FEIN on file; account verified —
 login works, password changed; **16 commodity codes incl. 220-34 +
 220-61, the exact codes WDFW coded this buy under**; all 39 WA
-counties) · ~~Statewide Vendor Payment~~ **DocuSign form filled
-+ verified 2026-11-22** — every field correct (Sole Proprietor
-classification, EIN, both addresses, blind-certified=No,
-foreign=No); **only the signature tab remains** — session live
-in browser, Thomas clicks Sign Here → Finish, then 5–7 business
-days to SWV number · WA UBI — **question sent to Tina 2026-11-22** (Q&A window
+counties) · ~~Statewide Vendor Payment~~ **SUBMITTED via
+DocuSign 2026-11-22** — OFM confirmation page rendered
+(signing_complete); SWV number emails to terexmaps@gmail.com
+in ~5–7 business days · optional direct-deposit form still
+open (needs banking data, user decision) · WA UBI — **question sent to Tina 2026-11-22** (Q&A window
 open to Dec 1) whether out-of-state vendor can leave it blank ·
 9-page form — **drafted at `docs/funding/forms/PF260495TC-quote-draft.md`**
 against the actual IFB (pulled from WEBS 2026-11-22) · literature +
