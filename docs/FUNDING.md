@@ -82,6 +82,8 @@ routine if an equity raise requires it.
 | Carbon13 Venture Accelerator | €150–250k | Cohort (open) | **READY TO SUBMIT** | Email confirmed; all 7 sections complete; deck + cap table + tech one-pager uploaded — **user: record+upload founder intro video (required), then submit** (tab open) |
 | Canadian Space Agency AO | up to $250k | Periodic | watching | Needs Canadian partner — consortium option |
 | DePIN-native funds (EV3, Borderless) | varies | Rolling | outreach drafted — no founder channel found | The network is literally DePIN-shaped. EV3 pitches require a mutual connection (no form); Borderless public form is LP inquiry, not founder pitch — direct email hello@borderlesscapital.io is the honest channel. Draft: `docs/funding/applications/depin-pitch.md` |
+| EF-Start | varies | Rolling | **APPLIED 2026-11-22** | Confirmation received ("a person reads every application — usually within a day") |
+| Draper pitch (pitch@draper.vc) | varies | Rolling | bounced | Email to pitch@draper.vc blocked by remote server 2026-11-22 — try web form or alternate address |
 
 ## Lane F — government procurement (revenue, not debt)
 

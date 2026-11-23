@@ -47,8 +47,11 @@ tina.carollo@dfw.wa.gov from terexmaps@gmail.com:**
 login works, password changed; **16 commodity codes incl. 220-34 +
 220-61, the exact codes WDFW coded this buy under**; all 39 WA
 counties) · ~~Statewide Vendor Payment~~ **DocuSign form filled
-2026-11-22** — awaits Thomas's signature, then 5–7 business days to
-SWV number · WA UBI — **question sent to Tina 2026-11-22** (Q&A window
++ verified 2026-11-22** — every field correct (Sole Proprietor
+classification, EIN, both addresses, blind-certified=No,
+foreign=No); **only the signature tab remains** — session live
+in browser, Thomas clicks Sign Here → Finish, then 5–7 business
+days to SWV number · WA UBI — **question sent to Tina 2026-11-22** (Q&A window
 open to Dec 1) whether out-of-state vendor can leave it blank ·
 9-page form — **drafted at `docs/funding/forms/PF260495TC-quote-draft.md`**
 against the actual IFB (pulled from WEBS 2026-11-22) · literature +
@@ -77,8 +80,13 @@ on lowest responsive responsible price outright.
   80300 sound systems, 92600 environmental+ecological svcs,
   49300 env-science lab equip, 28700 electronic equip; Emergency
   Operations = No) · CO BidNet (VSS) · TX SmartBuy/ESBD.
-  **Blocked 2026-11-22:** CA Cal eProcure, CO BidNet, TX ESBD still
-  need accounts.
+  **Blocked 2026-11-22:** CA Cal eProcure — registration SPA
+  (PeopleSoft-backed) renders facade inputs with no `name` attrs;
+  the GET submit drops them → step 1 loops. Needs manual
+  completion (~5 min) at
+  `caleprocure.ca.gov/pages/BidderRegistration-BS3/bidder-registration-1.aspx`
+  — FEIN 861264694, company Treetable LLC, URL templeearth.cc are
+  the only step-1 fields. CO BidNet + TX ESBD still need accounts.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
   per-agency pages (NOAA, DOI, USDA, EPA). 2026-11-22 sweep: EPA has
   no active challenges; Halt the Hitchhiker is phase-gated to Phase 1
