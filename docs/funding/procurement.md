@@ -10,13 +10,13 @@ and bid artifacts. Status key matches FUNDING.md.
 | Notice | Agency | Due | Est. | Verdict |
 |---|---|---|---|---|
 | **PF260495TC — 96 Songmeter Mini (or equiv)** | WA WDFW | **Dec 8, 2026** | ~$51k + 1yr IDIQ tail | **Biddable** — or-equivalent; needs photoable unit + 3 deviations (below) |
-| 140FF027Q0090 — chickadee acoustic analysis | US FWS | Dec 4, 2026 | services | Marginal — needs bioacoustics partner (spec asks wildlife-biologist skills) |
+| 140FF027Q0090 — chickadee acoustic analysis | US FWS | Dec 4, 2026 | $11.5k/501h | Marginal — PWS wants wildlife-biologist quals; quote viable only with a named bioacoustics partner before Dec 4 (CO: chelsea_devivo@ios.doi.gov; Q window already closed) |
 | 1240BD27Q0008 — 523 mini recorders | USDA FS | closed Nov 16 | — | Recurs ~2×/yr → next ~mid-2027, v2 target |
 | Space Force EM RFI (FA8810-26-RFI-EM) | USSF/SYD 810 | closed Feb 2026 | — | Program continues → watch for solicitation |
 | VEDDER/DING USA — low-SWaP sensing | dual-use | cohort 1 closed | — | Watch cohort 2 |
 | IID Salton Sea station O&M (SRFP-532 class) | IID | recurs | — | Register PlanetBids now |
 | DC DOEE FY27 acoustic transmitters | DC DOEE | FY27 forecast | — | Forecast lane |
-| MSU2026116 water network | Miss. State | Dec 9 | ~$200k+ | Integrator scope — sub-pitch only |
+| MSU2026116 water network | Miss. State | Dec 9 | ~$200k+ | Integrator scope — plan-holders list requested 2026-11-22 (procurement@procurement.msstate.edu); sub-pitch to listed primes on reply |
 | USM ocean buoys | USM | Dec 3 | — | Needs 3-yr references → 2028+ |
 | CPW GPS ear tags | CO CPW | Dec 11 | — | Excluded: attach-to-animal |
 
