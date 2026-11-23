@@ -40,6 +40,9 @@ _ds = board.GetDesignSettings()
 try:
     _ds.m_TrackMinWidth = pcbnew.FromMM(0.15)
     _ds.m_MinClearance = pcbnew.FromMM(0.15)
+    # MIC1 annular land: copper ring-to-hole is 0.15 mm by design
+    # (TDK land pattern); JLC-class NPTH copper keepback is ~0.15 mm.
+    _ds.m_HoleClearance = pcbnew.FromMM(0.13)
 except Exception:
     pass
 del _ds
@@ -49,22 +52,26 @@ NET_NAMES = [
     "GND", "+3V3", "+3V3_S3", "VIN", "VSYS", "VBAT_RAW", "USB_5V",
     "FUSED_IN", "NTC_BAT", "ISET", "ILIM", "ITERM", "TMR",
     "SW1", "SW2", "+5V_PM", "VBOOST", "FB_NODE", "SW_NODE",
-    "LP_NRST", "OSC32_IN", "OSC32_OUT", "VCAP",
+    "NRST", "OSC32_IN", "OSC32_OUT", "VCAP", "GPS_ANT", "U7_FB",
+    "S3_R1C1",
     "LP_ADC_MIC1", "LP_ADC_MIC2", "LP_ADC_HYDRO",
     "MIC1_PRE", "MIC2_PRE", "MIC_EN", "AUX_DET", "HYDRO_IN", "HYDRO_PRE",
     "PIR_WAKE", "LP_I2C_SDA", "LP_I2C_SCL",
     "LP_GPS_TXD", "LP_GPS_RXD", "LP_GPS_PPS", "LP_GPS_EN",
     "LP_CHG_STAT", "LP_PG_STAT",
-    "SD_SCK", "SD_MOSI", "SD_MISO", "SD_CS", "SD_CD", "SD_WP",
+    "SD_SCK", "SD_MOSI", "SD_MISO", "SD_CS", "SD_CD",
     "RA62_SCK", "RA62_MOSI", "RA62_MISO", "RA62_NSS",
     "RA62_BUSY", "RA62_DIO1", "RA62_NRST", "ANT",
     "S3_TX", "S3_RX", "S3_WAKE", "S3_PWR_EN", "S3_DONE",
     "USB_DP", "USB_DM", "EMIT", "EMIT_DRV",
     "I2C_S3_SDA", "I2C_S3_SCL",
-    "SWDIO", "SWCLK", "CC_RD", "CTD_S_P", "CTD_S_N",
+    "SWDIO", "SWCLK", "CC1_RD", "CC2_RD", "CTD_S_P", "CTD_S_N",
     # NC pads get unique nets so ERC/DRC sees intentional opens
-    "NC5", "NC6", "NC45", "NC46", "NC51", "NC52", "NC53", "NC54",
-    "NC55", "NC56", "NC57", "NC58", "NC62", "NC63", "LEDPWR", "HARV_IN",
+    "NC5", "NC6", "NC27", "NC45", "NC50", "NC51", "NC52", "NC53",
+    "NC54", "NC55", "NC56", "NC57", "NC61", "NC62",
+    "NCM5", "NCM7", "NCM8", "NCM11",
+    "NCG7", "NCG9", "NCG13", "NCG14", "NCG15", "NCG16", "NCG17",
+    "NCG18", "LEDPWR", "HARV_IN",
 ]
 NETS = {}
 for i, name in enumerate(NET_NAMES, start=1):
@@ -147,27 +154,72 @@ def module_net(ref, mapping):
 
 
 # ================================ placement =========================
-# U1 STM32U535RET6 LQFP-64 — centre. AF map PROVISIONAL (L4/U5-RET6
-# pattern); pads are physical LQFP-64 numbering.
+# U1 STM32U535RET6 LQFP-64 — centre. Pin map VERIFIED against ST
+# DS14217 Rev 5 (Table 26, non-SMPS LQFP-64 column).
 u1_nets = {
-    "1": "+3V3", "2": "PIR_WAKE", "3": "OSC32_IN", "4": "OSC32_OUT",
-    "5": "NC5", "6": "NC6", "7": "LP_NRST", "8": "LP_ADC_MIC1",
-    "9": "LP_ADC_MIC2", "10": "LP_ADC_HYDRO", "11": "AUX_DET",
-    "12": "GND", "13": "+3V3", "14": "LP_GPS_PPS", "15": "SD_CD",
-    "16": "S3_TX", "17": "S3_RX", "18": "GND", "19": "+3V3",
-    "20": "S3_PWR_EN", "21": "RA62_SCK", "22": "RA62_MISO",
-    "23": "RA62_MOSI", "24": "MIC_EN", "25": "LP_GPS_EN",
-    "26": "SD_CS", "27": "SD_WP", "28": "GND", "29": "LP_GPS_TXD",
-    "30": "LP_GPS_RXD", "31": "VCAP", "32": "GND", "33": "+3V3",
-    "34": "SD_SCK", "35": "SD_MISO", "36": "SD_MOSI", "37": "RA62_NSS",
-    "38": "RA62_BUSY", "39": "RA62_DIO1", "40": "RA62_NRST",
-    "41": "S3_DONE", "42": "S3_WAKE", "43": "LP_CHG_STAT",
-    "44": "LP_PG_STAT", "45": "NC45", "46": "NC46", "47": "SWDIO",
-    "48": "+3V3", "49": "GND", "50": "SWCLK", "51": "NC51",
-    "52": "NC52", "53": "NC53", "54": "NC54", "55": "NC55",
-    "56": "NC56", "57": "NC57", "58": "NC58", "59": "LP_I2C_SCL",
-    "60": "LP_I2C_SDA", "61": "GND", "62": "NC62", "63": "NC63",
-    "64": "+3V3"}
+    "1": "+3V3",            # VBAT
+    "2": "PIR_WAKE",        # PC13 (RTC_TAMP/WKUP2)
+    "3": "OSC32_IN",        # PC14-OSC32_IN
+    "4": "OSC32_OUT",       # PC15-OSC32_OUT
+    "5": "NC5", "6": "NC6", # PH0-OSC_IN, PH1-OSC_OUT
+    "7": "NRST",
+    "8": "LP_ADC_MIC1",     # PC0  ADC1_IN1
+    "9": "LP_ADC_MIC2",     # PC1  ADC1_IN2
+    "10": "LP_ADC_HYDRO",   # PC2  ADC1_IN3
+    "11": "AUX_DET",        # PC3  ADC1_IN4
+    "12": "GND",            # VSSA
+    "13": "+3V3",           # VDDA
+    "14": "LP_GPS_PPS",     # PA0
+    "15": "SD_CD",          # PA1
+    "16": "S3_TX",          # PA2  USART2_TX
+    "17": "S3_RX",          # PA3  USART2_RX
+    "18": "GND",            # VSS
+    "19": "+3V3",           # VDD
+    "20": "S3_PWR_EN",      # PA4
+    "21": "RA62_SCK",       # PA5  SPI1_SCK
+    "22": "RA62_MISO",      # PA6  SPI1_MISO
+    "23": "RA62_MOSI",      # PA7  SPI1_MOSI
+    "24": "MIC_EN",         # PC4
+    "25": "LP_GPS_EN",      # PC5
+    "26": "SD_CS",          # PB0
+    "27": "NC27",           # PB1 (microSD has no WP pin)
+    "28": "GND",            # PB2-BOOT1 tied low
+    "29": "LP_GPS_TXD",     # PB10 USART3_TX
+    "30": "VCAP",           # VCAP (C_VCAP to GND)
+    "31": "GND",            # VSS
+    "32": "+3V3",           # VDD
+    "33": "LP_GPS_RXD",     # PB12
+    "34": "SD_SCK",         # PB13 SPI2_SCK
+    "35": "SD_MISO",        # PB14 SPI2_MISO
+    "36": "SD_MOSI",        # PB15 SPI2_MOSI
+    "37": "RA62_NSS",       # PC6
+    "38": "RA62_BUSY",      # PC7
+    "39": "RA62_DIO1",      # PC8
+    "40": "RA62_NRST",      # PC9
+    "41": "S3_DONE",        # PA8
+    "42": "S3_WAKE",        # PA9
+    "43": "LP_CHG_STAT",    # PA10
+    "44": "LP_PG_STAT",     # PA11
+    "45": "NC45",           # PA12
+    "46": "SWDIO",          # PA13 JTMS/SWDIO
+    "47": "GND",            # VSS
+    "48": "+3V3",           # VDDUSB
+    "49": "SWCLK",          # PA14 JTCK/SWCLK
+    "50": "NC50",           # PA15
+    "51": "NC51",           # PC10
+    "52": "NC52",           # PC11
+    "53": "NC53",           # PC12
+    "54": "NC54",           # PD2
+    "55": "NC55",           # PB3
+    "56": "NC56",           # PB4
+    "57": "NC57",           # PB5
+    "58": "LP_I2C_SCL",     # PB6 I2C1_SCL
+    "59": "LP_I2C_SDA",     # PB7 I2C1_SDA
+    "60": "GND",            # PH3-BOOT0 tied low -> flash boot
+    "61": "NC61",           # PB8
+    "62": "NC62",           # PB9
+    "63": "GND",            # VSS
+    "64": "+3V3"}           # VDD
 place("Package_QFP.pretty", "LQFP-64_10x10mm_P0.5mm",
       "U1", "STM32U535RET6", (50, 45), pin_nets=u1_nets)
 
@@ -188,37 +240,101 @@ for ref, pos in [("C3", (43, 37)), ("C4", (57, 37)),
     place("Capacitor_SMD.pretty", "C_0805_2012Metric", ref, "100nF",
           pos, pin_nets={"1": "+3V3", "2": "GND"})
 
-# J_SD1 microSD — bottom-left, near SPI2 pins (34-36 right edge, but
-# CS/CD on bottom edge) — Molex socket, CD/WP pads provisional
+# J_SD1 microSD — Molex 104031-0811. Pad map VERIFIED vs official
+# KiCad footprint + SD-104031-001 drawing: 1-8 = card contacts
+# (SPI mode: 2=CS 3=CMD/MOSI 4=VDD 5=CLK 6=VSS 7=DAT0/MISO),
+# pads 9/10 = the two card-detect switch terminals (no WP on microSD).
 place("Connector_Card.pretty", "microSD_HC_Molex_104031-0811",
       "J_SD1", "microSD", (28, 70),
       pin_nets={"2": "SD_CS", "3": "SD_MOSI", "4": "+3V3",
                 "5": "SD_SCK", "6": "GND", "7": "SD_MISO",
-                "9": "SD_CD", "10": "SD_WP", "SH": "GND"})
+                "9": "SD_CD", "10": "GND", "SH": "GND"})
 
-# MIC1 + dual preamp + aux jack — left edge, mic port faces enclosure
-place("Sensor_Audio.pretty", "Knowles_LGA-5_3.5x2.65mm",
-      "MIC1", "ICS-40730", (9, 56), pin_nets={"1": "MIC_EN",
-                                              "2": "GND",
-                                              "3": "MIC1_PRE",
-                                              "4": "GND",
-                                              "5": "GND"})
+# MIC1 ICS-40730 — VERIFIED land pattern (TDK DS-000139 r1.1, Fig. 8):
+# 4-terminal LGA cavity 4.72x3.76, bottom port. 3x 0.9mm pads at
+# 1.2mm pitch, 2.34mm left of the annular GND pad (ring ~2.9/2.0)
+# around the 2.0mm acoustic hole. Pin 1=VDD, 2=OUTPUT+, 3=OUTPUT-,
+# 4=GND. Single-ended: use pin2, leave pin3 NC (datasheet: do NOT
+# ground the unused output).
+def mic_fp(ref, value, pos):
+    fp = pcbnew.FOOTPRINT(board)
+    fp.SetReference(ref)
+    fp.SetValue(value)
+
+    def mkpad(num, x, y, w, h, shp, paste=True):
+        p = pcbnew.PAD(fp)
+        p.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
+        p.SetShape(shp)
+        p.SetSize(pcbnew.VECTOR2I_MM(w, h))
+        p.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+        ls = p.SMDMask()
+        if not paste:
+            ls.RemoveLayer(pcbnew.F_Paste)
+        p.SetLayerSet(ls)
+        p.SetNumber(num)
+        fp.Add(p)
+    mkpad("1", -2.34, -1.2, 0.9, 0.9, pcbnew.PAD_SHAPE_CIRCLE)
+    mkpad("2", -2.34, 0.0, 0.9, 0.9, pcbnew.PAD_SHAPE_CIRCLE)
+    mkpad("3", -2.34, 1.2, 0.9, 0.9, pcbnew.PAD_SHAPE_CIRCLE)
+    # pad 4 annulus: custom pad — copper ring (2.3/2.9mm) + paste ring
+    # (2.36/2.84mm) around the 2.0mm acoustic hole, per TDK Fig. 8/9.
+    # Anchor sits on the ring at +1.3mm so no pad copper covers the hole.
+    import math
+    rp = pcbnew.PAD(fp)
+    fp.Add(rp)
+    rp.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
+    rp.SetShape(pcbnew.PAD_SHAPE_CUSTOM)
+    rp.SetSize(pcbnew.VECTOR2I_MM(0.3, 0.3))
+    rp.SetPosition(VECTOR2I_MM(1.35, 0))
+    rp.SetLayerSet(rp.SMDMask())
+    rp.SetNumber("4")
+
+    def ring_pts(cx, cy, r_out, r_in, n=96):
+        pts = [pcbnew.VECTOR2I_MM(cx + r_out * math.cos(2 * math.pi * i / n),
+                                  cy + r_out * math.sin(2 * math.pi * i / n))
+               for i in range(n + 1)]
+        pts += [pcbnew.VECTOR2I_MM(cx + r_in * math.cos(2 * math.pi * i / n),
+                                   cy + r_in * math.sin(2 * math.pi * i / n))
+                for i in range(n - 1, -2, -1)]
+        return pts
+    rp.AddPrimitivePoly(pcbnew.F_Cu, ring_pts(-1.35, 0, 1.45, 1.15), 0, True)
+    rp.AddPrimitivePoly(pcbnew.F_Paste, ring_pts(-1.35, 0, 1.42, 1.18), 0, True)
+    hole = pcbnew.PAD(fp)
+    fp.Add(hole)
+    hole.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+    hole.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    hole.SetSize(pcbnew.VECTOR2I_MM(2.0, 2.0))
+    hole.SetDrillSize(pcbnew.VECTOR2I_MM(2.0, 2.0))
+    hole.SetPosition(pcbnew.VECTOR2I_MM(0, 0))
+    fp.SetPosition(VECTOR2I_MM(*pos))
+    board.Add(fp)
+    FPS[ref] = fp
+    return fp
+
+
+mic_fp("MIC1", "ICS-40730", (9, 56))
+module_net("MIC1", {"1": "MIC_EN", "2": "MIC1_PRE", "4": "GND"})
+# U3 SGM721 dual op-amp (standard SOIC-8: 1=OUTA 2=INA- 3=INA+
+# 4=V- 5=INB+ 6=INB- 7=OUTB 8=V+) — unity-gain followers until gain
+# network passives are added (first-article note in V2.md).
 place("Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm", "U3", "SGM721",
-      (17, 62), pin_nets={"1": "MIC1_PRE", "2": "LP_ADC_MIC1",
-                          "3": "MIC2_PRE", "4": "LP_ADC_MIC2",
-                          "5": "GND", "6": "MIC_EN", "7": "+3V3",
-                          "8": "GND"})
+      (17, 62), pin_nets={"1": "LP_ADC_MIC1", "2": "LP_ADC_MIC1",
+                          "3": "MIC1_PRE", "4": "GND", "5": "MIC2_PRE",
+                          "6": "LP_ADC_MIC2", "7": "LP_ADC_MIC2",
+                          "8": "+3V3"})
 # 2.0 mm pitch, 1.4 mm pad height -> 0.6 mm gap (was 2.0 -> touching)
 aux_pads = [(1, 0, -2.0, 1.5, 1.4), (2, 0, 0, 1.5, 1.4),
             (3, 0, 2.0, 1.5, 1.4)]
 module_fp("J_AUX", "AUX-3.5mm", (8, 68), aux_pads)
 module_net("J_AUX", {"1": "MIC2_PRE", "2": "AUX_DET", "3": "GND"})
 
-# hydrophone AFE (OPA333 front-end, v1 pattern) + head harness header
-place("Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm", "U7", "OPA333",
-      (18, 48), pin_nets={"1": "GND", "2": "GND", "3": "HYDRO_PRE",
-                          "4": "GND", "5": "GND", "6": "LP_ADC_HYDRO",
-                          "7": "+3V3", "8": "GND"})
+# hydrophone AFE — OPA2333 dual (SOIC-8; single OPA333 is SOT-23-5).
+# Ch A follower for the hydrophone front-end; ch B parked as a
+# grounded-input follower on U7_FB (pads 6/7 net-tied).
+place("Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm", "U7", "OPA2333",
+      (18, 48), pin_nets={"1": "LP_ADC_HYDRO", "2": "LP_ADC_HYDRO",
+                          "3": "HYDRO_PRE", "4": "GND", "5": "GND",
+                          "6": "U7_FB", "7": "U7_FB", "8": "+3V3"})
 place(HDR, "PinHeader_2x06_P2.54mm_Vertical", "J_HEADS", "HEADS",
       (10, 18), pin_nets={"1": "HYDRO_IN", "2": "CTD_S_P",
                           "3": "CTD_S_N", "4": "EMIT_DRV",
@@ -238,7 +354,7 @@ place(HDR, "PinHeader_1x03_P2.54mm_Vertical", "PIR1", "PIR",
 place(HDR, "PinHeader_1x05_P2.54mm_Vertical", "J_SWD", "SWD",
       (92, 44), rot=90, pin_nets={"1": "+3V3", "2": "SWDIO",
                                   "3": "GND", "4": "SWCLK",
-                                  "5": "LP_NRST"})
+                                  "5": "NRST"})
 
 # env sensor cluster — I2C on U1 pins 59/60 (top edge) -> upper right
 place("Package_LGA.pretty",
@@ -252,55 +368,73 @@ bh_pads = ([(i, -0.8, -0.95 + 0.95 * (i - 1), 0.45, 0.55)
            [(6, 0.8, -0.95, 0.45, 0.55), (5, 0.8, 0.0, 0.45, 0.55),
             (4, 0.8, 0.95, 0.45, 0.55)])
 module_fp("MLUX1", "BH1750", (75, 34), bh_pads)
-module_net("MLUX1", {"1": "+3V3", "2": "GND", "3": "LP_I2C_SCL",
-                     "4": "GND", "5": "+3V3", "6": "LP_I2C_SDA"})
+# BH1750 WSOF6I — VERIFIED: 1=VCC 2=ADDR 3=GND 4=SDA 5=DVI 6=SCL
+module_net("MLUX1", {"1": "+3V3", "2": "GND", "3": "GND",
+                     "4": "LP_I2C_SDA", "5": "+3V3", "6": "LP_I2C_SCL"})
+# AD7746 C4D — VERIFIED vs ADI datasheet: 1=SCL 16=SDA 14=VDD 13=GND.
+# C4D electrodes: EXCA(3) drives CTD_S_P, CIN1+(8) senses CTD_S_N;
+# CIN1-(7) to GND per datasheet; EXCB/CIN2/VIN/REFIN NC.
 place("Package_SO.pretty", "TSSOP-16_4.4x5mm_P0.65mm", "MC4D1",
       "AD7746", (72, 46),
-      pin_nets={"1": "LP_I2C_SCL", "3": "CTD_S_P", "4": "CTD_S_N",
-                "8": "CTD_S_P", "13": "+3V3", "14": "LP_I2C_SDA",
-                "15": "GND", "16": "GND"})
+      pin_nets={"1": "LP_I2C_SCL", "3": "CTD_S_P", "7": "GND",
+                "8": "CTD_S_N", "13": "GND", "14": "+3V3",
+                "16": "LP_I2C_SDA"})
 place("Resistor_SMD.pretty", "R_0805_2012Metric", "R6", "4.7k",
       (80, 40), pin_nets={"1": "+3V3", "2": "LP_I2C_SCL"})
 place("Resistor_SMD.pretty", "R_0805_2012Metric", "R7", "4.7k",
       (80, 43), pin_nets={"1": "+3V3", "2": "LP_I2C_SDA"})
 
-# LoRa module (HT-RA62) — top-right, ANT to edge pad.
-# PAD MAP PROVISIONAL — verify vs Heltec drawing before fab.
-ra62_pads = ([(i, -7.0, -7.0 + 2.0 * (i - 1), 1.2, 1.6)
+# LoRa module (HT-RA62) — VERIFIED vs Heltec HT-RA62(Rev1.1) pin map +
+# reference design. 16x17mm, 8 stamp pads/edge, left col 1-8
+# (top->bottom: ANT,GND,3V3,RST,TXEN,DIO1,DIO2,DIO3), right col 16-9
+# (top->bottom: GND,NSS,MOSI,MISO,SCK,RXEN,BUSY,GND). TXEN/RXEN are
+# NC on the host — the module's own 0R jumpers handle the RF switch
+# (Heltec reference design leaves them unconnected).
+ra62_pads = ([(i, -8.5, -7.0 + 2.0 * (i - 1), 1.2, 1.6)
               for i in range(1, 9)] +
-             [(i, 7.0, -7.0 + 2.0 * (i - 9), 1.2, 1.6)
+             [(i, 8.5, 7.0 - 2.0 * (i - 9), 1.2, 1.6)
               for i in range(9, 17)])
 module_fp("MLOR1", "HT-RA62", (80, 14), ra62_pads)
-module_net("MLOR1", {"1": "+3V3", "2": "GND", "3": "RA62_SCK",
-                     "4": "RA62_MOSI", "5": "RA62_MISO",
-                     "6": "RA62_NSS", "7": "RA62_BUSY",
-                     "8": "RA62_DIO1", "9": "RA62_NRST",
-                     "10": "ANT", "11": "GND", "12": "GND",
-                     "13": "GND", "14": "GND", "15": "GND",
-                     "16": "GND"})
+module_net("MLOR1", {"1": "ANT", "2": "GND", "3": "+3V3",
+                     "4": "RA62_NRST", "5": "NCM5", "6": "RA62_DIO1",
+                     "7": "NCM7", "8": "NCM8", "9": "GND",
+                     "10": "RA62_BUSY", "11": "NCM11", "12": "RA62_SCK",
+                     "13": "RA62_MISO", "14": "RA62_MOSI",
+                     "15": "RA62_NSS", "16": "GND"})
 j_ant_pads = [(1, 0, 0, 2.0, 1.6), (2, 0, -4.25, 2.0, 1.6),
               (2, 0, 4.25, 2.0, 1.6)]
 module_fp("J_ANT", "SMA-EDGE", (97.5, 14), j_ant_pads)
 module_net("J_ANT", {"1": "ANT", "2": "GND"})
 
-# GNSS module (L76K LCC-18) — PROVISIONAL pad map
+# GNSS module (L76K LCC-18) — VERIFIED vs Quectel L76K Hardware
+# Design V1.x pin assignment: left col 1-9 top->bottom
+# (GND,TXD,RXD,1PPS,WAKE_UP,V_BCKP,RESV,VCC,RESET_N), right col
+# 10-18 bottom->top (GND,RF_IN,GND,ANTON,VDD_RF,RESV,RESV,RESV,SET).
+# V_BCKP tied to VCC (no backup battery). RESERVED pads left NC.
 l76k_pads = ([(i, -4.55, -4.4 + 1.1 * (i - 1), 0.8, 0.7)
               for i in range(1, 10)] +
-             [(i, 4.55, -4.4 + 1.1 * (i - 10), 0.8, 0.7)
+             [(i, 4.55, 4.4 - 1.1 * (i - 10), 0.8, 0.7)
               for i in range(10, 19)])
 module_fp("MGPS1", "L76K", (82, 27), l76k_pads)
-module_net("MGPS1", {"1": "+3V3", "2": "GND", "3": "LP_GPS_TXD",
-                     "4": "LP_GPS_RXD", "5": "LP_GPS_PPS",
-                     "6": "LP_GPS_EN", "7": "GND", "8": "GND",
-                     "9": "GND", "10": "GND", "11": "GND",
-                     "12": "GND", "13": "GND", "14": "GND",
-                     "15": "GND", "16": "GND", "17": "GND",
-                     "18": "GND"})
+module_net("MGPS1", {"1": "GND", "2": "LP_GPS_RXD", "3": "LP_GPS_TXD",
+                     "4": "LP_GPS_PPS", "5": "LP_GPS_EN", "6": "+3V3",
+                     "7": "NCG7", "8": "+3V3", "9": "NCG9", "10": "GND",
+                     "11": "GPS_ANT", "12": "GND", "13": "NCG13",
+                     "14": "NCG14", "15": "NCG15", "16": "NCG16",
+                     "17": "NCG17", "18": "NCG18"})
+# GPS antenna feed pad (passive antenna / coax pigtail)
+gant_pads = [(1, 0, 0, 1.6, 2.0), (2, 0, -3.0, 1.6, 2.0)]
+module_fp("J_GANT", "GPS-ANT-PAD", (51, 80), gant_pads)
+module_net("J_GANT", {"1": "GPS_ANT", "2": "GND"})
 
 # S3 domain: load switch then XIAO Sense (same castellated pattern as v1)
+# TPS27081A load switch — VERIFIED vs TI SLVSBE9E: 1=R2(GND) 2,3=VOUT
+# 4=VIN 5=ON/OFF 6=R1/C1 (required pull-up to VIN via R_LS).
 place("Package_TO_SOT_SMD.pretty", "SOT-23-6", "U4", "TPS27081A",
-      (70, 58), pin_nets={"1": "+3V3", "2": "GND", "3": "S3_PWR_EN",
-                          "4": "GND", "5": "GND", "6": "+3V3_S3"})
+      (70, 58), pin_nets={"1": "GND", "2": "+3V3_S3", "3": "+3V3_S3",
+                          "4": "+3V3", "5": "S3_PWR_EN", "6": "S3_R1C1"})
+place("Resistor_SMD.pretty", "R_0805_2012Metric", "R_LS", "100k",
+      (66, 52), pin_nets={"1": "+3V3", "2": "S3_R1C1"})
 xiao_pads = [(i, -8.89, -7.62 + 2.54 * (i - 1), 1.4, 2.2)
              for i in range(1, 8)]
 xiao_pads += [(i, 8.89, -7.62 + 2.54 * (i - 8), 1.4, 2.2)
@@ -330,10 +464,13 @@ place("Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
       "J_USB", "USB-C", (50, 92),
       pin_nets={"A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND",
                 "A4": "USB_5V", "B4": "USB_5V", "A9": "USB_5V",
-                "B9": "USB_5V", "A5": "CC_RD", "B5": "CC_RD",
+                "B9": "USB_5V", "A5": "CC1_RD", "B5": "CC2_RD",
                 "A6": "USB_DP", "A7": "USB_DM", "SH": "GND"})
-place("Resistor_SMD.pretty", "R_0603_1608Metric", "R_CC", "5.1k",
-      (44, 85), pin_nets={"1": "CC_RD", "2": "GND"})
+# each CC line needs its own 5.1k Rd — a shared pull-down misdetects VCONN
+place("Resistor_SMD.pretty", "R_0603_1608Metric", "R_CC1", "5.1k",
+      (44, 85), pin_nets={"1": "CC1_RD", "2": "GND"})
+place("Resistor_SMD.pretty", "R_0603_1608Metric", "R_CC2", "5.1k",
+      (46, 85), pin_nets={"1": "CC2_RD", "2": "GND"})
 place("Fuse.pretty", "Fuse_1206_3216Metric", "F1", "0.75A",
       (40, 90), pin_nets={"1": "USB_5V", "2": "FUSED_IN"})
 place("Diode_SMD.pretty", "D_SMA", "D3", "SMAJ5.0A", (37, 92), rot=180,
@@ -418,6 +555,10 @@ for i, pos in enumerate([(10, 10), (90, 8), (10, 76)], start=1):
 for i, pos in enumerate([(5, 5), (95, 5), (5, 95), (95, 95)], start=1):
     place("MountingHole.pretty", "MountingHole_3.2mm_M3",
           "H%d" % i, "M3", pos)
+    # tie the mounting annulus to GND (chassis ground = board ground);
+    # <no net> annulus touching the pours is a real short otherwise
+    for _p in FPS["H%d" % i].Pads():
+        _p.SetNet(net("GND"))
 
 
 
@@ -439,7 +580,8 @@ NEWPOS = {
     # Q1/J_EMIT pulled west of the SD socket + XIAO courtyard
     "U4": (66, 64), "MS31": (82, 72), "Q1": (60, 68),
     "J_EMIT": (40, 72), "MPM1": (94, 70),
-    "J_USB": (16, 92), "R_CC": (26, 89), "F1": (26, 93), "D3": (30, 96),
+    "J_USB": (16, 92), "R_CC1": (26, 89), "R_CC2": (26, 85),
+    "F1": (26, 93), "D3": (30, 96),
     "U5": (38, 88), "R_ISET": (34, 84), "R_ILIM": (34, 91),
     "R_ITERM": (43, 84), "C_TMR": (43, 91), "C_VSYS": (44, 94),
     "C_BAT": (30, 84), "J_BAT1": (8, 84), "R_NTC": (14, 82),
@@ -536,7 +678,7 @@ for layer, netname, prio in ((pcbnew.F_Cu, "GND", 0),
         pass
     zone.SetMinThickness(pcbnew.FromMM(0.15))
     try:
-        zone.SetLocalClearance(pcbnew.FromMM(0.6))
+        zone.SetLocalClearance(pcbnew.FromMM(0.25))
         zone.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     except AttributeError:
         pass
@@ -546,6 +688,45 @@ for layer, netname, prio in ((pcbnew.F_Cu, "GND", 0),
                    (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5)]:
         zone.Outline().Append(VECTOR2I_MM(px, py))
     board.Add(zone)
+
+
+# keep pours back from open NPTHs: MIC1's acoustic port must stay
+# copper-free across the sound path; J_USB shell holes need drill margin.
+# pour-only keepouts — tracks/vias may still enter to reach pads.
+def _pour_keepout(cx, cy, r):
+    import math
+    ka = pcbnew.ZONE(board)
+    ka.SetIsRuleArea(True)
+    ka.SetDoNotAllowZoneFills(True)
+    ka.SetDoNotAllowPads(False)
+    ka.SetDoNotAllowTracks(False)
+    ka.SetDoNotAllowVias(False)
+    ka.SetDoNotAllowFootprints(False)
+    ka.SetLayerSet(pcbnew.LSET.ExternalCuMask())
+    ka.Outline().NewOutline()
+    for i in range(33):
+        a = 2 * math.pi * i / 32
+        ka.Outline().Append(VECTOR2I_MM(cx + r * math.cos(a),
+                                        cy + r * math.sin(a)))
+    board.Add(ka)
+
+
+for _pp in FPS["MIC1"].Pads():
+    if _pp.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+        _pos = _pp.GetPosition()
+        _pour_keepout(pcbnew.ToMM(_pos.x), pcbnew.ToMM(_pos.y), 1.5)
+for _pp in FPS["J_USB"].Pads():
+    if _pp.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+        _pos = _pp.GetPosition()
+        _pour_keepout(pcbnew.ToMM(_pos.x), pcbnew.ToMM(_pos.y),
+                      pcbnew.ToMM(_pp.GetDrillSize().x) / 2 + 0.4)
+
+# board-edge GND pads on the power bricks sit in a pour channel too
+# narrow for 2 thermal spokes — connect them solid instead
+for _ref, _pins in (("U5", ("4", "5")), ("U6", ("2",))):
+    for _pp in FPS[_ref].Pads():
+        if _pp.GetNumber() in _pins:
+            _pp.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 # plane stubs for pads the zones can't reach (bottom-pad SMD,
 # castellated module edges): outward-axis stub -> via into B.Cu pour.
@@ -563,7 +744,7 @@ _VIAS = []
 
 def _stub_ok(vp, nm, gp=None):
     for px, py, pnm in _PADS:
-        if pnm and pnm != nm:
+        if pnm != nm:
             if _m.hypot(vp[0] - px, vp[1] - py) < 1.0:
                 return False
             if gp is not None:
