@@ -64,11 +64,18 @@ on lowest responsive responsible price outright.
 
 ## Standing setup (week 1 actions)
 
-- **SAM.gov saved searches:** PSC 5835; NAICS 334310, 334513, 334220;
-  keywords: "acoustic recorder", "bio-acoustic", "autonomous recording
-  unit", "air quality sensor", "environmental monitoring", "hydrophone"
-  → email alerts on. **Blocked 2026-11-22:** needs login.gov session —
-  user signs in once, searches can be saved after.
+- **SAM.gov:** **DONE 2026-11-22** — new Login.gov account on
+  terexmaps+samgov@gmail.com (old account's sole MFA factor was
+  unrecoverable; account deletion initiated on the original address,
+  completes after ~24h). New account MFA = SMS + backup codes (held
+  off-repo). SAM.gov terms signed via emailed OTP; profile complete
+  (Thomas Price; role request skipped — none needed for search).
+  **10 saved searches, all with Notifications ON:** PSC 5835;
+  NAICS 334310, 334513, 334220; keywords "acoustic recorder",
+  "bio-acoustic", "autonomous recording unit", "air quality sensor",
+  "environmental monitoring", "hydrophone". First-run hits checked —
+  nothing new actionable (FS 523-unit notice still listed but offers
+  closed Nov 16; Navy hydrophone line items are mil sonar parts).
 - **State portals:** WA WEBS **REGISTERED + VERIFIED 2026-11-22**
   (login confirmed; commodity profile now covers 220-34/220-61 —
   the codes WA acoustic-recorder buys are posted under) ·

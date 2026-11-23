@@ -7,9 +7,11 @@ All application drafts live in `docs/funding/applications/`; the shared
 two-page concept note is `docs/funding/concept-note.md`.
 
 Entity: **Treetable LLC** (public brand: **Temple Earth**,
-templeearth.cc) — US entity confirmed, SAM.gov registered.
-SBIR and federal lanes unblocked today. LLC → C-corp conversion is
-routine if an equity raise requires it.
+templeearth.cc) — US entity confirmed. SAM.gov account live
+2026-11-22 (Login.gov on terexmaps+samgov@gmail.com; 10 saved
+searches, alerts on) — entity/UEI registration still needed before
+bidding federal primes. SBIR and federal lanes unblocked today.
+LLC → C-corp conversion is routine if an equity raise requires it.
 
 ## Lane A — earned revenue, $0 capital (now)
 
