@@ -73,7 +73,9 @@ routine if an equity raise requires it.
 | Keeling Curve Prize | $50k+ | Annual (2026 closed Jan) | watching | GHG-quantification questions are a stretch — watch 2027 with real deployment data |
 | Breakthrough Energy Fellows | varies | Cohort | watching | Hard-tech climate fellowship — verify next cohort window |
 | Z Fellows | $10k | Rolling, ~1wk | **SUBMITTED** (Google Form, "Thanks for applying") | Fast founder residency grant — all required fields complete. Optional 1-min founder video left blank (must be founder on camera — same video can serve Carbon13) |
-| NVIDIA Inception | credits+tools (in-kind) | Rolling | watching | Free program; GPU/AI credits if ML detection scales up |
+| NVIDIA Inception | credits+tools (in-kind) | Rolling | **BLOCKED** | App requires an *individual* business email — hello@templeearth.cc rejected as alias; create e.g. thomas@templeearth.cc routing + mailbox access, then apply. Edge-AI detection framing, keep ReFi/credit language out ("crypto-adjacent" disqualifies) |
+| PCBWay sponsorship | coupons/fab discount | Rolling | **BLOCKED** | Signup gated by reCAPTCHA — user completes registration (form pre-fillable: terexmaps@gmail.com), then submit ecocell-v2 project + gerbers at /project/sponsor/ |
+| Hackster contests | hw + prizes | Rolling | **ACCOUNT READY** | Account created 2026-11-22 (terexmaps@gmail.com). Sustain the System closed Oct 25; AU 2027 Product contest open→Dec 21 but needs a Fusion .f3d design — real design work, candidate not submitted |
 | AWS Activate / Google for Startups | $1k–100k credits (in-kind) | Rolling | watching | Backup cloud credits; Activate self-serve tier is quick |
 | Elemental Impact — Project Track | $500k ask | Rolling | **SUBMITTED** | Intake form submitted 2026-10-25 (portal confirmed) — full app + deck; awaits screening |
 | SOSV HAX (Newark) | up to $550k | Rolling | **SUBMITTED** | Confirmation email received 2026-10-25 — review ~2 weeks; silence by month-end = pass |

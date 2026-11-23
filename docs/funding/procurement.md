@@ -33,8 +33,8 @@ Spec matrix outcome: meets ~95% of lines. **Deviations to file
 3. Config: BLE-serial config + SD `aru.json` file (vs vendor phone app).
 4. Warranty: 2-yr advance-replacement offered.
 
-**Draft question for coordinator (send before Dec 1 to
-tina.carollo@dfw.wa.gov):**
+**Draft question for coordinator — SENT 2026-11-22 to
+tina.carollo@dfw.wa.gov from terexmaps@gmail.com:**
 > Will WDFW consider an equivalent recorder meeting the acoustic
 > specifications (16-bit PCM .wav, omni built-in mic, programmable
 > schedules, SDXC, IP67) with documented deviations on battery runtime
@@ -51,11 +51,17 @@ render) · FOB destination freight in price · quote firm 60 days.
 - **SAM.gov saved searches:** PSC 5835; NAICS 334310, 334513, 334220;
   keywords: "acoustic recorder", "bio-acoustic", "autonomous recording
   unit", "air quality sensor", "environmental monitoring", "hydrophone"
-  → email alerts on
+  → email alerts on. **Blocked 2026-11-22:** needs login.gov session —
+  user signs in once, searches can be saved after.
 - **State portals:** WA WEBS · CA Cal eProcure · IID PlanetBids ·
-  CO BidNet (VSS) · TX SmartBuy/ESBD
+  CO BidNet (VSS) · TX SmartBuy/ESBD. **Blocked 2026-11-22:** WEBS
+  needs WA UBI + EIN; IID PlanetBids (portal 56032) needs business
+  address + tax ID — not in repo, user supplies.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
-  per-agency pages (NOAA, DOI, USDA, EPA)
+  per-agency pages (NOAA, DOI, USDA, EPA). 2026-11-22 sweep: EPA has
+  no active challenges; Halt the Hitchhiker is phase-gated to Phase 1
+  winners; ERDCWERX ERDC-2026-140 (nav-survey tech, closes Nov 23)
+  is bathymetry scope — not a fit.
 - **Teaming:** identify primes on turnkey awards; pitch node as
   acoustic/telemetry layer — 13 CFR 125.11 makes sub performance count
   as our past performance
