@@ -9,7 +9,7 @@ and bid artifacts. Status key matches FUNDING.md.
 
 | Notice | Agency | Due | Est. | Verdict |
 |---|---|---|---|---|
-| **PF260495TC — 96 Songmeter Mini (or equiv)** | WA WDFW | **Dec 8, 2026** | ~$51k + 1yr IDIQ tail | **Biddable** — or-equivalent; needs photoable unit + 3 deviations (below) |
+| **PF260495TC — 96 Songmeter Mini (or equiv)** | WA WDFW | **Dec 8, 2026** | $51k + 1yr IDIQ tail | **Biddable** — IFB pulled from WEBS; draft quote at `forms/PF260495TC-quote-draft.md`; needs Tina's equiv + UBI answers, SWV number, photoable unit, unit-price decision |
 | 140FF027Q0090 — chickadee acoustic analysis | US FWS | Dec 4, 2026 | $11.5k/501h | Marginal — PWS wants wildlife-biologist quals; quote viable only with a named bioacoustics partner before Dec 4 (CO: chelsea_devivo@ios.doi.gov; Q window already closed) |
 | 1240BD27Q0008 — 523 mini recorders | USDA FS | closed Nov 16 | — | Recurs ~2×/yr → next ~mid-2027, v2 target |
 | Space Force EM RFI (FA8810-26-RFI-EM) | USSF/SYD 810 | closed Feb 2026 | — | Program continues → watch for solicitation |
@@ -43,14 +43,22 @@ tina.carollo@dfw.wa.gov from terexmaps@gmail.com:**
 > companion app)?
 
 **Process requirements:** ~~WEBS registration~~ **DONE 2026-11-22**
-(Treetable LLC dba Temple Earth, FEIN on file, no WA UBI required for
-WEBS itself; password emailed to terexmaps@gmail.com; 12 commodity
-codes incl. 838-88 telemetry equip, 958-97 wildlife/fish mgmt svcs,
-926-93 air/gas/water testing+monitoring, 803-68 digital recorders;
-all 39 WA counties) · Statewide Vendor Payment (separate system, still
-open) · WA UBI for bid award (open question — out-of-state vendor) ·
-completed 9-page form · literature + photo (real unit, not render) ·
-FOB destination freight in price · quote firm 60 days.
+(Treetable LLC dba Temple Earth, FEIN on file; account verified —
+login works, password changed; **16 commodity codes incl. 220-34 +
+220-61, the exact codes WDFW coded this buy under**; all 39 WA
+counties) · ~~Statewide Vendor Payment~~ **DocuSign form filled
+2026-11-22** — awaits Thomas's signature, then 5–7 business days to
+SWV number · WA UBI — **question sent to Tina 2026-11-22** (Q&A window
+open to Dec 1) whether out-of-state vendor can leave it blank ·
+9-page form — **drafted at `docs/funding/forms/PF260495TC-quote-draft.md`**
+against the actual IFB (pulled from WEBS 2026-11-22) · literature +
+photo (real unit, not render) · FOB destination freight in price ·
+quote firm 60 days · delivery by Jan 29, 2027.
+
+**Award-methodology caveat (from the IFB):** for buys ≤$150k WDFW
+awards to the highest-ranked WA-certified small/veteran business if
+one bids; a Colorado LLC is not a WA small business, so we must win
+on lowest responsive responsible price outright.
 
 ## Standing setup (week 1 actions)
 
@@ -59,8 +67,10 @@ FOB destination freight in price · quote firm 60 days.
   unit", "air quality sensor", "environmental monitoring", "hydrophone"
   → email alerts on. **Blocked 2026-11-22:** needs login.gov session —
   user signs in once, searches can be saved after.
-- **State portals:** WA WEBS **REGISTERED 2026-11-22** · CA Cal eProcure ·
-  IID PlanetBids · CO BidNet (VSS) · TX SmartBuy/ESBD.
+- **State portals:** WA WEBS **REGISTERED + VERIFIED 2026-11-22**
+  (login confirmed; commodity profile now covers 220-34/220-61 —
+  the codes WA acoustic-recorder buys are posted under) ·
+  CA Cal eProcure · IID PlanetBids · CO BidNet (VSS) · TX SmartBuy/ESBD.
   **Blocked 2026-11-22:** IID PlanetBids (portal 56032) needs business
   address + tax ID — not in repo, user supplies.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
