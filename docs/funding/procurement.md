@@ -86,7 +86,13 @@ on lowest responsive responsible price outright.
   completion (~5 min) at
   `caleprocure.ca.gov/pages/BidderRegistration-BS3/bidder-registration-1.aspx`
   — FEIN 861264694, company Treetable LLC, URL templeearth.cc are
-  the only step-1 fields. CO BidNet + TX ESBD still need accounts.
+  the only step-1 fields.
+  **CO BidNet Direct (RMEPS/SOVRA):** terexmaps@gmail.com already
+  has an account (bid-invite mail since 2022) — password-recovery
+  sent 2026-11-22; once in, update org to Treetable LLC + set
+  bid categories.
+  **TX ESBD/CMBL:** registration carries a **$70/yr fee** —
+  user decision before we enroll.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
   per-agency pages (NOAA, DOI, USDA, EPA). 2026-11-22 sweep: EPA has
   no active challenges; Halt the Hitchhiker is phase-gated to Phase 1
