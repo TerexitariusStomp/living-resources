@@ -42,9 +42,15 @@ tina.carollo@dfw.wa.gov from terexmaps@gmail.com:**
 > fix vs phone-set), and configuration interface (BLE/SD-file vs
 > companion app)?
 
-**Process requirements:** WEBS registration · Statewide Vendor Payment ·
-WA UBI · completed 9-page form · literature + photo (real unit, not
-render) · FOB destination freight in price · quote firm 60 days.
+**Process requirements:** ~~WEBS registration~~ **DONE 2026-11-22**
+(Treetable LLC dba Temple Earth, FEIN on file, no WA UBI required for
+WEBS itself; password emailed to terexmaps@gmail.com; 12 commodity
+codes incl. 838-88 telemetry equip, 958-97 wildlife/fish mgmt svcs,
+926-93 air/gas/water testing+monitoring, 803-68 digital recorders;
+all 39 WA counties) · Statewide Vendor Payment (separate system, still
+open) · WA UBI for bid award (open question — out-of-state vendor) ·
+completed 9-page form · literature + photo (real unit, not render) ·
+FOB destination freight in price · quote firm 60 days.
 
 ## Standing setup (week 1 actions)
 
@@ -53,9 +59,9 @@ render) · FOB destination freight in price · quote firm 60 days.
   unit", "air quality sensor", "environmental monitoring", "hydrophone"
   → email alerts on. **Blocked 2026-11-22:** needs login.gov session —
   user signs in once, searches can be saved after.
-- **State portals:** WA WEBS · CA Cal eProcure · IID PlanetBids ·
-  CO BidNet (VSS) · TX SmartBuy/ESBD. **Blocked 2026-11-22:** WEBS
-  needs WA UBI + EIN; IID PlanetBids (portal 56032) needs business
+- **State portals:** WA WEBS **REGISTERED 2026-11-22** · CA Cal eProcure ·
+  IID PlanetBids · CO BidNet (VSS) · TX SmartBuy/ESBD.
+  **Blocked 2026-11-22:** IID PlanetBids (portal 56032) needs business
   address + tax ID — not in repo, user supplies.
 - **Prizes:** usa.gov/challenges (Challenge.gov sunset Mar 2026) +
   per-agency pages (NOAA, DOI, USDA, EPA). 2026-11-22 sweep: EPA has
