@@ -133,6 +133,11 @@ const concepts = [
     description: `Your own phone or laptop as a listener. The browser asks first, checking happens on the device, and you can take it back any time.<br/>${chips(['federated'])}`,
   },
   {
+    title: 'Earth brick',
+    icon: 'tabler:building',
+    description: `Soil squeezed dry into a hard block — no kiln, no added water, no cement. Ours come out of a log splitter.<br/>${chips(['built'])}`,
+  },
+  {
     title: 'Market report',
     icon: 'tabler:chart-line',
     description: `A guess at how much people spend on something, made by market researchers. Useful direction — not a measurement.<br/>${chips(['market'])}`,
@@ -589,6 +594,100 @@ const field: Row[] = [
       <p class="text-muted border-l-2 border-leaf/40 pl-4 text-sm italic">{cloud.thesis}</p>
     </div>
     <div class="mt-6 text-center"><TierLink anchor="truth-cloud-map" tier="vision" /></div>
+  </WidgetWrapper>
+
+  <!-- ======================= first field season: Mars College ======================= -->
+  <WidgetWrapper id="pilot" isDark containerClass="max-w-6xl">
+    <Headline
+      tagline="The first season in the field"
+      title="Built from the ground it stands on"
+      subtitle="This winter the living cloud goes outside for real. Three months at Mars College — a camp rebuilt by hand each year on a dry lake bed by the Salton Sea. Even the build tests 'uses less': the walls come out of the ground underfoot. No added water. No cement."
+      classes={{ container: 'max-w-4xl' }}
+    />
+
+    <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
+      <div class="card p-5 text-center">
+        <div class="font-heading text-2xl font-bold text-clay">~$500</div>
+        <div class="text-default mt-1 text-sm">a used log splitter becomes the whole brick press</div>
+        <div class="text-muted mt-1 font-mono text-xs" data-reading="skip">$350 donor + ~$150–300 steel mold</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="font-heading text-2xl font-bold text-clay">0</div>
+        <div class="text-default mt-1 text-sm">added water, added cement — dry ground pressed straight to brick</div>
+        <div class="text-muted mt-1 font-mono text-xs" data-reading="skip">unstabilized · ~500–700 psi compaction</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="font-heading text-2xl font-bold text-clay">~4 yrs</div>
+        <div class="text-default mt-1 text-sm">test bricks have sat outdoors with no cover — still sound</div>
+        <div class="text-muted mt-1 font-mono text-xs" data-reading="skip">internally measured · desert exposure</div>
+      </div>
+    </div>
+
+    <Features2
+      tagline="The earthen build"
+      title="A press anyone can copy, walls that melt back"
+      columns={3}
+      items={[
+        {
+          title: 'A splitter is already a press',
+          description:
+            'A log splitter is a hydraulic press with a beam, a pump and a 25-ton ram. Add a steel mold and it squeezes dry ground into hard bricks. Millions of these machines are already out there.',
+          icon: 'tabler:tool',
+        },
+        {
+          title: 'Arched halls, no forms',
+          description:
+            'Bricks stack dry — no mortar — into leaning vaults banked with earth. First up: a two-room hall of about 2,400 bricks, with bass ports tuned into the walls themselves.',
+          icon: 'tabler:building',
+        },
+        {
+          title: 'Then it goes back',
+          description:
+            'When the season ends the building un-stacks the way it went up. Bricks are stored for reuse or slake back into the ground, the pit is refilled — nothing is demolished, nothing is thrown away.',
+          icon: 'tabler:recycle',
+        },
+      ]}
+    />
+
+    <div class="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        [
+          {
+            when: 'Nov–Dec 2026',
+            what: 'Press the bricks',
+            note: 'Build the splitter-press, then about 2,400 bricks from the site\u2019s own soil.',
+          },
+          {
+            when: 'Jan 11, 2027',
+            what: 'Season opens',
+            note: 'Mars College begins — the listeners\u2019 first field test outdoors.',
+          },
+          {
+            when: 'This winter',
+            what: 'Raise the hall',
+            note: 'A two-room arched hall, earth banked against its walls — about a week of stacking.',
+          },
+          {
+            when: 'Later trips',
+            what: 'The big dome',
+            note: 'A 32-ft dome for about 80 people — then it all un-stacks back to earth.',
+          },
+        ].map((s) => (
+          <div class="card p-5">
+            <div class="text-clay font-mono text-xs uppercase tracking-wide" data-reading="skip">
+              {s.when}
+            </div>
+            <div class="text-heading mt-1 font-semibold">{s.what}</div>
+            <p class="text-muted mt-1 text-sm">{s.note}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="text-muted mx-auto mt-8 max-w-3xl border-l-2 border-clay/40 pl-4 text-sm italic">
+      The bricks are proven; the buildings are this winter's plan — modeled and costed, not yet standing.
+    </p>
+    <div class="mt-6 text-center"><TierLink anchor="truth-mars-build" tier="built" /></div>
   </WidgetWrapper>
 
   <!-- ======================= is it real ======================= -->

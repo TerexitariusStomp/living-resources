@@ -113,4 +113,17 @@ export const honesty: HonestyRow[] = [
       numbers from our funding docs, but billing isn't wired and no revenue is claimed. The ladder is the plan, in
       order: services → hardware → catalogue → credit rails.`,
   },
+  {
+    id: 'truth-mars-build',
+    title: '"Built from the ground it stands on"',
+    plain:
+      'The bricks are real — the oldest have sat outside about four years with no cover. The press build and the Mars buildings are this winter\u2019s plan, not standing yet.',
+    body: `A used ~25-ton log splitter <em>is</em> the press — beam = frame, stock cylinder = ram; a steel mold adds
+      ~$150–300 for a ~$460–635 all-in plant. Dry, unstabilized on-site soil (no added water, no cement) → 8×10″
+      dome, 6×12″ wall and 10×10″ paver units at ~500–700 psi compaction. First structure: an earth-sheltered
+      two-cell vault (~2,400 units, ~5 days with pre-pressed bricks + excavator); a 32-ft crew dome (~2,450 units)
+      is a later trip. Bermed-vault seismic numbers (~2.7 g envelope) come from our own analytic screening —
+      <em>modeled, not yet built, not independently verified</em>. Decommission is designed in: unstack, refill
+      the pit, bricks crib for reuse or slake back to earth.`,
+  },
 ];

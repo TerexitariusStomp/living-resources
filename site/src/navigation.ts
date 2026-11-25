@@ -5,6 +5,7 @@ export const headerData = {
     { text: 'How it works', href: getPermalink('/#how') },
     { text: 'Try it', href: getPermalink('/#try') },
     { text: 'Is it real?', href: getPermalink('/#proof') },
+    { text: 'Mars ’27', href: getPermalink('/#pilot') },
     { text: 'Developers', href: getPermalink('/developers') },
   ],
   actions: [{ text: 'Get involved', href: getPermalink('/#join') }],
@@ -16,6 +17,7 @@ export const footerData = {
       title: 'The project',
       links: [
         { text: 'Home', href: getPermalink('/') },
+        { text: 'Mars College pilot', href: getPermalink('/#pilot') },
         { text: 'For developers', href: getPermalink('/developers') },
         { text: 'Pitch deck', href: '/temple-earth-deck.pdf' },
       ],
