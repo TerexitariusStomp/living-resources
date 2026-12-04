@@ -1,0 +1,56 @@
+component,physical_pin,function_net,verification_status,notes
+U5,6,SYS_3V3,footprint-verified,VBAT supply; final backup-domain decision pending
+U5,8,RTC_FOUT,footprint-verified,RX8900CE FOUT/LSE-bypass candidate; STM32 clock compatibility pending
+U5,25,U5_NRST,footprint-verified,reset
+U5,26-29,"HYDRO_AIN,ULTRA_AIN,C4D_P,C4D_N",ST-open-pin-data-verified,PC0-PC3 = ADC1_IN1-IN4/ADC4_IN1-IN4
+U5,34,GNSS_1PPS,ST-open-pin-data-verified,PA0 TIM2_CH1/TIM5_CH1 input capture
+U5,36-37,"U5_S3_TX,U5_S3_RX",ST-open-pin-data-verified,PA2/PA3 = USART2_TX/RX
+U5,40-45,"SENSOR_PWR_EN,LORA_PWR_EN,CAM_PWR_EN,S3_PWR_EN,VBAT_ADC,IBUS_ADC",ST-open-pin-data-verified,PA4-PA7 GPIO; PC4/PC5 = ADC1_IN13/IN14
+U5,46-47,"PIR_WAKE,BAT_CUT_EN",ST-open-pin-data-verified,PB0/PB1 GPIO+EXTI
+U5,92-93,"GNSS_TX,GNSS_RX",ST-open-pin-data-verified,PG7/PG8 = LPUART1_TX/RX; fixes PB10/PB12 conflict
+U5,69,NC_U5_69,reserved,PB10 freed; USART3_TX conflicts with PD8 debug UART
+U5,73,NC_U5_73,reserved,PB12 freed; no UART RX function on this pin
+U5,77-78,"U5_UART_TX,U5_UART_RX",ST-open-pin-data-verified,PD8/PD9 = USART3_TX/RX debug
+U5,98-99,SDMMC_D0/D1,ST-open-pin-data-verified,PC8/PC9 = SDMMC1_D0/D1
+U5,100,SD_CD,ST-open-pin-data-verified,PA8 GPIO
+U5,101-102,"U5_RAK_TX,U5_RAK_RX",ST-open-pin-data-verified,PA9/PA10 = USART1_TX/RX
+U5,103-104,"NC_U5_103,NC_U5_104",reviewed-reserved,PA11/PA12 USB left unconnected — S3 owns the USB-C port (avoids dual-host topology)
+U5,105,SWDIO,pin-verified,PA13
+U5,109,SWCLK,pin-verified,PA14
+U5,60,PDM_CLK,ST-open-pin-data-verified,PE9 ADF1_CCK0 per STM32_open_pin_data STM32U575ZGTx.xml
+U5,63,PDM_DATA,ST-open-pin-data-verified,PE10 ADF1_SDI0 per STM32_open_pin_data STM32U575ZGTx.xml
+U5,110,NC_U5_110,reserved,PA15/JTDI debug pin; not suitable for PDM
+U5,111-113,"SDMMC_D2,SDMMC_D3,SDMMC_CK",ST-open-pin-data-verified,PC10/PC11/PC12 = SDMMC1_D2/D3/CK
+U5,116,SDMMC_CMD,ST-open-pin-data-verified,PD2 = SDMMC1_CMD
+U5,136,NC_U5_136,reserved,PB6 MDF1_SDI5-capable spare; NC in v1
+U5,139-140,"I2C_ENV_SCL,I2C_ENV_SDA",ST-open-pin-data-verified,PB8/PB9 = I2C1_SCL/SDA
+U5,"16,30,38,51,61,71,83,94,107,120,130,143",GND,footprint-verified,VSS/VSSA/VREF-
+U5,"17,32,33,39,52,62,72,84,95,106,108,121,131,144",SYS_3V3,footprint-verified,VDD/VDDA/VREF+/VDDUSB rails
+U5,70,VCAP,footprint-verified,core capacitor
+U_S3,1,S3_RF_IN,datasheet-verified,ESP32-S3FH4R2 LNA_IN/RF — Economic respin bare chip
+U_S3,"2,3,20,29,46,55,56",SYS_3V3,datasheet-verified,VDD3P3/VDD3P3_RTC/VDD_SPI/VDD3P3_CPU/VDDA rails
+U_S3,4,S3_EN,datasheet-verified,CHIP_PU — 10k pull-up + 1uF RC delay
+U_S3,5,S3_BOOT,datasheet-verified,GPIO0 boot strap — 10k pull-up
+U_S3,9-12,"CAM_D0-D3",datasheet-verified,GPIO4-7 LCD_CAM-capable
+U_S3,13,CAM_XCLK,datasheet-verified,GPIO8
+U_S3,14-15,"S3_RAK_TX,S3_RAK_RX",datasheet-verified,GPIO9/10 UART1
+U_S3,16-19,"CAM_PCLK,CAM_VSYNC,CAM_HREF,CAM_SDA",datasheet-verified,GPIO11-14
+U_S3,"21-24","CAM_D4,CAM_D5,CAM_D6,CAM_D7",datasheet-verified,GPIO15/16(XTAL_32K pads)/17/18
+U_S3,25-26,"USB_DM,USB_DP",datasheet-verified,GPIO19/20 native USB
+U_S3,27,CAM_SCL,datasheet-verified,GPIO21
+U_S3,37,PIR_WAKE,datasheet-verified,GPIO47 (SPICLK_P pad)
+U_S3,47-48,"U5_S3_TX,U5_S3_RX",datasheet-verified,GPIO41/42 (MTDI/MTMS) UART2
+U_S3,49-50,"S3_UART_TX,S3_UART_RX",datasheet-verified,GPIO43/44 UART0
+U_S3,51,S3_STRAP45,datasheet-verified,GPIO45 strap — 10k pull-down (VDD_SPI=3.3V)
+U_S3,52,S3_STRAP46,datasheet-verified,GPIO46 strap — 10k pull-down (SPI boot)
+U_S3,53-54,"S3_XTAL_N,S3_XTAL_P",datasheet-verified,40MHz crystal + 24nH series + load caps
+U_S3,57,GND,datasheet-verified,EP thermal pad
+U_S3,"6,7,8,28,30-36,38-45",NC_U_S3_*,reserved,GPIO1-3/26-32 SPI flash/33-38/39-40 JTAG/48 unused
+U_ENV,1-4,"I2C_ENV_SDA,I2C_ENV_SCL,SENSOR_3V3,GND",datasheet-verified,SHT40-AD1B-R2 DFN-4 (was AHT20)
+U_LORA,1-2,"U5_RAK_RX,U5_RAK_TX",symbol+footprint-verified,UART2 PA3/PA2 reserved diagnostic/control
+U_LORA,4-5,"S3_RAK_RX,S3_RAK_TX",symbol+footprint-verified,UART1 PB6/PB7 primary AT/P2P bearer
+U_LORA,"11,17,18,23,28",GND,symbol+footprint-verified,module grounds
+U_LORA,12,LORA_RF,symbol+footprint-verified,-SM-NI RF solder pad; antenna hand-fit at bring-up
+U_LORA,21,RAK_BOOT,symbol+footprint-verified,BOOT0
+U_LORA,22,RAK_RST,symbol+footprint-verified,reset
+U_LORA,24,LORA_3V3,symbol+footprint-verified,VDD

@@ -1,0 +1,10 @@
+rail,source,nominal_v,continuous_ma,peak_ma,shed_order,owner,notes
+SYS_3V3,TPS63802,3.3,250,900,always-on-critical,U5+S3 base,system rail after input/battery OR path
+S3_3V3,SYS_3V3,3.3,120,500,3,ESP32-S3,Wi-Fi/BLE/camera bursts dominate
+LORA_3V3,SYS_3V3 via load switch,3.3,35,130,4,RAK3172-TE,TX bursts; duty-cycle managed
+CAM_2V8_1V2,SYS_3V3 via camera rails,1.2-2.8,40,120,5,OV2640,gated with camera
+SD_3V3,SYS_3V3,3.3,30,150,2,microSD,write bursts; graceful flush required
+SENSOR_3V3A,SYS_3V3 via load switch,3.3,15,60,6,env/analog heads,quiet analog domain
+GNSS_3V3,SYS_3V3 via load switch,3.3,25,80,6,ATGM332D,hot-start versus cold-start duty cycle
+CHG_IN,USB/solar input,4.6-5.5,500,1000,n/a,CN3165,input-priority path; charger current programmed
+BAT_1S,protected pack,3.0-4.2,500,1200,n/a,XB8089AF+LM66100,solar charging simultaneous when input sufficient

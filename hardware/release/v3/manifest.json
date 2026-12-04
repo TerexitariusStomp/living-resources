@@ -1,0 +1,44 @@
+{
+  "schema": "ecocell-v3-release-manifest/1",
+  "hardware_rev": "v3.0-pilot",
+  "status": "pre-release-blocked",
+  "design_scaffold": "routed-draft",
+  "sale_allowed": false,
+  "sale_markets": [],
+  "sale_radio": {
+    "mcu": "ESP32-S3-WROOM-1-N8R2",
+    "lora": "RAK3172-TE",
+    "initial_profile": "us-dts-500k-sf8-rak3172te-v1"
+  },
+  "engineering_only": [
+    "ESP32-S3FH4R2",
+    "Ra-01SH"
+  ],
+  "generated_artifacts": [
+    "electrical/ecocell-v3.kicad_sch",
+    "electrical/ecocell-v3.kicad_pcb",
+    "electrical/ecocell-v3.kicad_pro",
+    "electrical/ecocell-v3.net",
+    "electrical/ecocell-v3.dsn",
+    "electrical/ecocell-v3.ses",
+    "electrical/ecocell-v3-schematic.pdf",
+    "electrical/ecocell-v3-cpl.csv",
+    "electrical/drc-report.txt",
+    "electrical/fab/"
+  ],
+  "required_before_release": [
+    "peer-reviewed-schematic-and-routed-pcb",
+    "s3-gpio-pin-map-review",
+    "copper-pours-rf-keepout-and-impedance-rules",
+    "fab-package-review-signoff",
+    "controlled-bom-cpl-centroid",
+    "u5-firmware-peripheral-drivers-and-on-target-validation",
+    "s3-firmware-peripheral-drivers-and-on-target-validation",
+    "rak3172te-rui3-bearer-validation",
+    "battery-and-power-path-validation",
+    "radio-and-host-emc-evidence",
+    "mechanical-and-ingress-validation",
+    "field-pilot",
+    "market-matrix-sale-enabled-row"
+  ]
+}

@@ -17,7 +17,7 @@ PYTHON3   ?= python3
 SCM_TESTS := tests/e2e/sensing-cell.scm tests/e2e/refused-lanes.scm tests/e2e/write-lanes.scm tests/e2e/connectome-witness.scm tests/e2e/federated.scm tests/e2e/backhaul.scm
 ADOPTED_STUBS := adapters/reticulum.scm adapters/mic.scm adapters/camera.scm adapters/sonar.scm adapters/c4d.scm adapters/weather.scm adapters/connectome.scm adapters/federated.scm adapters/birdweather.scm adapters/sensor-community.scm adapters/raspberry-shake.scm adapters/usgs-water.scm adapters/argo.scm adapters/neon.scm adapters/phenocam.scm adapters/orcasound.scm adapters/safecast.scm adapters/inat.scm adapters/purpleair.scm adapters/ebird.scm adapters/motus.scm adapters/goe.scm adapters/rfcx.scm adapters/frogid.scm adapters/lg-sonic.scm adapters/opensprinkler.scm adapters/farmbot.scm adapters/ttn.scm adapters/husqvarna.scm adapters/reef-pi.scm adapters/webnode.scm adapters/backhaul.scm firmware/node/ezo.py firmware/node/sps30.py
 FIRST_PARTY := module/living adapters tests/e2e firmware deploy/policies/living
-CUSTOM_BUDGET ?= 4200
+CUSTOM_BUDGET ?= 4600
 
 test:
 ifeq ($(strip $(GUILE)),)
@@ -68,6 +68,10 @@ else
 	done
 endif
 	@set -e; for t in tools/edge/test_durable_ingest.py tools/edge/test_classify.py tools/edge/test_water_evidence.py; do PYTHONPATH=tools/edge $(PYTHON3) $$t; done
+	@PYTHONPATH=. $(PYTHON3) -m unittest tests.unit.test_v3_regulatory tests.unit.test_market_matrix tests.unit.test_release_v3
+	@$(PYTHON3) tools/compliance/check_market_matrix.py hardware/release/v3/compliance/MARKET-MATRIX.csv
+	@$(PYTHON3) tools/compliance/check_release_v3.py
+	@gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/common/c firmware/common/c/v3_regulatory.c firmware/common/c/v3_power.c firmware/common/c/v3_frame.c tests/unit/test_v3_firmware.c -o /tmp/test_v3_firmware && /tmp/test_v3_firmware
 
 check-custom-budget:
 	@$(PYTHON3) -c 'import os,sys; exts=(".scm",".py",".rego"); roots="$(FIRST_PARTY)".split(); files=[os.path.join(dp,f) for r in roots for dp,_,fs in os.walk(r) for f in fs if f.endswith(exts)]+["AGENTS.md","Makefile"]; total=sum(len(open(f,errors="replace").readlines()) for f in files if os.path.isfile(f)); stubs=sum(len(open(f).readlines()) for f in "$(ADOPTED_STUBS)".split()); custom=total-stubs; print("adopted-stub LOC: %d | custom non-stub LOC: %d | total: %d | budget: %d" % (stubs,custom,total,$(CUSTOM_BUDGET))); sys.exit(1 if custom>$(CUSTOM_BUDGET) else 0)'

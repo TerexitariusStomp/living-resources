@@ -1,0 +1,12 @@
+test_point,signal,expected,fixture,notes
+TP_VIN,input 5V,4.6-5.5V under rated load,pogo/bench supply,verify reverse/OVP behavior
+TP_VBAT_RAW,cell side,3.0-4.2V approved pack,battery simulator,protection input
+TP_VBAT_PROT,protected battery side,0 or 3.0-4.2V,battery simulator,cutoff/recovery observable
+TP_VSYS,OR output,selected input voltage,rail probe,no battery/USB backfeed
+TP_3V3,system rail,3.3V ±5%,rail probe,brownout/transient test
+TP_CHG,charger status/config,CN3165 charge state,rail probe,NTC/charge termination
+TP_U5_SWD,U5 SWDIO/SWCLK/NRST/GND,programming access,pogo,production flashing
+TP_U5_UART,U5 UART/log,3.3V UART,pogo,manifest/self-test
+TP_S3_UART0,S3 UART0/EN/BOOT,3.3V UART,pogo,recovery/provisioning
+TP_ISNS,INA180 output,calibrated current slope,ADC calibration,unit calibration stored
+TP_1PPS,GNSS 1PPS,1Hz timing pulse,logic capture,timestamp discipline

@@ -97,6 +97,36 @@ robert-hh BME280 driver (MIT-style, Bosch compensation math). Deploy
 copies both to the flash root beside `main.py`; see each `UPSTREAM`
 file and `docs/RNODE-MESH.md`.
 
+## Production firmware — `firmware/common/`, `firmware/u5/`, `firmware/s3/`
+
+v3 sale architecture separates deterministic scientific capture (STM32U5)
+from transport/provisioning (ESP32-S3-WROOM) and RAK3172-TE radio policy.
+The U5 tree builds a real HAL image (needs arm-none-eabi-gcc +
+STM32CubeU5); the S3 tree is an ESP-IDF project (needs IDF toolchain).
+Both are still pre-bring-up drafts.
+
+| File | Role | Status |
+|---|---|---|
+| `common/c/v3_regulatory.c` + `.h` | portable radio-profile/RAK3172 config validator shared by U5/S3 host tests | built — host-tested |
+| `common/c/v3_power.c` + `.h` | input/battery/charge selection and battery-safety state logic | built — host-tested |
+| `common/c/v3_frame.c` + `.h` | v3 frame metadata validation + CRC16 transport helper | built — host-tested |
+| `u5/src/main.c` | U5 recorder state machine; real HAL bring-up path under `-DSTM32U575xx` | building |
+| `u5/src/power_sense.c` + `.h` | ADC1 VBAT/IBUS sampling (PC4/PC5, INA180 scale) | building |
+| `u5/src/uartx.c` + `.h` | shared polled-UART helper (pin mux, TX, line RX) | building |
+| `u5/src/rak_uart.c` + `.h` | RAK3172-TE RUI3 AT bearer on USART1 (PA9/PA10) | building |
+| `u5/src/gnss_lpuart.c` + `.h` | ATGM332D NMEA reader on LPUART1 (PG7/PG8) + GGA parse | building |
+| `u5/src/env_i2c.c` + `.h` | I2C1 env head: SHT40/HP203B/BH1730 (PB8/PB9) | building |
+| `u5/src/s3_link.c` + `.h` | U5→S3 framed link on USART2, v3_frame CRC16 | building |
+| `u5/src/dbg_uart.c` + `.h` | USART3 debug console (PD8/PD9) | building |
+| `u5/src/pdm_adf.c` + `.h` | T5837 PDM mic via ADF1 (PE9 CCK0 / PE10 SDI0) | building |
+| `u5/src/sd_spool.c` + `.h` | SDMMC1 raw-block spool (PC8-12, PD2) | building |
+| `u5/Makefile` | arm-none-eabi-gcc build → `build/ecocell-u5.elf/.bin/.hex` (uses STM32CubeU5 + GNU Arm toolchain under `~/.local/opt`) | building |
+| `u5/platform/stm32u5xx_hal_conf.h` | HAL module selection for the v1 recorder image | building |
+| `u5/platform/STM32U575ZGTx_FLASH.ld` | 1 MB flash / 768 KB SRAM link layout | building |
+| `s3/CMakeLists.txt` + `s3/sdkconfig.defaults` | ESP-IDF project root (esp32s3, 8 MB flash) | building |
+| `s3/main/CMakeLists.txt` + `s3/main/app_main.c` | IDF component wiring `s3_entry` into `app_main` | building |
+| `s3/src/main.c` | S3 provisioning/transport state machine; RF blocked until profile/consent validate | stub |
+
 ## Policy mirrors — `deploy/policies/living/`
 
 | File | Mirrors |
@@ -117,6 +147,15 @@ file and `docs/RNODE-MESH.md`.
 | `e5/relay_check.py` | E5 graduation harness — relays an encoded observation through every packed connectome, checks replay determinism (local + optional deployed-verifier legs) and input→output provenance digests, emits a SAIDed bundle. Honest bound: preserved wiring only; the refused `hop` lane is untouched |
 | `connectome/lif.py` | deterministic Q24 LIF inference over packed int4 CSR connectomes; canonical input SAIDs |
 | `connectome/bench.py` | evidenced efficiency vs dense/sparse machine baselines (measured, incl. unfavorable cells) |
+| `compliance/regulatory.py` | shared v3 regulatory-profile parser/validator used by provisioning and tests |
+| `compliance/check_market_matrix.py` | fails sale-enabled market rows missing approvals, evidence, local-rep, label, EPR, battery, importer, export, or owner fields |
+| `compliance/check_release_v3.py` | validates the repository-side v3 release package boundary and keeps sale blocked pending physical evidence |
+| `provision/adapters.py` | auditable OpenOCD/esptool flash-plan adapter; renders by default and executes only when explicitly requested |
+| `provision/provision.py` | dry-run-safe v3 unit manifest + flash-plan generator; validates regulatory profile and records credential fingerprints without plaintext secrets |
+| `../tests/unit/test_v3_regulatory.py` | unit checks for US DTS profile validation and blocked engineering/raw-SF12 profiles |
+| `../tests/unit/test_market_matrix.py` | unit check that no incomplete market row is marked sale-enabled |
+| `../tests/unit/test_release_v3.py` | release-package and flash-adapter dry-run checks |
+| `../tests/unit/test_v3_firmware.c` | host-side checks for v3 radio profile, power selection, metadata, and CRC logic |
 ## Worker API — `workers/compute-api/`
 
 Deployed: `connectome-compute-api.terexmaps.workers.dev`.
@@ -150,6 +189,9 @@ provenance. Custom code budget: **<5% of everything shipped**
 | `gen_carrier.py` | generates `hardware/pcb/ecocell-carrier.kicad_pcb` (100×80 mm) via pcbnew |
 | `gen_node.py` | generates `hardware/pcb/ecocell-node.kicad_pcb` (100×100 mm integrated node) |
 | `export_asm.py` / `export_node_assy.py` | BOM + pick-and-place (CPL) export for manufacturing |
+| `gen_v3_sch.py` | generates the v3 logical schematic using verified KiCad pin numbering for U5/S3/RAK where available |
+| `gen_v3_pcb.py` | generates the v3 net-assigned board placement for autorouting |
+| `route_v3.py` | autoroutes the generated PCB via FreeRouting (DSN→SES→DRC-clean routed board) |
 
 ## Stubs / known gaps
 

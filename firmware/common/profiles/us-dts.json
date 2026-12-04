@@ -1,0 +1,32 @@
+{
+  "profile_id": "us-dts-500k-sf8-rak3172te-v1",
+  "market": "US",
+  "hardware_sku": "RAK3172-TE-9-SM-I",
+  "wifi_country": "US",
+  "lora_band": {
+    "name": "US915-DTS",
+    "min_hz": 903000000,
+    "max_hz": 914200000,
+    "max_power_dbm": 21.0,
+    "requires_dwell": false,
+    "requires_lbt": false
+  },
+  "lora_mode": "us-dts-500k-sf8",
+  "bandwidth_hz": 500000,
+  "spreading_factor": 8,
+  "channels": [
+    903000000,
+    904600000,
+    906200000,
+    907800000,
+    909400000,
+    911000000,
+    912600000,
+    914200000
+  ],
+  "antenna_id": "rak-certified-2.3dbi-ipex-v1",
+  "antenna_gain_dbi": 2.3,
+  "firmware_image": "RAK3172-T_latest",
+  "allowed": true,
+  "notes": "Initial US sale baseline pending final grant/lab verification; blocks arbitrary fixed-channel narrowband P2P."
+}

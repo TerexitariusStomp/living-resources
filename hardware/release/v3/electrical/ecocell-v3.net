@@ -1,0 +1,8641 @@
+(export
+	(version "E")
+	(design
+		(source "/home/shredder/Documents/living-resources/hardware/release/v3/electrical/ecocell-v3.kicad_sch")
+		(date "2026-12-03T21:30:07")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "ecocell-v3 — logical connectivity scaffold")
+				(company "living-resources")
+				(rev "DRAFT-A")
+				(date)
+				(source "ecocell-v3.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6ba63eb3-db97-4839-9551-3c0bde8c8375")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "57ba3787-4f3a-47b7-bd18-87ce4e7883b1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c50f4c14-b053-4d43-bdc9-a21e2e3bb20d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "60f273a5-8310-458f-99a6-c5032da10232")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa5bf339-a0e0-4578-80aa-54d50904c75d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3ba3cc4d-f328-4a02-8f64-40b45972f4a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C7")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fcf39be7-bd63-4b38-85c1-6c743cc13e59")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100nF 0603 decoupling")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C8")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "928dfb07-550d-4d38-a03b-db2c1a5a1c6e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "2.2uF 0805 VCAP")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C9")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c375031d-4e71-4853-a465-d57ed69972ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100nF 0603 S3 supply")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C10")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4c3168dc-fcad-43d3-8cd3-b4c9b6251f8a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF 0603 S3 supply")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C11")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1eb5036a-9f8f-495d-a98e-6b75f256de6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "10uF 0805 S3 bulk")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C12")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6828b992-d91d-476f-8680-35454d675f45")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100nF 0603 LoRa rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C13")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f35a672a-8be3-44c0-9120-f77cdad5d352")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C14")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "674a917b-2073-47f8-ba4d-aa381eace000")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C15")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "43a19d79-1965-4ff3-9ddb-3dd1ce8f8b19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C16")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6f7e3563-2f45-4846-aa4e-9158efb9cbae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C17")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1abcef1f-b159-46f1-9b1e-f11d1fd0e671")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C18")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b6475db1-bce8-4753-a843-fec4251cfc09")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "100nF 0603 sensor rail")
+			(footprint "Capacitor_SMD:C_0603")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C19")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "036a3023-f775-413a-8083-cc024ea13e1f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C20")
+			(value "10uF 0805 VIN")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C20")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "91538812-21f3-45cd-ace8-cbf32326431c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "10uF 0805 VIN")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C21")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3c31abd8-1462-4cee-8a11-86b233acf0bb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "22uF 0805 SYS_3V3")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C22")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4b00dcee-a632-46f5-b0ae-74f5b3981ef8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "22uF 0805 SYS_3V3")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C23")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1524bebf-2a82-474f-85ae-f4e1e1b57956")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C24")
+			(value "10uF 0805 VBAT")
+			(footprint "Capacitor_SMD:C_0805")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "C24")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cef3991a-7424-4706-a994-3d4c6996c602")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "input TVS SMAJ5.0A")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "D1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6c834d81-0c0e-4beb-981e-b91c442eb8fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "input polyfuse 0.75A")
+			(footprint "Fuse:PTC_1206")
+			(fields
+				(field
+					(name "Footprint") "Fuse:PTC_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "F1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f32515b-86a3-451b-b132-9610d1f05740")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_ANT_LORA")
+			(value "approved LoRa antenna path")
+			(footprint "RF_Connector:IPEX")
+			(fields
+				(field
+					(name "Footprint") "RF_Connector:IPEX")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_ANT_LORA")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed05ad0f-e61c-454e-9c87-10e39ac9f9b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_BAT")
+			(value "approved 1S pack + NTC")
+			(footprint "Connector:Battery_3P")
+			(fields
+				(field
+					(name "Footprint") "Connector:Battery_3P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_BAT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5c98ba5-f0ee-4090-ba9b-af0df45574e4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_C4D")
+			(value "C4D/CTD head")
+			(footprint "Connector:Wet_6P")
+			(fields
+				(field
+					(name "Footprint") "Connector:Wet_6P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_C4D")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "49dd413d-b737-4852-a30c-18bafa9b11dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_CAM")
+			(value "OV2640 flex")
+			(footprint "Connector:FPC_24")
+			(fields
+				(field
+					(name "Footprint") "Connector:FPC_24")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_CAM")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3025dcdd-f4cc-435f-85f4-8c9ecca14758")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+						(pin
+							(num "P07")
+						)
+						(pin
+							(num "P08")
+						)
+						(pin
+							(num "P09")
+						)
+						(pin
+							(num "P10")
+						)
+						(pin
+							(num "P11")
+						)
+						(pin
+							(num "P12")
+						)
+						(pin
+							(num "P13")
+						)
+						(pin
+							(num "P14")
+						)
+						(pin
+							(num "P15")
+						)
+						(pin
+							(num "P16")
+						)
+						(pin
+							(num "P17")
+						)
+						(pin
+							(num "P18")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_HYD")
+			(value "hydrophone/external ultrasonic head")
+			(footprint "Connector:Wet_4P")
+			(fields
+				(field
+					(name "Footprint") "Connector:Wet_4P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_HYD")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4b7fa6bd-686c-4e78-9893-0dc294e06f1c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_PIR")
+			(value "PIR sensor")
+			(footprint "Connector:PIR_3P")
+			(fields
+				(field
+					(name "Footprint") "Connector:PIR_3P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_PIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dcb5e2ca-5940-452e-b36e-335626b74317")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_SD")
+			(value "microSD")
+			(footprint "Connector_Card:microSD")
+			(fields
+				(field
+					(name "Footprint") "Connector_Card:microSD")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_SD")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3522803d-5117-4f93-bbeb-6b04620f8ba7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+						(pin
+							(num "P07")
+						)
+						(pin
+							(num "P08")
+						)
+						(pin
+							(num "P09")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_SOLAR")
+			(value "5V-class solar input")
+			(footprint "Connector:Solar_2P")
+			(fields
+				(field
+					(name "Footprint") "Connector:Solar_2P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_SOLAR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3bc77827-ea87-4d6e-a85a-d138e33c57d9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J_USB")
+			(value "USB-C USB2/power")
+			(footprint "Connector_USB:USB-C_6P")
+			(fields
+				(field
+					(name "Footprint") "Connector_USB:USB-C_6P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "J_USB")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7a0c8a78-9f66-4afd-b577-248ff952d5f8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L_PWR")
+			(value "TPS63802 inductor")
+			(footprint "Inductor_SMD:Power")
+			(fields
+				(field
+					(name "Footprint") "Inductor_SMD:Power")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "L_PWR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ad33b415-bbb7-4709-beb6-a80c17e23ecd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "MK1")
+			(value "T5837 PDM air/ultrasonic mic")
+			(footprint "Sensor_Audio:T5837")
+			(fields
+				(field
+					(name "Footprint") "Sensor_Audio:T5837")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "MK1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "73536807-2962-43fe-b367-bfba3ad61272")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "USB CC1 Rd 5.1k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9bef3993-e916-4ad4-b721-9ab9f87f5fb8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "USB CC2 Rd 5.1k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3a78004f-ab27-4796-ba7f-d06a3d49c94c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "CN3165 pack NTC bias 10k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4b480c50-fa37-4f82-a615-0388371ca8b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "CN3165 ISET 2k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b3651f5c-5eea-4d3b-b8fa-a3f3ab554eda")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "I2C SDA pull-up 4.7k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "db34f1f1-d9ac-48fb-8fc9-34b0622c42dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "I2C SCL pull-up 4.7k")
+			(footprint "Resistor_SMD:R_0603")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "R6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9ced9f90-ffaa-4c39-bafa-1cf0b3b740a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP_S3")
+			(value "S3 production pogo/debug")
+			(footprint "TestPoint:Array_6")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:Array_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "TP_S3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d1501fb-0396-4b3a-8b7f-a14b46caeae3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP_U5")
+			(value "U5 production pogo/debug")
+			(footprint "TestPoint:Array_6")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:Array_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "TP_U5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4b08b9c9-5d51-497c-a72b-77aa240430fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "STM32U575ZGT6 science MCU — pin map v1")
+			(footprint "Package_QFP:LQFP-144_20x20mm_P0.5mm")
+			(fields
+				(field
+					(name "Footprint") "Package_QFP:LQFP-144_20x20mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9327b666-7086-4b22-9fa7-a4c17357426b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "69")
+						)
+						(pin
+							(num "70")
+						)
+						(pin
+							(num "71")
+						)
+						(pin
+							(num "72")
+						)
+						(pin
+							(num "73")
+						)
+						(pin
+							(num "77")
+						)
+						(pin
+							(num "78")
+						)
+						(pin
+							(num "83")
+						)
+						(pin
+							(num "84")
+						)
+						(pin
+							(num "92")
+						)
+						(pin
+							(num "93")
+						)
+						(pin
+							(num "94")
+						)
+						(pin
+							(num "95")
+						)
+						(pin
+							(num "98")
+						)
+						(pin
+							(num "99")
+						)
+						(pin
+							(num "100")
+						)
+						(pin
+							(num "101")
+						)
+						(pin
+							(num "102")
+						)
+						(pin
+							(num "103")
+						)
+						(pin
+							(num "104")
+						)
+						(pin
+							(num "105")
+						)
+						(pin
+							(num "106")
+						)
+						(pin
+							(num "107")
+						)
+						(pin
+							(num "108")
+						)
+						(pin
+							(num "109")
+						)
+						(pin
+							(num "110")
+						)
+						(pin
+							(num "111")
+						)
+						(pin
+							(num "112")
+						)
+						(pin
+							(num "113")
+						)
+						(pin
+							(num "116")
+						)
+						(pin
+							(num "120")
+						)
+						(pin
+							(num "121")
+						)
+						(pin
+							(num "130")
+						)
+						(pin
+							(num "131")
+						)
+						(pin
+							(num "136")
+						)
+						(pin
+							(num "138")
+						)
+						(pin
+							(num "139")
+						)
+						(pin
+							(num "140")
+						)
+						(pin
+							(num "143")
+						)
+						(pin
+							(num "144")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_AFE1")
+			(value "TLV9062 external ultrasonic/analog AFE")
+			(footprint "Package_SO:SOIC-8")
+			(fields
+				(field
+					(name "Footprint") "Package_SO:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_AFE1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e73ce889-5ff8-4ce0-9980-a5be1d549f94")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+						(pin
+							(num "P07")
+						)
+						(pin
+							(num "P08")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_BARO")
+			(value "HP203B pressure/temperature")
+			(footprint "Sensor:HP203B")
+			(fields
+				(field
+					(name "Footprint") "Sensor:HP203B")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_BARO")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0df1b582-1604-4d77-9099-792fe13a1fa1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_BPROT")
+			(value "XB8089AF independent battery protection")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_BPROT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "76be4dbc-631e-4fd1-a2ca-25d7c51c4d92")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_CHG")
+			(value "CN3165 1S solar/USB charger")
+			(footprint "Package_SO:ESOP-8")
+			(fields
+				(field
+					(name "Footprint") "Package_SO:ESOP-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_CHG")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "edd5a2e1-da00-40ce-a32d-019d09d7bcb9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+						(pin
+							(num "P07")
+						)
+						(pin
+							(num "P08")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_ENV")
+			(value "AHT20 humidity/temperature")
+			(footprint "Sensor:AHT20")
+			(fields
+				(field
+					(name "Footprint") "Sensor:AHT20")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_ENV")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "315eb225-8988-48d2-b997-45bd0b8fc0bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_GNSS")
+			(value "ATGM332D-6N-74 GNSS")
+			(footprint "Module:ATGM332D-6N")
+			(fields
+				(field
+					(name "Footprint") "Module:ATGM332D-6N")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_GNSS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "12bb6476-22e5-4ad9-9c18-22d110cadf6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_ISNS")
+			(value "INA180A4 current telemetry")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_ISNS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cdffaec4-9b35-4731-b9e8-2bc775137277")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_LIGHT")
+			(value "BH1730FVC light")
+			(footprint "Sensor:BH1730FVC")
+			(fields
+				(field
+					(name "Footprint") "Sensor:BH1730FVC")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_LIGHT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4808ab6e-02d3-4d1e-a462-663b4cfb5a84")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_LORA")
+			(value "RAK3172-TE-9-SM-I — RUI3 bearer")
+			(footprint "RF_Module:RAK3172")
+			(fields
+				(field
+					(name "Footprint") "RF_Module:RAK3172")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_LORA")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "32d996cb-9aa8-4a96-8b11-448e808c13c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "28")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_OR1")
+			(value "LM66100 battery ideal path")
+			(footprint "Package_TO_SOT_SMD:SC-70-6")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SC-70-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_OR1")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bd224b71-1936-451c-99da-66dd55c702d9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_PWR")
+			(value "TPS63802DLAR buck-boost")
+			(footprint "Package_SON:VSON-10")
+			(fields
+				(field
+					(name "Footprint") "Package_SON:VSON-10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_PWR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "114faf9a-58d6-43fe-94fb-6b999928811f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+						(pin
+							(num "P07")
+						)
+						(pin
+							(num "P08")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_RTC")
+			(value "RX8900CE DTCXO RTC")
+			(footprint "Package_SON:SON-10")
+			(fields
+				(field
+					(name "Footprint") "Package_SON:SON-10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_RTC")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2c756292-cfda-460e-a50c-3790225d88b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "P01")
+						)
+						(pin
+							(num "P02")
+						)
+						(pin
+							(num "P03")
+						)
+						(pin
+							(num "P04")
+						)
+						(pin
+							(num "P05")
+						)
+						(pin
+							(num "P06")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_S3")
+			(value "ESP32-S3-WROOM-1-N8R2")
+			(footprint "RF_Module:ESP32-S3-WROOM-1")
+			(fields
+				(field
+					(name "Footprint") "RF_Module:ESP32-S3-WROOM-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "gen")
+				(part "U_S3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "ecocell-v3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ecocell-v3.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9329531b-0c94-4c4a-a44b-afee47d962e8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "41")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "gen")
+			(part "C1")
+			(fields
+				(field
+					(name "Reference") "C1")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C10")
+			(fields
+				(field
+					(name "Reference") "C10")
+				(field
+					(name "Value") "100nF 0603 S3 supply")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C11")
+			(fields
+				(field
+					(name "Reference") "C11")
+				(field
+					(name "Value") "100nF 0603 S3 supply")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C12")
+			(fields
+				(field
+					(name "Reference") "C12")
+				(field
+					(name "Value") "10uF 0805 S3 bulk")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C13")
+			(fields
+				(field
+					(name "Reference") "C13")
+				(field
+					(name "Value") "100nF 0603 LoRa rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "LORA_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C14")
+			(fields
+				(field
+					(name "Reference") "C14")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C15")
+			(fields
+				(field
+					(name "Reference") "C15")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C16")
+			(fields
+				(field
+					(name "Reference") "C16")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C17")
+			(fields
+				(field
+					(name "Reference") "C17")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C18")
+			(fields
+				(field
+					(name "Reference") "C18")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C19")
+			(fields
+				(field
+					(name "Reference") "C19")
+				(field
+					(name "Value") "100nF 0603 sensor rail")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C2")
+			(fields
+				(field
+					(name "Reference") "C2")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C20")
+			(fields
+				(field
+					(name "Reference") "C20")
+				(field
+					(name "Value") "10uF 0805 VIN")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_5V")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C21")
+			(fields
+				(field
+					(name "Reference") "C21")
+				(field
+					(name "Value") "10uF 0805 VIN")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_5V")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C22")
+			(fields
+				(field
+					(name "Reference") "C22")
+				(field
+					(name "Value") "22uF 0805 SYS_3V3")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C23")
+			(fields
+				(field
+					(name "Reference") "C23")
+				(field
+					(name "Value") "22uF 0805 SYS_3V3")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C24")
+			(fields
+				(field
+					(name "Reference") "C24")
+				(field
+					(name "Value") "10uF 0805 VBAT")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VBAT_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C3")
+			(fields
+				(field
+					(name "Reference") "C3")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C4")
+			(fields
+				(field
+					(name "Reference") "C4")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C5")
+			(fields
+				(field
+					(name "Reference") "C5")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C6")
+			(fields
+				(field
+					(name "Reference") "C6")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C7")
+			(fields
+				(field
+					(name "Reference") "C7")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C8")
+			(fields
+				(field
+					(name "Reference") "C8")
+				(field
+					(name "Value") "100nF 0603 decoupling")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "C9")
+			(fields
+				(field
+					(name "Reference") "C9")
+				(field
+					(name "Value") "2.2uF 0805 VCAP")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VCAP")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "D1")
+			(fields
+				(field
+					(name "Reference") "D1")
+				(field
+					(name "Value") "input TVS SMAJ5.0A")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "VIN_RAW")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "F1")
+			(fields
+				(field
+					(name "Reference") "F1")
+				(field
+					(name "Value") "input polyfuse 0.75A")
+				(field
+					(name "Footprint") "Fuse:PTC_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "VIN_5V")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_ANT_LORA")
+			(fields
+				(field
+					(name "Reference") "J_ANT_LORA")
+				(field
+					(name "Value") "approved LoRa antenna path")
+				(field
+					(name "Footprint") "RF_Connector:IPEX")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "LORA_RF")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_BAT")
+			(fields
+				(field
+					(name "Reference") "J_BAT")
+				(field
+					(name "Value") "approved 1S pack + NTC")
+				(field
+					(name "Footprint") "Connector:Battery_3P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VBAT_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "NTC_BAT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_C4D")
+			(fields
+				(field
+					(name "Reference") "J_C4D")
+				(field
+					(name "Value") "C4D/CTD head")
+				(field
+					(name "Footprint") "Connector:Wet_6P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "C4D_P")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "C4D_N")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_CAM")
+			(fields
+				(field
+					(name "Reference") "J_CAM")
+				(field
+					(name "Value") "OV2640 flex")
+				(field
+					(name "Footprint") "Connector:FPC_24")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "CAM_D0")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "CAM_D1")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "CAM_D2")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "CAM_D3")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "CAM_D4")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "CAM_D5")
+					(type "passive")
+				)
+				(pin
+					(num "P07")
+					(name "CAM_D6")
+					(type "passive")
+				)
+				(pin
+					(num "P08")
+					(name "CAM_D7")
+					(type "passive")
+				)
+				(pin
+					(num "P09")
+					(name "CAM_XCLK")
+					(type "passive")
+				)
+				(pin
+					(num "P10")
+					(name "CAM_PCLK")
+					(type "passive")
+				)
+				(pin
+					(num "P11")
+					(name "CAM_VSYNC")
+					(type "passive")
+				)
+				(pin
+					(num "P12")
+					(name "CAM_HREF")
+					(type "passive")
+				)
+				(pin
+					(num "P13")
+					(name "CAM_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P14")
+					(name "CAM_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "P15")
+					(name "CAM_PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "P16")
+					(name "CAM_2V8")
+					(type "passive")
+				)
+				(pin
+					(num "P17")
+					(name "CAM_1V2")
+					(type "passive")
+				)
+				(pin
+					(num "P18")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_HYD")
+			(fields
+				(field
+					(name "Reference") "J_HYD")
+				(field
+					(name "Value") "hydrophone/external ultrasonic head")
+				(field
+					(name "Footprint") "Connector:Wet_4P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "HYDRO_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "ULTRA_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_PIR")
+			(fields
+				(field
+					(name "Reference") "J_PIR")
+				(field
+					(name "Value") "PIR sensor")
+				(field
+					(name "Footprint") "Connector:PIR_3P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "PIR_WAKE")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_SD")
+			(fields
+				(field
+					(name "Reference") "J_SD")
+				(field
+					(name "Value") "microSD")
+				(field
+					(name "Footprint") "Connector_Card:microSD")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SDMMC_D2")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "SDMMC_D3")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "SDMMC_CMD")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "SDMMC_CK")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P07")
+					(name "SDMMC_D0")
+					(type "passive")
+				)
+				(pin
+					(num "P08")
+					(name "SDMMC_D1")
+					(type "passive")
+				)
+				(pin
+					(num "P09")
+					(name "SD_CD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_SOLAR")
+			(fields
+				(field
+					(name "Reference") "J_SOLAR")
+				(field
+					(name "Value") "5V-class solar input")
+				(field
+					(name "Footprint") "Connector:Solar_2P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "J_USB")
+			(fields
+				(field
+					(name "Reference") "J_USB")
+				(field
+					(name "Value") "USB-C USB2/power")
+				(field
+					(name "Footprint") "Connector_USB:USB-C_6P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "USB_DP")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "USB_DM")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "CC1_RD")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "CC2_RD")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "L_PWR")
+			(fields
+				(field
+					(name "Reference") "L_PWR")
+				(field
+					(name "Value") "TPS63802 inductor")
+				(field
+					(name "Footprint") "Inductor_SMD:Power")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SW_A")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "SW_B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "MK1")
+			(fields
+				(field
+					(name "Reference") "MK1")
+				(field
+					(name "Value") "T5837 PDM air/ultrasonic mic")
+				(field
+					(name "Footprint") "Sensor_Audio:T5837")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "PDM_CLK")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "PDM_DATA")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R1")
+			(fields
+				(field
+					(name "Reference") "R1")
+				(field
+					(name "Value") "USB CC1 Rd 5.1k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "CC1_RD")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R2")
+			(fields
+				(field
+					(name "Reference") "R2")
+				(field
+					(name "Value") "USB CC2 Rd 5.1k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "CC2_RD")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R3")
+			(fields
+				(field
+					(name "Reference") "R3")
+				(field
+					(name "Value") "CN3165 pack NTC bias 10k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "NTC_BAT")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R4")
+			(fields
+				(field
+					(name "Reference") "R4")
+				(field
+					(name "Value") "CN3165 ISET 2k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "ISET")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R5")
+			(fields
+				(field
+					(name "Reference") "R5")
+				(field
+					(name "Value") "I2C SDA pull-up 4.7k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "R6")
+			(fields
+				(field
+					(name "Reference") "R6")
+				(field
+					(name "Value") "I2C SCL pull-up 4.7k")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "TP_S3")
+			(fields
+				(field
+					(name "Reference") "TP_S3")
+				(field
+					(name "Value") "S3 production pogo/debug")
+				(field
+					(name "Footprint") "TestPoint:Array_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "S3_EN")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "S3_BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "S3_UART_TX")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "S3_UART_RX")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "TP_U5")
+			(fields
+				(field
+					(name "Reference") "TP_U5")
+				(field
+					(name "Value") "U5 production pogo/debug")
+				(field
+					(name "Footprint") "TestPoint:Array_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "SWDIO")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "SWCLK")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "U5_NRST")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "U5_UART_TX")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U5")
+			(fields
+				(field
+					(name "Reference") "U5")
+				(field
+					(name "Value") "STM32U575ZGT6 science MCU — pin map v1")
+				(field
+					(name "Footprint") "Package_QFP:LQFP-144_20x20mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "6")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "RTC_FOUT")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "NC_U5_9")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "U5_NRST")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "HYDRO_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "ULTRA_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "C4D_P")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "C4D_N")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "33")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "34")
+					(name "GNSS_1PPS")
+					(type "passive")
+				)
+				(pin
+					(num "35")
+					(name "RTC_INT")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "U5_S3_TX")
+					(type "passive")
+				)
+				(pin
+					(num "37")
+					(name "U5_S3_RX")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "SENSOR_PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "41")
+					(name "LORA_PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "42")
+					(name "CAM_PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "43")
+					(name "S3_PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "44")
+					(name "VBAT_ADC")
+					(type "passive")
+				)
+				(pin
+					(num "45")
+					(name "IBUS_ADC")
+					(type "passive")
+				)
+				(pin
+					(num "46")
+					(name "PIR_WAKE")
+					(type "passive")
+				)
+				(pin
+					(num "47")
+					(name "BAT_CUT_EN")
+					(type "passive")
+				)
+				(pin
+					(num "48")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "51")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "52")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "60")
+					(name "PDM_CLK")
+					(type "passive")
+				)
+				(pin
+					(num "61")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "62")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "63")
+					(name "PDM_DATA")
+					(type "passive")
+				)
+				(pin
+					(num "69")
+					(name "NC_U5_69")
+					(type "passive")
+				)
+				(pin
+					(num "70")
+					(name "VCAP")
+					(type "passive")
+				)
+				(pin
+					(num "71")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "72")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "73")
+					(name "NC_U5_73")
+					(type "passive")
+				)
+				(pin
+					(num "77")
+					(name "U5_UART_TX")
+					(type "passive")
+				)
+				(pin
+					(num "78")
+					(name "U5_UART_RX")
+					(type "passive")
+				)
+				(pin
+					(num "83")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "84")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "92")
+					(name "GNSS_TX")
+					(type "passive")
+				)
+				(pin
+					(num "93")
+					(name "GNSS_RX")
+					(type "passive")
+				)
+				(pin
+					(num "94")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "95")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "98")
+					(name "SDMMC_D0")
+					(type "passive")
+				)
+				(pin
+					(num "99")
+					(name "SDMMC_D1")
+					(type "passive")
+				)
+				(pin
+					(num "100")
+					(name "SD_CD")
+					(type "passive")
+				)
+				(pin
+					(num "101")
+					(name "U5_RAK_TX")
+					(type "passive")
+				)
+				(pin
+					(num "102")
+					(name "U5_RAK_RX")
+					(type "passive")
+				)
+				(pin
+					(num "103")
+					(name "NC_U5_103")
+					(type "passive")
+				)
+				(pin
+					(num "104")
+					(name "NC_U5_104")
+					(type "passive")
+				)
+				(pin
+					(num "105")
+					(name "SWDIO")
+					(type "passive")
+				)
+				(pin
+					(num "106")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "107")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "108")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "109")
+					(name "SWCLK")
+					(type "passive")
+				)
+				(pin
+					(num "110")
+					(name "NC_U5_110")
+					(type "passive")
+				)
+				(pin
+					(num "111")
+					(name "SDMMC_D2")
+					(type "passive")
+				)
+				(pin
+					(num "112")
+					(name "SDMMC_D3")
+					(type "passive")
+				)
+				(pin
+					(num "113")
+					(name "SDMMC_CK")
+					(type "passive")
+				)
+				(pin
+					(num "116")
+					(name "SDMMC_CMD")
+					(type "passive")
+				)
+				(pin
+					(num "120")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "121")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "130")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "131")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "136")
+					(name "NC_U5_136")
+					(type "passive")
+				)
+				(pin
+					(num "138")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "139")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "140")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "143")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "144")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_AFE1")
+			(fields
+				(field
+					(name "Reference") "U_AFE1")
+				(field
+					(name "Value") "TLV9062 external ultrasonic/analog AFE")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "ULTRA_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "HYDRO_AIN")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "AFE_BIAS")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "C4D_P")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "C4D_N")
+					(type "passive")
+				)
+				(pin
+					(num "P07")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P08")
+					(name "SENSOR_PWR_EN")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_BARO")
+			(fields
+				(field
+					(name "Reference") "U_BARO")
+				(field
+					(name "Value") "HP203B pressure/temperature")
+				(field
+					(name "Footprint") "Sensor:HP203B")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_BPROT")
+			(fields
+				(field
+					(name "Reference") "U_BPROT")
+				(field
+					(name "Value") "XB8089AF independent battery protection")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VBAT_RAW")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "VBAT_PROT")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "NTC_PROT")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "VBAT_PROT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_CHG")
+			(fields
+				(field
+					(name "Reference") "U_CHG")
+				(field
+					(name "Value") "CN3165 1S solar/USB charger")
+				(field
+					(name "Footprint") "Package_SO:ESOP-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VIN_5V")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "VBAT_PROT")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "NTC_BAT")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "CHG_STAT")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "ISET")
+					(type "passive")
+				)
+				(pin
+					(num "P07")
+					(name "VIN_5V")
+					(type "passive")
+				)
+				(pin
+					(num "P08")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_ENV")
+			(fields
+				(field
+					(name "Reference") "U_ENV")
+				(field
+					(name "Value") "AHT20 humidity/temperature")
+				(field
+					(name "Footprint") "Sensor:AHT20")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_GNSS")
+			(fields
+				(field
+					(name "Reference") "U_GNSS")
+				(field
+					(name "Value") "ATGM332D-6N-74 GNSS")
+				(field
+					(name "Footprint") "Module:ATGM332D-6N")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "GNSS_TX")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "GNSS_RX")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "GNSS_1PPS")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "GNSS_ANT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_ISNS")
+			(fields
+				(field
+					(name "Reference") "U_ISNS")
+				(field
+					(name "Value") "INA180A4 current telemetry")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "IBUS_ADC")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "VIN_SENSE")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "VSYS_OR")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_LIGHT")
+			(fields
+				(field
+					(name "Reference") "U_LIGHT")
+				(field
+					(name "Value") "BH1730FVC light")
+				(field
+					(name "Footprint") "Sensor:BH1730FVC")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SENSOR_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "LIGHT_INT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_LORA")
+			(fields
+				(field
+					(name "Reference") "U_LORA")
+				(field
+					(name "Value") "RAK3172-TE-9-SM-I — RUI3 bearer")
+				(field
+					(name "Footprint") "RF_Module:RAK3172")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "U5_RAK_RX")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "U5_RAK_TX")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "S3_RAK_RX")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "S3_RAK_TX")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "LORA_RF")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "RAK_BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "RAK_RST")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "LORA_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_OR1")
+			(fields
+				(field
+					(name "Reference") "U_OR1")
+				(field
+					(name "Value") "LM66100 battery ideal path")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SC-70-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VBAT_PROT")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "VSYS_OR")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "BAT_CUT_EN")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "VSYS_OR")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_PWR")
+			(fields
+				(field
+					(name "Reference") "U_PWR")
+				(field
+					(name "Value") "TPS63802DLAR buck-boost")
+				(field
+					(name "Footprint") "Package_SON:VSON-10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "VSYS_OR")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "SW_A")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "SW_B")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "PWR_PG")
+					(type "passive")
+				)
+				(pin
+					(num "P07")
+					(name "PWR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "P08")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_RTC")
+			(fields
+				(field
+					(name "Reference") "U_RTC")
+				(field
+					(name "Value") "RX8900CE DTCXO RTC")
+				(field
+					(name "Footprint") "Package_SON:SON-10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "P01")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "P02")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "P03")
+					(name "I2C_ENV_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "P04")
+					(name "I2C_ENV_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "P05")
+					(name "RTC_FOUT")
+					(type "passive")
+				)
+				(pin
+					(num "P06")
+					(name "RTC_INT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "gen")
+			(part "U_S3")
+			(fields
+				(field
+					(name "Reference") "U_S3")
+				(field
+					(name "Value") "ESP32-S3-WROOM-1-N8R2")
+				(field
+					(name "Footprint") "RF_Module:ESP32-S3-WROOM-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SYS_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "S3_EN")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CAM_D0")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "CAM_D1")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CAM_D2")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CAM_D3")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "CAM_D4")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "CAM_D5")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "CAM_D6")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "CAM_D7")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "CAM_XCLK")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "USB_DM")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "USB_DP")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "NC_U_S3_15")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "NC_U_S3_16")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "S3_RAK_TX")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "S3_RAK_RX")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "CAM_PCLK")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "CAM_VSYNC")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "CAM_HREF")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "CAM_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "CAM_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "PIR_WAKE")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "S3_BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "NC_U_S3_28")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "NC_U_S3_29")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "NC_U_S3_30")
+					(type "passive")
+				)
+				(pin
+					(num "34")
+					(name "U5_S3_TX")
+					(type "passive")
+				)
+				(pin
+					(num "35")
+					(name "U5_S3_RX")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "S3_UART_RX")
+					(type "passive")
+				)
+				(pin
+					(num "37")
+					(name "S3_UART_TX")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "41")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "/AFE_BIAS")
+			(class "Default")
+			(node
+				(ref "U_AFE1")
+				(pin "P03")
+				(pinfunction "AFE_BIAS_P03")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/BAT_CUT_EN")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "47")
+				(pinfunction "BAT_CUT_EN_47")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P04")
+				(pinfunction "BAT_CUT_EN_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/C4D_N")
+			(class "Default")
+			(node
+				(ref "J_C4D")
+				(pin "P02")
+				(pinfunction "C4D_N_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "29")
+				(pinfunction "C4D_N_29")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P06")
+				(pinfunction "C4D_N_P06")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/C4D_P")
+			(class "Default")
+			(node
+				(ref "J_C4D")
+				(pin "P01")
+				(pinfunction "C4D_P_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "28")
+				(pinfunction "C4D_P_28")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P05")
+				(pinfunction "C4D_P_P05")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/CAM_1V2")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P17")
+				(pinfunction "CAM_1V2_P17")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/CAM_2V8")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P16")
+				(pinfunction "CAM_2V8_P16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/CAM_D0")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P01")
+				(pinfunction "CAM_D0_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "4")
+				(pinfunction "CAM_D0_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAM_D1")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P02")
+				(pinfunction "CAM_D1_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "5")
+				(pinfunction "CAM_D1_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CAM_D2")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P03")
+				(pinfunction "CAM_D2_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "6")
+				(pinfunction "CAM_D2_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CAM_D3")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P04")
+				(pinfunction "CAM_D3_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "7")
+				(pinfunction "CAM_D3_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CAM_D4")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P05")
+				(pinfunction "CAM_D4_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "8")
+				(pinfunction "CAM_D4_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/CAM_D5")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P06")
+				(pinfunction "CAM_D5_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "9")
+				(pinfunction "CAM_D5_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/CAM_D6")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P07")
+				(pinfunction "CAM_D6_P07")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "10")
+				(pinfunction "CAM_D6_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/CAM_D7")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P08")
+				(pinfunction "CAM_D7_P08")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "11")
+				(pinfunction "CAM_D7_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/CAM_HREF")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P12")
+				(pinfunction "CAM_HREF_P12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "21")
+				(pinfunction "CAM_HREF_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/CAM_PCLK")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P10")
+				(pinfunction "CAM_PCLK_P10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "19")
+				(pinfunction "CAM_PCLK_19")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/CAM_PWR_EN")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P15")
+				(pinfunction "CAM_PWR_EN_P15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "42")
+				(pinfunction "CAM_PWR_EN_42")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/CAM_SCL")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P14")
+				(pinfunction "CAM_SCL_P14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "23")
+				(pinfunction "CAM_SCL_23")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/CAM_SDA")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P13")
+				(pinfunction "CAM_SDA_P13")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "22")
+				(pinfunction "CAM_SDA_22")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/CAM_VSYNC")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P11")
+				(pinfunction "CAM_VSYNC_P11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "20")
+				(pinfunction "CAM_VSYNC_20")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/CAM_XCLK")
+			(class "Default")
+			(node
+				(ref "J_CAM")
+				(pin "P09")
+				(pinfunction "CAM_XCLK_P09")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "12")
+				(pinfunction "CAM_XCLK_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/CC1_RD")
+			(class "Default")
+			(node
+				(ref "J_USB")
+				(pin "P04")
+				(pinfunction "CC1_RD_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "P01")
+				(pinfunction "CC1_RD_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/CC2_RD")
+			(class "Default")
+			(node
+				(ref "J_USB")
+				(pin "P05")
+				(pinfunction "CC2_RD_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "P01")
+				(pinfunction "CC2_RD_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/CHG_STAT")
+			(class "Default")
+			(node
+				(ref "U_CHG")
+				(pin "P05")
+				(pinfunction "CHG_STAT_P05")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C20")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "P01")
+				(pinfunction "GND_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_ANT_LORA")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_BAT")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_C4D")
+				(pin "P06")
+				(pinfunction "GND_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_CAM")
+				(pin "P18")
+				(pinfunction "GND_P18")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_HYD")
+				(pin "P04")
+				(pinfunction "GND_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_PIR")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_SD")
+				(pin "P06")
+				(pinfunction "GND_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_SOLAR")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_USB")
+				(pin "P06")
+				(pinfunction "GND_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "MK1")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "MK1")
+				(pin "P05")
+				(pinfunction "GND_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP_S3")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP_U5")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "107")
+				(pinfunction "GND_107")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "120")
+				(pinfunction "GND_120")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "130")
+				(pinfunction "GND_130")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "138")
+				(pinfunction "GND_138")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "143")
+				(pinfunction "GND_143")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "16")
+				(pinfunction "GND_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "30")
+				(pinfunction "GND_30")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "31")
+				(pinfunction "GND_31")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "38")
+				(pinfunction "GND_38")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "48")
+				(pinfunction "GND_48")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "51")
+				(pinfunction "GND_51")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "61")
+				(pinfunction "GND_61")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "71")
+				(pinfunction "GND_71")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "83")
+				(pinfunction "GND_83")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "94")
+				(pinfunction "GND_94")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P04")
+				(pinfunction "GND_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BARO")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BPROT")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BPROT")
+				(pin "P05")
+				(pinfunction "GND_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P08")
+				(pinfunction "GND_P08")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ENV")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_GNSS")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ISNS")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LIGHT")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "11")
+				(pinfunction "GND_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "17")
+				(pinfunction "GND_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "18")
+				(pinfunction "GND_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "23")
+				(pinfunction "GND_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "28")
+				(pinfunction "GND_28")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P03")
+				(pinfunction "GND_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P05")
+				(pinfunction "GND_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P08")
+				(pinfunction "GND_P08")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P02")
+				(pinfunction "GND_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "40")
+				(pinfunction "GND_40")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "41")
+				(pinfunction "GND_41")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/GNSS_1PPS")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "34")
+				(pinfunction "GNSS_1PPS_34")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_GNSS")
+				(pin "P05")
+				(pinfunction "GNSS_1PPS_P05")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/GNSS_ANT")
+			(class "Default")
+			(node
+				(ref "U_GNSS")
+				(pin "P06")
+				(pinfunction "GNSS_ANT_P06")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/GNSS_RX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "93")
+				(pinfunction "GNSS_RX_93")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_GNSS")
+				(pin "P04")
+				(pinfunction "GNSS_RX_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/GNSS_TX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "92")
+				(pinfunction "GNSS_TX_92")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_GNSS")
+				(pin "P03")
+				(pinfunction "GNSS_TX_P03")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/HYDRO_AIN")
+			(class "Default")
+			(node
+				(ref "J_HYD")
+				(pin "P01")
+				(pinfunction "HYDRO_AIN_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "26")
+				(pinfunction "HYDRO_AIN_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P02")
+				(pinfunction "HYDRO_AIN_P02")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/I2C_ENV_SCL")
+			(class "Default")
+			(node
+				(ref "J_C4D")
+				(pin "P04")
+				(pinfunction "I2C_ENV_SCL_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "P01")
+				(pinfunction "I2C_ENV_SCL_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "139")
+				(pinfunction "I2C_ENV_SCL_139")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BARO")
+				(pin "P04")
+				(pinfunction "I2C_ENV_SCL_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ENV")
+				(pin "P04")
+				(pinfunction "I2C_ENV_SCL_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LIGHT")
+				(pin "P04")
+				(pinfunction "I2C_ENV_SCL_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P04")
+				(pinfunction "I2C_ENV_SCL_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/I2C_ENV_SDA")
+			(class "Default")
+			(node
+				(ref "J_C4D")
+				(pin "P03")
+				(pinfunction "I2C_ENV_SDA_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "P01")
+				(pinfunction "I2C_ENV_SDA_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "140")
+				(pinfunction "I2C_ENV_SDA_140")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BARO")
+				(pin "P03")
+				(pinfunction "I2C_ENV_SDA_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ENV")
+				(pin "P03")
+				(pinfunction "I2C_ENV_SDA_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LIGHT")
+				(pin "P03")
+				(pinfunction "I2C_ENV_SDA_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P03")
+				(pinfunction "I2C_ENV_SDA_P03")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/IBUS_ADC")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "45")
+				(pinfunction "IBUS_ADC_45")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ISNS")
+				(pin "P03")
+				(pinfunction "IBUS_ADC_P03")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/ISET")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "P01")
+				(pinfunction "ISET_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P06")
+				(pinfunction "ISET_P06")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/LIGHT_INT")
+			(class "Default")
+			(node
+				(ref "U_LIGHT")
+				(pin "P05")
+				(pinfunction "LIGHT_INT_P05")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/LORA_3V3")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "P01")
+				(pinfunction "LORA_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "24")
+				(pinfunction "LORA_3V3_24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/LORA_PWR_EN")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "41")
+				(pinfunction "LORA_PWR_EN_41")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/LORA_RF")
+			(class "Default")
+			(node
+				(ref "J_ANT_LORA")
+				(pin "P01")
+				(pinfunction "LORA_RF_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "12")
+				(pinfunction "LORA_RF_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/NC_U5_9")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "9")
+				(pinfunction "NC_U5_9_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/NC_U5_69")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "69")
+				(pinfunction "NC_U5_69_69")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/NC_U5_73")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "73")
+				(pinfunction "NC_U5_73_73")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/NC_U5_103")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "103")
+				(pinfunction "NC_U5_103_103")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/NC_U5_104")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "104")
+				(pinfunction "NC_U5_104_104")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/NC_U5_110")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "110")
+				(pinfunction "NC_U5_110_110")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/NC_U5_136")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "136")
+				(pinfunction "NC_U5_136_136")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/NC_U_S3_15")
+			(class "Default")
+			(node
+				(ref "U_S3")
+				(pin "15")
+				(pinfunction "NC_U_S3_15_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/NC_U_S3_16")
+			(class "Default")
+			(node
+				(ref "U_S3")
+				(pin "16")
+				(pinfunction "NC_U_S3_16_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/NC_U_S3_28")
+			(class "Default")
+			(node
+				(ref "U_S3")
+				(pin "28")
+				(pinfunction "NC_U_S3_28_28")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/NC_U_S3_29")
+			(class "Default")
+			(node
+				(ref "U_S3")
+				(pin "29")
+				(pinfunction "NC_U_S3_29_29")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/NC_U_S3_30")
+			(class "Default")
+			(node
+				(ref "U_S3")
+				(pin "30")
+				(pinfunction "NC_U_S3_30_30")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/NTC_BAT")
+			(class "Default")
+			(node
+				(ref "J_BAT")
+				(pin "P03")
+				(pinfunction "NTC_BAT_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "P01")
+				(pinfunction "NTC_BAT_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P04")
+				(pinfunction "NTC_BAT_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/NTC_PROT")
+			(class "Default")
+			(node
+				(ref "U_BPROT")
+				(pin "P04")
+				(pinfunction "NTC_PROT_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/PDM_CLK")
+			(class "Default")
+			(node
+				(ref "MK1")
+				(pin "P03")
+				(pinfunction "PDM_CLK_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "60")
+				(pinfunction "PDM_CLK_60")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/PDM_DATA")
+			(class "Default")
+			(node
+				(ref "MK1")
+				(pin "P04")
+				(pinfunction "PDM_DATA_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "63")
+				(pinfunction "PDM_DATA_63")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/PIR_WAKE")
+			(class "Default")
+			(node
+				(ref "J_PIR")
+				(pin "P03")
+				(pinfunction "PIR_WAKE_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "46")
+				(pinfunction "PIR_WAKE_46")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "24")
+				(pinfunction "PIR_WAKE_24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/PWR_EN")
+			(class "Default")
+			(node
+				(ref "U_PWR")
+				(pin "P07")
+				(pinfunction "PWR_EN_P07")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/PWR_PG")
+			(class "Default")
+			(node
+				(ref "U_PWR")
+				(pin "P06")
+				(pinfunction "PWR_PG_P06")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/RAK_BOOT")
+			(class "Default")
+			(node
+				(ref "U_LORA")
+				(pin "21")
+				(pinfunction "RAK_BOOT_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/RAK_RST")
+			(class "Default")
+			(node
+				(ref "U_LORA")
+				(pin "22")
+				(pinfunction "RAK_RST_22")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/RTC_FOUT")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "RTC_FOUT_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P05")
+				(pinfunction "RTC_FOUT_P05")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "/RTC_INT")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "35")
+				(pinfunction "RTC_INT_35")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P06")
+				(pinfunction "RTC_INT_P06")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "/S3_BOOT")
+			(class "Default")
+			(node
+				(ref "TP_S3")
+				(pin "P04")
+				(pinfunction "S3_BOOT_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "27")
+				(pinfunction "S3_BOOT_27")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "/S3_EN")
+			(class "Default")
+			(node
+				(ref "TP_S3")
+				(pin "P03")
+				(pinfunction "S3_EN_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "3")
+				(pinfunction "S3_EN_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "/S3_PWR_EN")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "43")
+				(pinfunction "S3_PWR_EN_43")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "/S3_RAK_RX")
+			(class "Default")
+			(node
+				(ref "U_LORA")
+				(pin "4")
+				(pinfunction "S3_RAK_RX_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "18")
+				(pinfunction "S3_RAK_RX_18")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "/S3_RAK_TX")
+			(class "Default")
+			(node
+				(ref "U_LORA")
+				(pin "5")
+				(pinfunction "S3_RAK_TX_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "17")
+				(pinfunction "S3_RAK_TX_17")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "/S3_UART_RX")
+			(class "Default")
+			(node
+				(ref "TP_S3")
+				(pin "P06")
+				(pinfunction "S3_UART_RX_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "36")
+				(pinfunction "S3_UART_RX_36")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "/S3_UART_TX")
+			(class "Default")
+			(node
+				(ref "TP_S3")
+				(pin "P05")
+				(pinfunction "S3_UART_TX_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "37")
+				(pinfunction "S3_UART_TX_37")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "/SDMMC_CK")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P05")
+				(pinfunction "SDMMC_CK_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "113")
+				(pinfunction "SDMMC_CK_113")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "/SDMMC_CMD")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P03")
+				(pinfunction "SDMMC_CMD_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "116")
+				(pinfunction "SDMMC_CMD_116")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "/SDMMC_D0")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P07")
+				(pinfunction "SDMMC_D0_P07")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "98")
+				(pinfunction "SDMMC_D0_98")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "/SDMMC_D1")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P08")
+				(pinfunction "SDMMC_D1_P08")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "99")
+				(pinfunction "SDMMC_D1_99")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "/SDMMC_D2")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P01")
+				(pinfunction "SDMMC_D2_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "111")
+				(pinfunction "SDMMC_D2_111")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "/SDMMC_D3")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P02")
+				(pinfunction "SDMMC_D3_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "112")
+				(pinfunction "SDMMC_D3_112")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "75")
+			(name "/SD_CD")
+			(class "Default")
+			(node
+				(ref "J_SD")
+				(pin "P09")
+				(pinfunction "SD_CD_P09")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "100")
+				(pinfunction "SD_CD_100")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "76")
+			(name "/SENSOR_3V3")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_C4D")
+				(pin "P05")
+				(pinfunction "SENSOR_3V3_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_HYD")
+				(pin "P03")
+				(pinfunction "SENSOR_3V3_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_PIR")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "MK1")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P07")
+				(pinfunction "SENSOR_3V3_P07")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BARO")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ENV")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_GNSS")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LIGHT")
+				(pin "P01")
+				(pinfunction "SENSOR_3V3_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "/SENSOR_PWR_EN")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "40")
+				(pinfunction "SENSOR_PWR_EN_40")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P08")
+				(pinfunction "SENSOR_PWR_EN_P08")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "/SWCLK")
+			(class "Default")
+			(node
+				(ref "TP_U5")
+				(pin "P04")
+				(pinfunction "SWCLK_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "109")
+				(pinfunction "SWCLK_109")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
+			(name "/SWDIO")
+			(class "Default")
+			(node
+				(ref "TP_U5")
+				(pin "P03")
+				(pinfunction "SWDIO_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "105")
+				(pinfunction "SWDIO_105")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "80")
+			(name "/SW_A")
+			(class "Default")
+			(node
+				(ref "L_PWR")
+				(pin "P01")
+				(pinfunction "SW_A_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P03")
+				(pinfunction "SW_A_P03")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "81")
+			(name "/SW_B")
+			(class "Default")
+			(node
+				(ref "L_PWR")
+				(pin "P02")
+				(pinfunction "SW_B_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P04")
+				(pinfunction "SW_B_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "82")
+			(name "/SYS_3V3")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_SD")
+				(pin "P04")
+				(pinfunction "SYS_3V3_P04")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "P02")
+				(pinfunction "SYS_3V3_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "P02")
+				(pinfunction "SYS_3V3_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP_S3")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP_U5")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "106")
+				(pinfunction "SYS_3V3_106")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "108")
+				(pinfunction "SYS_3V3_108")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "121")
+				(pinfunction "SYS_3V3_121")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "131")
+				(pinfunction "SYS_3V3_131")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "144")
+				(pinfunction "SYS_3V3_144")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "17")
+				(pinfunction "SYS_3V3_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "32")
+				(pinfunction "SYS_3V3_32")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "33")
+				(pinfunction "SYS_3V3_33")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "39")
+				(pinfunction "SYS_3V3_39")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "52")
+				(pinfunction "SYS_3V3_52")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "SYS_3V3_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "62")
+				(pinfunction "SYS_3V3_62")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "72")
+				(pinfunction "SYS_3V3_72")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "84")
+				(pinfunction "SYS_3V3_84")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "95")
+				(pinfunction "SYS_3V3_95")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_ISNS")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P05")
+				(pinfunction "SYS_3V3_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_RTC")
+				(pin "P01")
+				(pinfunction "SYS_3V3_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "2")
+				(pinfunction "SYS_3V3_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "83")
+			(name "/U5_NRST")
+			(class "Default")
+			(node
+				(ref "TP_U5")
+				(pin "P05")
+				(pinfunction "U5_NRST_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "25")
+				(pinfunction "U5_NRST_25")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "84")
+			(name "/U5_RAK_RX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "102")
+				(pinfunction "U5_RAK_RX_102")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "1")
+				(pinfunction "U5_RAK_RX_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "85")
+			(name "/U5_RAK_TX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "101")
+				(pinfunction "U5_RAK_TX_101")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_LORA")
+				(pin "2")
+				(pinfunction "U5_RAK_TX_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "86")
+			(name "/U5_S3_RX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "37")
+				(pinfunction "U5_S3_RX_37")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "35")
+				(pinfunction "U5_S3_RX_35")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "87")
+			(name "/U5_S3_TX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "36")
+				(pinfunction "U5_S3_TX_36")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "34")
+				(pinfunction "U5_S3_TX_34")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "88")
+			(name "/U5_UART_RX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "78")
+				(pinfunction "U5_UART_RX_78")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "89")
+			(name "/U5_UART_TX")
+			(class "Default")
+			(node
+				(ref "TP_U5")
+				(pin "P06")
+				(pinfunction "U5_UART_TX_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "77")
+				(pinfunction "U5_UART_TX_77")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "90")
+			(name "/ULTRA_AIN")
+			(class "Default")
+			(node
+				(ref "J_HYD")
+				(pin "P02")
+				(pinfunction "ULTRA_AIN_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "27")
+				(pinfunction "ULTRA_AIN_27")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_AFE1")
+				(pin "P01")
+				(pinfunction "ULTRA_AIN_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "91")
+			(name "/USB_DM")
+			(class "Default")
+			(node
+				(ref "J_USB")
+				(pin "P03")
+				(pinfunction "USB_DM_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "13")
+				(pinfunction "USB_DM_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "92")
+			(name "/USB_DP")
+			(class "Default")
+			(node
+				(ref "J_USB")
+				(pin "P02")
+				(pinfunction "USB_DP_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_S3")
+				(pin "14")
+				(pinfunction "USB_DP_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "93")
+			(name "/VBAT_ADC")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "44")
+				(pinfunction "VBAT_ADC_44")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "94")
+			(name "/VBAT_PROT")
+			(class "Default")
+			(node
+				(ref "U_BPROT")
+				(pin "P03")
+				(pinfunction "VBAT_PROT_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BPROT")
+				(pin "P06")
+				(pinfunction "VBAT_PROT_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P03")
+				(pinfunction "VBAT_PROT_P03")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P01")
+				(pinfunction "VBAT_PROT_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "95")
+			(name "/VBAT_RAW")
+			(class "Default")
+			(node
+				(ref "C24")
+				(pin "P01")
+				(pinfunction "VBAT_RAW_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_BAT")
+				(pin "P01")
+				(pinfunction "VBAT_RAW_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_BPROT")
+				(pin "P01")
+				(pinfunction "VBAT_RAW_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "96")
+			(name "/VCAP")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "P01")
+				(pinfunction "VCAP_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "70")
+				(pinfunction "VCAP_70")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "97")
+			(name "/VIN_5V")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "P01")
+				(pinfunction "VIN_5V_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "P01")
+				(pinfunction "VIN_5V_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "P02")
+				(pinfunction "VIN_5V_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P01")
+				(pinfunction "VIN_5V_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_CHG")
+				(pin "P07")
+				(pinfunction "VIN_5V_P07")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "98")
+			(name "/VIN_RAW")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "P02")
+				(pinfunction "VIN_RAW_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "P01")
+				(pinfunction "VIN_RAW_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_SOLAR")
+				(pin "P01")
+				(pinfunction "VIN_RAW_P01")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_USB")
+				(pin "P01")
+				(pinfunction "VIN_RAW_P01")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "99")
+			(name "/VIN_SENSE")
+			(class "Default")
+			(node
+				(ref "U_ISNS")
+				(pin "P04")
+				(pinfunction "VIN_SENSE_P04")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "100")
+			(name "/VSYS_OR")
+			(class "Default")
+			(node
+				(ref "U_ISNS")
+				(pin "P05")
+				(pinfunction "VSYS_OR_P05")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P02")
+				(pinfunction "VSYS_OR_P02")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OR1")
+				(pin "P06")
+				(pinfunction "VSYS_OR_P06")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_PWR")
+				(pin "P01")
+				(pinfunction "VSYS_OR_P01")
+				(pintype "passive")
+			)
+		)
+	)
+)

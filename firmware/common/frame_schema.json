@@ -1,0 +1,16 @@
+{
+  "schema": "ecocell.v3",
+  "version": 1,
+  "frames": {
+    "DET1": {"required": ["node", "ts", "lane", "score", "evidence_said"]},
+    "ENV1": {"required": ["node", "ts", "temp_c", "rh_pct", "pressure_pa", "lux"]},
+    "PWR1": {"required": ["node", "ts", "vbat_mv", "ibus_ma", "charge_state", "power_mode"]},
+    "IMG1": {"required": ["node", "ts", "sha256", "bytes", "consent_scope"]},
+    "AUD1": {"required": ["node", "ts", "seq", "codec", "sample_rate", "payload_said"]},
+    "TST1": {"required": ["node", "ts", "checks", "result"]}
+  },
+  "metadata_required": [
+    "hardware_rev", "firmware_rev", "radio_region", "regulatory_profile",
+    "antenna_id", "calibration_ids", "clock_source", "consent_scope"
+  ]
+}

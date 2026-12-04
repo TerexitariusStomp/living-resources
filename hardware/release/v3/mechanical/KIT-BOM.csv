@@ -1,0 +1,16 @@
+item,qty,specification,sku_status,validation
+PCBA,1,validated EcoCell v3 sale-configuration PCBA,blocked,first article + test traveler
+Enclosure,1,IP67-class UV-stabilized polycarbonate/ASA enclosure,TBD,ingress + UV + service test
+Main gasket,1,enclosure-matched silicone/EPDM gasket,TBD,compression/leak/service-cycle test
+Acoustic vent,1,IP-rated breathable acoustic membrane,TBD,swept frequency + ingress test
+Camera window,1,UV-stable optical window with gasket,TBD,image quality + ingress test
+LoRa bulkhead,1,approved 915 MHz bulkhead pigtail/antenna pair,TBD,certification pairing + strain relief
+Solar gland,1,IP-rated cable gland for 5V solar harness,TBD,pull + ingress test
+Battery connector gland,1,IP-rated battery/service gland,TBD,pull + ingress + service test
+Shore sensor glands,2-4,IP-rated wet-side sensor harness glands,TBD,wet-side leak + pull test
+Mounting plate,1,drainage-tolerant pole/tree/backplate mount,TBD,vibration + corrosion test
+Fasteners,1 set, corrosion-resistant enclosure/mount fasteners,TBD,salt/corrosion + torque test
+Battery pack,1,approved protected 1S Li-ion/LiPo pack with NTC,blocked,UN38.3 + IEC62133 + supplier CoC
+SD card,1,industrial-rated formatted microSD,TBD,endurance + spool recovery test
+Labels,1 set,"serial, radio IDs, warnings, QR, battery/market labels",TBD,market-language review
+Quick-start,1,printed or QR-linked market-language quick start,TBD,non-author usability test
