@@ -176,17 +176,17 @@ try_load("RF_Module.pretty", "RAK3172",
 box_fp("U_GNSS", "ATGM332D-6N-74", (58, 14), width=10, height=5, pads=6, pin_nets={"1":"SENSOR_3V3","2":"GND","3":"GNSS_TX","4":"GNSS_RX","5":"GNSS_1PPS","6":"GNSS_ANT"})
 
 # Power path near input/battery edge.
-try_load("Package_SO.pretty", "ESOP-8_5.3x5.3mm_P1.27mm",
+try_load("Package_SO.pretty", "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.514x3.2mm",
          "U_CHG", "CN3165", (84, 58), 90, pin_nets={"1":"NTC_BAT","2":"ISET","3":"GND","4":"VIN_5V","5":"VBAT_RAW","6":"NC_CHG_DONE","7":"CHG_STAT","8":"VBAT_RAW","9":"GND"})
-try_load("Package_SON.pretty", "VSON-10-1EP_3x3mm_P0.5mm",
+try_load("Package_SON.pretty", "VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm",
          "U_PWR", "TPS63802DLAR", (70, 58), pin_nets={"1":"VIN_SENSE","2":"GND","3":"GND","4":"PWR_FB","5":"PWR_PG","6":"SYS_3V3","7":"SW_B","8":"GND","9":"SW_A","10":"VIN_SENSE","11":"GND"})
-try_load("Package_SO.pretty", "ESOP-8_5.3x5.3mm_P1.27mm",
+try_load("Package_SO.pretty", "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.514x3.2mm",
          "U_BPROT", "XB8089AF", (94, 58), pin_nets={"1":"BAT_VM","2":"BAT_VM","3":"BAT_VM","4":"BAT_VM","5":"GND","6":"VBAT_SNS","7":"GND","8":"GND","9":"GND"})
-try_load("Package_TO_SOT_SMD.pretty", "SC-70-6",
+try_load("Package_TO_SOT_SMD.pretty", "SOT-363_SC-70-6",
          "U_OR1", "LM66100", (62, 58), pin_nets={"1":"VBAT_RAW","2":"GND","3":"BAT_CUT_EN","4":"GND","5":"GND","6":"VSYS_OR"})
 try_load("Package_TO_SOT_SMD.pretty", "SOT-23-5",
          "U_ISNS", "INA180", (52, 62), pin_nets={"1":"IBUS_ADC","2":"GND","3":"VSYS_OR","4":"VIN_SENSE","5":"SYS_3V3"})
-try_load("Inductor_SMD.pretty", "L_6.3x6.3mm",
+try_load("Inductor_SMD.pretty", "L_6.3x6.3_H3",
          "L_PWR", "PWR", (76, 51), pin_nets={"1":"SW_A","2":"SW_B"})
 
 # Sensors and analog front end.
@@ -324,9 +324,9 @@ passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R6", "4.7k",
 # --- v3.1 redesign additions (datasheet-verified) ---
 # TPS63802 feedback divider: 369k/82k -> 3.3V (Vref 0.6V)
 passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R12", "369k",
-        (71.5, 54.5), "SYS_3V3", "PWR_FB")
+        (74.0, 56.0), "SYS_3V3", "PWR_FB")
 passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R13", "82k",
-        (75.5, 54.5), "PWR_FB", "GND")
+        (74.0, 58.0), "PWR_FB", "GND")
 # input current shunt 20mR in series with regulator input
 passive("Resistor_SMD.pretty", "R_0805_2012Metric", "R14", "0R02",
         (58.0, 62.0), "VSYS_OR", "VIN_SENSE")
@@ -339,11 +339,11 @@ passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R16", "1k",
 passive("Capacitor_SMD.pretty", "C_0603_1608Metric", "C35", "100nF",
         (99.0, 66.0), "VBAT_SNS", "GND")
 # load switches: sensor / lora / camera domains (LM66100, CE active-low)
-try_load("Package_TO_SOT_SMD.pretty", "SC-70-6",
+try_load("Package_TO_SOT_SMD.pretty", "SOT-363_SC-70-6",
          "U_LSW1", "LM66100", (55.45, 65.3), pin_nets={"1":"SYS_3V3","2":"GND","3":"SENSOR_PWR_EN","4":"GND","5":"GND","6":"SENSOR_3V3"})
-try_load("Package_TO_SOT_SMD.pretty", "SC-70-6",
+try_load("Package_TO_SOT_SMD.pretty", "SOT-363_SC-70-6",
          "U_LSW2", "LM66100", (55.45, 69.3), pin_nets={"1":"SYS_3V3","2":"GND","3":"LORA_PWR_EN","4":"GND","5":"GND","6":"LORA_3V3"})
-try_load("Package_TO_SOT_SMD.pretty", "SC-70-6",
+try_load("Package_TO_SOT_SMD.pretty", "SOT-363_SC-70-6",
          "U_LSW3", "LM66100", (13.0, 31.8), pin_nets={"1":"SYS_3V3","2":"GND","3":"CAM_PWR_EN","4":"GND","5":"GND","6":"CAM_3V3"})
 # CE pull-ups: domains default OFF until firmware enables
 passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R17", "100k",
