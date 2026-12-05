@@ -71,23 +71,33 @@ COMPS = [
         ("17", "GND"), ("18", "GND"), ("21", "RAK_BOOT"),
         ("22", "RAK_RST"), ("23", "GND"), ("24", "LORA_3V3"),
         ("28", "GND")]),
-    ("U_CHG", "CN3165 1S solar/USB charger", "Package_SO:ESOP-8", [
-        ("P01", "VIN_5V"), ("P02", "GND"), ("P03", "VBAT_PROT"),
-        ("P04", "NTC_BAT"), ("P05", "CHG_STAT"), ("P06", "ISET"),
-        ("P07", "VIN_5V"), ("P08", "GND")]),
-    ("U_PWR", "TPS63802DLAR buck-boost", "Package_SON:VSON-10", [
-        ("P01", "VSYS_OR"), ("P02", "GND"), ("P03", "SW_A"),
-        ("P04", "SW_B"), ("P05", "SYS_3V3"), ("P06", "PWR_PG"),
-        ("P07", "PWR_EN"), ("P08", "GND")]),
-    ("U_BPROT", "XB8089AF independent battery protection", "Package_TO_SOT_SMD:SOT-23-6", [
-        ("P01", "VBAT_RAW"), ("P02", "GND"), ("P03", "VBAT_PROT"),
-        ("P04", "NTC_PROT"), ("P05", "GND"), ("P06", "VBAT_PROT")]),
-    ("U_OR1", "LM66100 battery ideal path", "Package_TO_SOT_SMD:SC-70-6", [
-        ("P01", "VBAT_PROT"), ("P02", "VSYS_OR"), ("P03", "GND"),
-        ("P04", "BAT_CUT_EN"), ("P05", "GND"), ("P06", "VSYS_OR")]),
-    ("U_ISNS", "INA180A4 current telemetry", "Package_TO_SOT_SMD:SOT-23-5", [
-        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "IBUS_ADC"),
-        ("P04", "VIN_SENSE"), ("P05", "VSYS_OR")]),
+    ("U_CHG", "CN3165 1S solar/USB charger (verified pinout)", "Package_SO:ESOP-8", [
+        ("P01", "NTC_BAT"), ("P02", "ISET"), ("P03", "GND"),
+        ("P04", "VIN_5V"), ("P05", "VBAT_RAW"), ("P06", "NC_CHG_DONE"),
+        ("P07", "CHG_STAT"), ("P08", "VBAT_RAW")]),
+    ("U_PWR", "TPS63802DLAR buck-boost (verified pinout)", "Package_SON:VSON-10", [
+        ("P01", "VIN_SENSE"), ("P02", "GND"), ("P03", "GND"),
+        ("P04", "PWR_FB"), ("P05", "PWR_PG"), ("P06", "SYS_3V3"),
+        ("P07", "SW_B"), ("P08", "GND"), ("P09", "SW_A"), ("P10", "VIN_SENSE")]),
+    ("U_BPROT", "XB8089AF low-side battery protection SOP-8-PP (verified)", "Package_SO:ESOP-8", [
+        ("P01", "BAT_VM"), ("P02", "BAT_VM"), ("P03", "BAT_VM"),
+        ("P04", "BAT_VM"), ("P05", "GND"), ("P06", "VBAT_SNS"),
+        ("P07", "GND"), ("P08", "GND")]),
+    ("U_OR1", "LM66100 battery ideal path (verified pinout)", "Package_TO_SOT_SMD:SC-70-6", [
+        ("P01", "VBAT_RAW"), ("P02", "GND"), ("P03", "BAT_CUT_EN"),
+        ("P04", "GND"), ("P05", "GND"), ("P06", "VSYS_OR")]),
+    ("U_LSW1", "LM66100 sensor-rail load switch", "Package_TO_SOT_SMD:SC-70-6", [
+        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "SENSOR_PWR_EN"),
+        ("P04", "GND"), ("P05", "GND"), ("P06", "SENSOR_3V3")]),
+    ("U_LSW2", "LM66100 lora-rail load switch", "Package_TO_SOT_SMD:SC-70-6", [
+        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "LORA_PWR_EN"),
+        ("P04", "GND"), ("P05", "GND"), ("P06", "LORA_3V3")]),
+    ("U_LSW3", "LM66100 camera-rail load switch", "Package_TO_SOT_SMD:SC-70-6", [
+        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "CAM_PWR_EN"),
+        ("P04", "GND"), ("P05", "GND"), ("P06", "CAM_3V3")]),
+    ("U_ISNS", "INA180A4 current telemetry (pinout A — verify orderable)", "Package_TO_SOT_SMD:SOT-23-5", [
+        ("P01", "IBUS_ADC"), ("P02", "GND"), ("P03", "VSYS_OR"),
+        ("P04", "VIN_SENSE"), ("P05", "SYS_3V3")]),
     ("U_RTC", "RX8900CE DTCXO RTC", "Package_SON:SON-10", [
         ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
         ("P04", "I2C_ENV_SCL"), ("P05", "RTC_FOUT"), ("P06", "RTC_INT")]),
@@ -99,35 +109,37 @@ COMPS = [
         ("P04", "PDM_DATA"), ("P05", "GND")]),
     ("U_ENV", "SHT40-AD1B-R2 humidity/temperature (Economic respin)", "Sensor_Humidity:SHT4x", [
         ("1", "I2C_ENV_SDA"), ("2", "I2C_ENV_SCL"),
-        ("3", "SENSOR_3V3"), ("4", "GND")]),
+        ("3", "SYS_3V3"), ("4", "GND")]),
     ("U_BARO", "HP203B pressure/temperature", "Sensor:HP203B", [
-        ("P01", "SENSOR_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
+        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
         ("P04", "I2C_ENV_SCL")]),
     ("U_LIGHT", "BH1730FVC light", "Sensor:BH1730FVC", [
-        ("P01", "SENSOR_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
+        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
         ("P04", "I2C_ENV_SCL"), ("P05", "LIGHT_INT")]),
     ("U_AFE1", "TLV9062 external ultrasonic/analog AFE", "Package_SO:SOIC-8", [
         ("P01", "ULTRA_AIN"), ("P02", "HYDRO_AIN"), ("P03", "AFE_BIAS"),
         ("P04", "GND"), ("P05", "C4D_P"), ("P06", "C4D_N"),
-        ("P07", "SENSOR_3V3"), ("P08", "SENSOR_PWR_EN")]),
+        ("P07", "NC_AFE_OUT2"), ("P08", "SENSOR_3V3")]),
     ("J_USB", "USB-C USB2/power", "Connector_USB:USB-C_6P", [
         ("P01", "VIN_RAW"), ("P02", "USB_DP"), ("P03", "USB_DM"),
         ("P04", "CC1_RD"), ("P05", "CC2_RD"), ("P06", "GND")]),
     ("J_SOLAR", "5V-class solar input", "Connector:Solar_2P", [
         ("P01", "VIN_RAW"), ("P02", "GND")]),
     ("J_BAT", "approved 1S pack + NTC", "Connector:Battery_3P", [
-        ("P01", "VBAT_RAW"), ("P02", "GND"), ("P03", "NTC_BAT")]),
+        ("P01", "VBAT_RAW"), ("P02", "BAT_VM"), ("P03", "NTC_BAT")]),
     ("J_SD", "microSD", "Connector_Card:microSD", [
         ("P01", "SDMMC_D2"), ("P02", "SDMMC_D3"), ("P03", "SDMMC_CMD"),
         ("P04", "SYS_3V3"), ("P05", "SDMMC_CK"), ("P06", "GND"),
         ("P07", "SDMMC_D0"), ("P08", "SDMMC_D1"), ("P09", "SD_CD")]),
-    ("J_CAM", "OV2640 flex", "Connector:FPC_24", [
-        ("P01", "CAM_D0"), ("P02", "CAM_D1"), ("P03", "CAM_D2"),
-        ("P04", "CAM_D3"), ("P05", "CAM_D4"), ("P06", "CAM_D5"),
-        ("P07", "CAM_D6"), ("P08", "CAM_D7"), ("P09", "CAM_XCLK"),
-        ("P10", "CAM_PCLK"), ("P11", "CAM_VSYNC"), ("P12", "CAM_HREF"),
-        ("P13", "CAM_SDA"), ("P14", "CAM_SCL"), ("P15", "CAM_PWR_EN"),
-        ("P16", "CAM_2V8"), ("P17", "CAM_1V2"), ("P18", "GND")]),
+    ("J_CAM", "OV2640 24-pin module (3.3V onboard-regulated variant)", "Connector:FPC_24", [
+        ("P01", "NC_CAM_STROBE"), ("P02", "GND"), ("P03", "CAM_SDA"),
+        ("P04", "CAM_3V3"), ("P05", "CAM_SCL"), ("P06", "CAM_RST"),
+        ("P07", "CAM_VSYNC"), ("P08", "GND"), ("P09", "CAM_HREF"),
+        ("P10", "CAM_3V3"), ("P11", "CAM_3V3"), ("P12", "CAM_D7"),
+        ("P13", "CAM_XCLK"), ("P14", "CAM_D6"), ("P15", "GND"),
+        ("P16", "CAM_D5"), ("P17", "CAM_PCLK"), ("P18", "CAM_D4"),
+        ("P19", "CAM_D0"), ("P20", "CAM_D3"), ("P21", "CAM_D1"),
+        ("P22", "CAM_D2"), ("P23", "NC_CAM_Y1"), ("P24", "NC_CAM_Y0")]),
     ("J_HYD", "hydrophone/external ultrasonic head", "Connector:Wet_4P", [
         ("P01", "HYDRO_AIN"), ("P02", "ULTRA_AIN"), ("P03", "SENSOR_3V3"),
         ("P04", "GND")]),
@@ -154,7 +166,7 @@ COMPS = [
         ("P01", "SW_A"), ("P02", "SW_B")]),
     ("R1", "USB CC1 Rd 5.1k", "Resistor_SMD:R_0603", [("P01", "CC1_RD"), ("P02", "GND")]),
     ("R2", "USB CC2 Rd 5.1k", "Resistor_SMD:R_0603", [("P01", "CC2_RD"), ("P02", "GND")]),
-    ("R3", "CN3165 pack NTC bias 10k", "Resistor_SMD:R_0603", [("P01", "NTC_BAT"), ("P02", "GND")]),
+    ("R3", "CN3165 pack NTC bias 10k", "Resistor_SMD:R_0603", [("P01", "VIN_5V"), ("P02", "NTC_BAT")]),
     ("R4", "CN3165 ISET 2k", "Resistor_SMD:R_0603", [("P01", "ISET"), ("P02", "GND")]),
     ("R5", "I2C SDA pull-up 4.7k", "Resistor_SMD:R_0603", [("P01", "I2C_ENV_SDA"), ("P02", "SYS_3V3")]),
     ("R6", "I2C SCL pull-up 4.7k", "Resistor_SMD:R_0603", [("P01", "I2C_ENV_SCL"), ("P02", "SYS_3V3")]),
@@ -178,9 +190,7 @@ COMPS = [
     ("C24", "10uF 0805 VBAT", "Capacitor_SMD:C_0805", [("P01", "VBAT_RAW"), ("P02", "GND")]),
     # ESP32-S3FH4R2 support network (Economic respin)
     ("Y1", "40MHz 3225 crystal ±10ppm", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", [
-        ("1", "S3_XTAL_PX"), ("2", "GND"), ("3", "S3_XTAL_NX"), ("4", "GND")]),
-    ("L1", "24nH 0603 XTAL series", "Inductor_SMD:L_0603_1608Metric", [
-        ("P01", "S3_XTAL_P"), ("P02", "S3_XTAL_PX")]),
+        ("1", "S3_XTAL_P"), ("2", "GND"), ("3", "S3_XTAL_N"), ("4", "GND")]),
     ("C25", "100nF 0603 VDD3P3", "Capacitor_SMD:C_0603", [("P01", "SYS_3V3"), ("P02", "GND")]),
     ("C26", "100nF 0603 VDD3P3_RTC", "Capacitor_SMD:C_0603", [("P01", "SYS_3V3"), ("P02", "GND")]),
     ("C27", "100nF 0603 VDD_SPI", "Capacitor_SMD:C_0603", [("P01", "SYS_3V3"), ("P02", "GND")]),
@@ -188,14 +198,31 @@ COMPS = [
     ("C29", "100nF 0603 VDDA", "Capacitor_SMD:C_0603", [("P01", "SYS_3V3"), ("P02", "GND")]),
     ("C30", "100nF 0603 VDDA", "Capacitor_SMD:C_0603", [("P01", "SYS_3V3"), ("P02", "GND")]),
     ("C31", "10uF 0805 S3 bulk", "Capacitor_SMD:C_0805", [("P01", "SYS_3V3"), ("P02", "GND")]),
-    ("C32", "18pF C0G 0603 XTAL load", "Capacitor_SMD:C_0603", [("P01", "S3_XTAL_PX"), ("P02", "GND")]),
-    ("C33", "18pF C0G 0603 XTAL load", "Capacitor_SMD:C_0603", [("P01", "S3_XTAL_NX"), ("P02", "GND")]),
-    ("C34", "100nF 0603 CHIP_PU delay", "Capacitor_SMD:C_0603", [("P01", "S3_EN"), ("P02", "GND")]),
+    ("C32", "18pF C0G 0603 XTAL load", "Capacitor_SMD:C_0603", [("P01", "S3_XTAL_P"), ("P02", "GND")]),
+    ("C33", "18pF C0G 0603 XTAL load", "Capacitor_SMD:C_0603", [("P01", "S3_XTAL_N"), ("P02", "GND")]),
+    ("C34", "1uF 0603 CHIP_PU delay", "Capacitor_SMD:C_0603", [("P01", "S3_EN"), ("P02", "GND")]),
     ("R7", "CHIP_PU pull-up 10k", "Resistor_SMD:R_0603", [("P01", "SYS_3V3"), ("P02", "S3_EN")]),
     ("R8", "GPIO0 boot pull-up 10k", "Resistor_SMD:R_0603", [("P01", "SYS_3V3"), ("P02", "S3_BOOT")]),
     ("R9", "GPIO45 VDD_SPI strap pull-down 10k", "Resistor_SMD:R_0603", [("P01", "S3_STRAP45"), ("P02", "GND")]),
     ("R10", "GPIO46 boot-mode strap pull-down 10k", "Resistor_SMD:R_0603", [("P01", "S3_STRAP46"), ("P02", "GND")]),
     ("R11", "LNA_IN series 0R (RF match TBD at bring-up)", "Resistor_SMD:R_0603", [("P01", "S3_RF_IN"), ("P02", "S3_RF")]),
+    ("R12", "TPS63802 FB high 369k", "Resistor_SMD:R_0603", [("P01", "SYS_3V3"), ("P02", "PWR_FB")]),
+    ("R13", "TPS63802 FB low 82k", "Resistor_SMD:R_0603", [("P01", "PWR_FB"), ("P02", "GND")]),
+    ("R14", "input shunt 20mR 0805", "Resistor_SMD:R_0805", [("P01", "VSYS_OR"), ("P02", "VIN_SENSE")]),
+    ("R15", "BAT_CUT_EN pull-down 100k", "Resistor_SMD:R_0603", [("P01", "BAT_CUT_EN"), ("P02", "GND")]),
+    ("R16", "XB8089 VDD filter 1k", "Resistor_SMD:R_0603", [("P01", "VBAT_RAW"), ("P02", "VBAT_SNS")]),
+    ("R17", "SENSOR_PWR_EN pull-up 100k", "Resistor_SMD:R_0603", [("P01", "SENSOR_PWR_EN"), ("P02", "SYS_3V3")]),
+    ("R18", "LORA_PWR_EN pull-up 100k", "Resistor_SMD:R_0603", [("P01", "LORA_PWR_EN"), ("P02", "SYS_3V3")]),
+    ("R19", "CAM_PWR_EN pull-up 100k", "Resistor_SMD:R_0603", [("P01", "CAM_PWR_EN"), ("P02", "SYS_3V3")]),
+    ("R20", "camera RESET pull-up 10k", "Resistor_SMD:R_0603", [("P01", "CAM_RST"), ("P02", "CAM_3V3")]),
+    ("R21", "RAK RST pull-up 10k", "Resistor_SMD:R_0603", [("P01", "RAK_RST"), ("P02", "LORA_3V3")]),
+    ("R22", "RAK BOOT pull-down 10k", "Resistor_SMD:R_0603", [("P01", "RAK_BOOT"), ("P02", "GND")]),
+    ("R23", "VBAT divider high 100k", "Resistor_SMD:R_0603", [("P01", "VBAT_RAW"), ("P02", "VBAT_ADC")]),
+    ("R24", "VBAT divider low 100k", "Resistor_SMD:R_0603", [("P01", "VBAT_ADC"), ("P02", "GND")]),
+    ("C35", "100nF 0603 XB8089 VDD filter", "Capacitor_SMD:C_0603", [("P01", "VBAT_SNS"), ("P02", "GND")]),
+    ("C36", "100nF 0603 camera rail", "Capacitor_SMD:C_0603", [("P01", "CAM_3V3"), ("P02", "GND")]),
+    ("J_ANT_GNSS", "GNSS passive antenna IPEX", "RF_Connector:IPEX", [
+        ("P01", "GNSS_ANT"), ("P02", "GND")]),
 ]
 
 P = 2.54
