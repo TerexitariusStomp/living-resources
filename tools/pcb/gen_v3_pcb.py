@@ -190,13 +190,13 @@ try_load("Inductor_SMD.pretty", "L_6.3x6.3_H3",
          "L_PWR", "PWR", (76, 51), pin_nets={"1":"SW_A","2":"SW_B"})
 
 # Sensors and analog front end.
-box_fp("MK1", "T5837", (20, 55), width=4, height=3, pads=5, pin_nets={"1":"SENSOR_3V3","2":"GND","3":"PDM_CLK","4":"PDM_DATA","5":"GND"})
+box_fp("MK1", "T5837", (20, 55), width=4, height=3, pads=7, pin_nets={"1":"PDM_DATA","2":"GND","3":"GND","4":"GND","5":"GND","6":"PDM_CLK","7":"SENSOR_3V3"})  # LGA_CAV land pattern TBD v3.2
 try_load("Sensor_Humidity.pretty", "Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad",
          "U_ENV", "SHT40-AD1B-R2", (29, 55), pin_nets={
              "1": "I2C_ENV_SDA", "2": "I2C_ENV_SCL",
              "3": "SYS_3V3", "4": "GND"})
-box_fp("U_BARO", "HP203B", (36, 55), width=3, height=3, pads=4, pin_nets={"1":"SYS_3V3","2":"GND","3":"I2C_ENV_SDA","4":"I2C_ENV_SCL"})
-box_fp("U_LIGHT", "BH1730FVC", (44, 55), width=4, height=3, pads=5, pin_nets={"1":"SYS_3V3","2":"GND","3":"I2C_ENV_SDA","4":"I2C_ENV_SCL","5":"LIGHT_INT"})
+box_fp("U_BARO", "HP203B", (36, 55), width=3, height=3, pads=8, pin_nets={"2":"GND","3":"SYS_3V3","5":"I2C_ENV_SCL","6":"I2C_ENV_SDA","8":"SYS_3V3"})  # QFN-8 3.8x3.6 P0.9 land pattern TBD v3.2
+box_fp("U_LIGHT", "BH1730FVC", (44, 55), width=4, height=3, pads=6, pin_nets={"1":"SYS_3V3","2":"LIGHT_INT","3":"GND","4":"I2C_ENV_SDA","5":"SYS_3V3","6":"I2C_ENV_SCL"})  # WSOF6 land TBD v3.2
 box_fp("U_RTC", "RX8900CE", (38, 50), width=4, height=3, pads=6, pin_nets={"1":"SYS_3V3","2":"GND","3":"I2C_ENV_SDA","4":"I2C_ENV_SCL","5":"RTC_FOUT","6":"RTC_INT"})
 try_load("Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
          "U_AFE1", "TLV9062", (82, 42), 90, pin_nets={"1":"ULTRA_AIN","2":"HYDRO_AIN","3":"AFE_BIAS","4":"GND","5":"C4D_P","6":"C4D_N","7":"NC_AFE_OUT2","8":"SENSOR_3V3"})

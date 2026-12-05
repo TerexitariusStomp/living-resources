@@ -104,18 +104,20 @@ COMPS = [
     ("U_GNSS", "ATGM332D-6N-74 GNSS", "Module:ATGM332D-6N", [
         ("P01", "SENSOR_3V3"), ("P02", "GND"), ("P03", "GNSS_TX"),
         ("P04", "GNSS_RX"), ("P05", "GNSS_1PPS"), ("P06", "GNSS_ANT")]),
-    ("MK1", "T5837 PDM air/ultrasonic mic", "Sensor_Audio:T5837", [
-        ("P01", "SENSOR_3V3"), ("P02", "GND"), ("P03", "PDM_CLK"),
-        ("P04", "PDM_DATA"), ("P05", "GND")]),
+    ("MK1", "T5837 PDM mic (verified 7-pin)", "Sensor_Audio:T5837", [
+        ("P01", "PDM_DATA"), ("P02", "GND"), ("P03", "GND"),
+        ("P04", "GND"), ("P05", "GND"), ("P06", "PDM_CLK"),
+        ("P07", "SENSOR_3V3")]),
     ("U_ENV", "SHT40-AD1B-R2 humidity/temperature (Economic respin)", "Sensor_Humidity:SHT4x", [
         ("1", "I2C_ENV_SDA"), ("2", "I2C_ENV_SCL"),
         ("3", "SYS_3V3"), ("4", "GND")]),
-    ("U_BARO", "HP203B pressure/temperature", "Sensor:HP203B", [
-        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
-        ("P04", "I2C_ENV_SCL")]),
-    ("U_LIGHT", "BH1730FVC light", "Sensor:BH1730FVC", [
-        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
-        ("P04", "I2C_ENV_SCL"), ("P05", "LIGHT_INT")]),
+    ("U_BARO", "HP203B pressure QFN-8 (verified pinout)", "Sensor:HP203B", [
+        ("P01", "NC_BARO_INT1"), ("P02", "GND"), ("P03", "SYS_3V3"),
+        ("P04", "NC"), ("P05", "I2C_ENV_SCL"), ("P06", "I2C_ENV_SDA"),
+        ("P07", "NC_BARO_INT0"), ("P08", "SYS_3V3")]),
+    ("U_LIGHT", "BH1730FVC light WSOF6 (verified pinout)", "Sensor:BH1730FVC", [
+        ("P01", "SYS_3V3"), ("P02", "LIGHT_INT"), ("P03", "GND"),
+        ("P04", "I2C_ENV_SDA"), ("P05", "SYS_3V3"), ("P06", "I2C_ENV_SCL")]),
     ("U_AFE1", "TLV9062 external ultrasonic/analog AFE", "Package_SO:SOIC-8", [
         ("P01", "ULTRA_AIN"), ("P02", "HYDRO_AIN"), ("P03", "AFE_BIAS"),
         ("P04", "GND"), ("P05", "C4D_P"), ("P06", "C4D_N"),
