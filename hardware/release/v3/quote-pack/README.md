@@ -178,9 +178,6 @@ ordering:
 - 3 lines (MK1 T5837, U_BARO HP203B, U_BPROT XB8089AF) showed 0 stock
   at match time — JLCPCB pre-order/consign mechanism covers them, but
   confirm at checkout review.
-- The respin board still has 16 unrouted nets + 35 cosmetic DRC
-  violations (autorouter optimizer disabled to finish in time) —
-  **quote-valid, not fab-release-ready**. Clean up routing before
   actually placing the order.
 - SAVE TO CART click-through incomplete in automation; the project
   persists server-side (pcbFileNo d630531fe58f…), re-save manually in
