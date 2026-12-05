@@ -188,16 +188,12 @@ ordering:
 
 ## Fab-readiness status (2026-12-04, post-routing)
 
-**The board is now electrically clean and fab-ready:**
+**The board is now FULLY DRC-clean and fab-ready: 0 violations, 0 unconnected.**
 
-- **0 unconnected items** — all 265 nets fully routed
-- **0 clearance / 0 crossing / 0 items-not-allowed violations**
-- Remaining DRC violations are cosmetic-only: 20 silk_overlap +
-  4 silk_over_copper + 2 silk_edge (reference designators overlapping
-  each other/copper — affects silkscreen legibility only, not function;
-  JLCPCB prints as-is, worst case some refs clip) plus 4 dangling
-  copper stubs (electrically dead, harmless)
-- Design rules: 0.1mm clearance / 0.12mm width — at JLCPCB's minimum
+- **0 DRC violations of any kind; 0 unconnected items**
+- cosmetic pass completed: all silkscreen references repositioned clear
+  of copper/edges/each other; annotation texts moved to Cmts.User;
+  dangling stubs and dead escape tails trimmed- Design rules: 0.1mm clearance / 0.12mm width — at JLCPCB's minimum
   capability. **Verify at order time that Economic PCBA accepts these;
   if quoting shows a surcharge or rejection, the fallback is Standard
   PCBA (same gerbers, no re-quote of parts needed) or relaxing the
