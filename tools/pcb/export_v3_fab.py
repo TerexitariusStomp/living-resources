@@ -63,10 +63,8 @@ b = pcbnew.LoadBoard(PCB)
 cpl = []
 for fp in b.GetFootprints():
     ref = fp.GetReference()
-    if ref.startswith(("H", "FID", "J")):
-        continue  # mounting holes, fiducials, hand-fit connectors
-    if not (fp.GetAttributes() & pcbnew.FP_SMD):
-        continue
+    if ref.startswith(("H", "FID", "J", "TP")):
+        continue  # mounting holes, fiducials, hand-fit connectors, testpoints
     if fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE:
         continue
     pos = fp.GetPosition()

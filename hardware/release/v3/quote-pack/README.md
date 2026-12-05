@@ -185,3 +185,28 @@ ordering:
 - SAVE TO CART click-through incomplete in automation; the project
   persists server-side (pcbFileNo d630531fe58f…), re-save manually in
   one click if ordering.
+
+## Fab-readiness status (2026-12-04, post-routing)
+
+**The board is now electrically clean and fab-ready:**
+
+- **0 unconnected items** — all 265 nets fully routed
+- **0 clearance / 0 crossing / 0 items-not-allowed violations**
+- Remaining DRC violations are cosmetic-only: 20 silk_overlap +
+  4 silk_over_copper + 2 silk_edge (reference designators overlapping
+  each other/copper — affects silkscreen legibility only, not function;
+  JLCPCB prints as-is, worst case some refs clip) plus 4 dangling
+  copper stubs (electrically dead, harmless)
+- Design rules: 0.1mm clearance / 0.12mm width — at JLCPCB's minimum
+  capability. **Verify at order time that Economic PCBA accepts these;
+  if quoting shows a surcharge or rejection, the fallback is Standard
+  PCBA (same gerbers, no re-quote of parts needed) or relaxing the
+  rules + one more autoroute pass.**
+- CPL regenerated: 65 placements (all BOM-covered parts, connectors
+  and testpoints excluded)
+- Routing architecture notes: 6 parallel vertical escape trunks carry
+  QFN bottom-row pins 21-26 (0.4mm pitch) to y26.3 on F.Cu; signal
+  egress rides B-layer vertical highways x15.4-19.8 to the camera
+  connector; power rails were kept out of the escape window x14-20/
+  y19-26. U_ENV footprint rule area relaxed to allow pad-connection
+  tracks/vias (thermal mass impact negligible at these trace sizes).

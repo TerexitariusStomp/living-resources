@@ -25,9 +25,9 @@ import pcbnew
 PCB = sys.argv[1]
 
 GS = 0.15
-TW = 0.2                    # match FreeRouting + the board's 0.15 rule
+TW = 0.15                   # relaxed board width rule
 TW2 = TW / 2
-CLR = 0.22                  # binding rule is the 0.2 mm zone clearance
+CLR = 0.25                  # grid-quantized emission needs margin over 0.127 rule
 MARG = TW2 + CLR + 0.02
 VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_MARG = VIA_D / 2 + CLR + 0.02
@@ -196,16 +196,21 @@ def dead_(it):
 def hit(l, qx, qy, marg, nc):
     pt = pcbnew.VECTOR2I(int(qx * 1e6), int(qy * 1e6))
     cl = int(marg * 1e6)
-    for it, sh in items[l].get((int(qx // BUCK), int(qy // BUCK)), ()):
-        if it.GetNetCode() == nc or dead_(it):
-            continue
-        if sh.Collide(pt, cl):
-            return it
+    bx, by = int(qx // BUCK), int(qy // BUCK)
+    for dbx in (-1, 0, 1):
+        for dby in (-1, 0, 1):
+            for it, sh in items[l].get((bx + dbx, by + dby), ()):
+                if it.GetNetCode() == nc or dead_(it):
+                    continue
+                if sh.Collide(pt, cl):
+                    return it
     return None
 
 
 def via_hit(qx, qy, marg, nc):
-    for v in viabuck.get((int(qx // BUCK), int(qy // BUCK)), ()):
+    vbx, vby = int(qx // BUCK), int(qy // BUCK)
+    for v in [vv for dbx in (-1,0,1) for dby in (-1,0,1)
+              for vv in viabuck.get((vbx + dbx, vby + dby), ())]:
         if v.GetNetCode() == nc or dead_(v):
             continue
         vx, vy = v.GetPosition().x / 1e6, v.GetPosition().y / 1e6

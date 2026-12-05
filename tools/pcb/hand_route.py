@@ -21,9 +21,9 @@ PCB = sys.argv[1]
 SPEC = sys.argv[2:]
 
 GS = 0.15            # grid pitch mm
-TW = 0.25            # track width
+TW = 0.15            # track width
 TW2 = TW / 2
-CLR = 0.2            # copper clearance
+CLR = 0.13            # copper clearance
 MARG = TW2 + CLR + 0.02       # point-test margin for track cells
 VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_MARG = VIA_D / 2 + CLR + 0.02  # via annulus + clearance
@@ -144,6 +144,7 @@ def astar(seeds, goals, nc, maxpop=6000000):
     """A* over (ix,iy,layer); goals = set((ix,iy,l))->anchor_pt or set."""
     gset = goals
     dist, prev, pq = {}, {}, []
+    hcache = {}
     for st in seeds:
         dist[st] = 0
         heapq.heappush(pq, (0, st))
@@ -175,17 +176,38 @@ def astar(seeds, goals, nc, maxpop=6000000):
                     (nx2, ny2, nl) not in gset:
                 continue
             ns = (nx2, ny2, nl)
-            nd = dist[cur] + (40 if nl != ly else 1)
+            bend = 0
+            pc = prev.get(cur)
+            if pc is not None and nl == ly:
+                d0 = (ix - pc[0], iy - pc[1])
+                d1 = (nx2 - ix, ny2 - iy)
+                if d0 != d1:
+                    bend = 3
+            nd = dist[cur] + (6 if nl != ly else 1) + bend
             if ns not in dist or nd < dist[ns]:
                 dist[ns] = nd
-                h = min(((nx2 - gx) ** 2 + (ny2 - gy) ** 2) ** 0.5
-                        for gx, gy, _ in gpts[:400])
+                key = (nx2, ny2)
+                h = hcache.get(key)
+                if h is None:
+                    h = min(((nx2 - gx) ** 2 + (ny2 - gy) ** 2) ** 0.5
+                            for gx, gy, _ in gpts)
+                    hcache[key] = h
                 heapq.heappush(pq, (nd + h, ns))
                 prev[ns] = cur
     return None
 
 
 netmap = {n.GetNetname(): n for n in board.GetNetsByName().values()}
+
+
+def register_item(it, shape, layers):
+    bb = it.GetBoundingBox()
+    x0, y0 = bb.GetLeft() / 1e6, bb.GetTop() / 1e6
+    x1, y1 = bb.GetRight() / 1e6, bb.GetBottom() / 1e6
+    for l in layers:
+        for bx in range(int(x0 // BUCK) - 1, int(x1 // BUCK) + 2):
+            for by in range(int(y0 // BUCK) - 1, int(y1 // BUCK) + 2):
+                items[l][(bx, by)].append((it, shape))
 
 
 def add_track(x1, y1, x2, y2, ly, nc):
@@ -196,6 +218,7 @@ def add_track(x1, y1, x2, y2, ly, nc):
     t.SetLayer(ly)
     t.SetNetCode(nc)
     board.Add(t)
+    register_item(t, t.GetEffectiveShape(), [ly])
 
 
 def add_via(x, y, nc):
@@ -206,6 +229,14 @@ def add_via(x, y, nc):
     v.SetDrill(int(VIA_DRILL * 1e6))
     v.SetNetCode(nc)
     board.Add(v)
+    for bx in range(int(x // BUCK) - 1, int(x // BUCK) + 2):
+        for by in range(int(y // BUCK) - 1, int(y // BUCK) + 2):
+            viabuck[(bx, by)].append(v)
+    for l in CU:
+        try:
+            register_item(v, v.GetEffectiveShape(l), [l])
+        except Exception:
+            pass
 
 
 pads = {}
@@ -328,6 +359,16 @@ for job in jobs:
     print(f'{net} routed: {len(out)-1} segments '
           f'({px:.1f},{py:.1f}) -> ({out[-1][0]:.1f},{out[-1][1]:.1f})')
     done += 1
+    # incremental save + connectivity rebuild so later routes see the new copper
+    pcbnew.SaveBoard(PCB, board)
+    conn = board.GetConnectivity()
+    try:
+        conn.Build(board)
+    except TypeError:
+        try:
+            conn.RecalculateRatsnest()
+        except Exception:
+            pass
 
 print('routed', done, 'of', len(jobs))
 pcbnew.SaveBoard(PCB, board)
