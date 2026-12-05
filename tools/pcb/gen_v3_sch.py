@@ -98,12 +98,16 @@ COMPS = [
     ("U_ISNS", "INA180A4 current telemetry (pinout A — verify orderable)", "Package_TO_SOT_SMD:SOT-23-5", [
         ("P01", "IBUS_ADC"), ("P02", "GND"), ("P03", "VSYS_OR"),
         ("P04", "VIN_SENSE"), ("P05", "SYS_3V3")]),
-    ("U_RTC", "RX8900CE DTCXO RTC", "Package_SON:SON-10", [
-        ("P01", "SYS_3V3"), ("P02", "GND"), ("P03", "I2C_ENV_SDA"),
-        ("P04", "I2C_ENV_SCL"), ("P05", "RTC_FOUT"), ("P06", "RTC_INT")]),
-    ("U_GNSS", "ATGM332D-6N-74 GNSS", "Module:ATGM332D-6N", [
-        ("P01", "SENSOR_3V3"), ("P02", "GND"), ("P03", "GNSS_TX"),
-        ("P04", "GNSS_RX"), ("P05", "GNSS_1PPS"), ("P06", "GNSS_ANT")]),
+    ("U_RTC", "RX8900CE DTCXO RTC (verified pinout)", "Package_SON:SON-10", [
+        ("P01", "SYS_3V3"), ("P02", "SYS_3V3"), ("P03", "SYS_3V3"),
+        ("P04", "RTC_FOUT"), ("P05", "I2C_ENV_SCL"), ("P06", "NC_T1"),
+        ("P07", "I2C_ENV_SDA"), ("P08", "NC_T2"), ("P09", "GND"),
+        ("P10", "RTC_INT")]),
+    ("U_GNSS", "ATGM332D-6N-74 GNSS (verified pinout)", "Module:ATGM332D-6N", [
+        ("P03", "GNSS_1PPS"), ("P10", "GND"), ("P11", "GNSS_ANT"),
+        ("P12", "GND"), ("P13", "GND"), ("P20", "GNSS_TX"),
+        ("P21", "GNSS_RX"), ("P22", "SYS_3V3"), ("P23", "SENSOR_3V3"),
+        ("P24", "GND")]),
     ("MK1", "T5837 PDM mic (verified 7-pin)", "Sensor_Audio:T5837", [
         ("P01", "PDM_DATA"), ("P02", "GND"), ("P03", "GND"),
         ("P04", "GND"), ("P05", "GND"), ("P06", "PDM_CLK"),

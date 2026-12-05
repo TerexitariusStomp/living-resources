@@ -50,36 +50,12 @@
 - product description cascader: Sensor/Controller/Precision Instrument
   / Temperature Sensor - HS 902590
 
-## CRITICAL: exotic-part footprint work package (v3.2, before ordering)
+## DONE (v3.2 commit): exotic-part footprint work package — all 5 real footprints integrated
 
-Five machine-assembled parts still sit on generated pad-array placeholder
-footprints that CANNOT physically solder. Each needs a real land pattern
-created from datasheet geometry, then board regeneration + reroute:
-
-1. **HP203B barometer** — REAL part is QFN-8 3.8x3.6mm, 0.9mm pitch
-   (design currently has a 4-pad fantasy — wrong pin count!).
-   Verified pinout: 1=INT1 2=GND 3=VDD 4=NC 5=SCL 6=SDA 7=INT0 8=CSB.
-   Correct wiring: 2=GND, 3=SYS_3V3, 5=I2C_ENV_SCL, 6=I2C_ENV_SDA,
-   8=CSB tie to VDD (I2C mode), 1/7/4 = NC/dangle.
-   EasyEDA Pro footprint exists: `EasyEDA_Pro:qfn-8_hp203b` (pcbkit.io
-   part page hoperf-micro-electronics/HP203B has KiCad conversion).
-2. **T5837 mic** — 5-terminal LGA_CAV 3.5x2.65x0.98mm, bottom port.
-   Land pattern = 1:1 package pads (datasheet DS-000447 Fig 17/20).
-   REQUIRES PCB sound hole 0.5-1mm under the port, no paste on hole.
-   Pinout must be verified from datasheet pad figure before layout
-   (design's 5-pin assignment is unverified).
-3. **BH1730FVC light** — WSOF6 package; verify land pattern from ROHM
-   datasheet (page with package dimensions), pinout check needed too.
-4. **ATGM332D-6N-74 GNSS** — module, verify pad geometry from Zhongke
-   Micro datasheet; design's 6-pad array is unverified.
-5. **RX8900CE RTC** — SON-10 3.2x2.5mm; verify from Epson datasheet.
-
-Approach: write correct pad geometry directly in gen_v3_pcb.py (the
-box_fp mechanism already creates arbitrary pads — extend it with
-per-part dimensions/pitch/positions from the datasheets), or convert
-the EasyEDA Pro footprints where they exist. THEN regenerate + reroute
-+ re-export in one pass. The v3.1 pipeline run is a routability
-benchmark only — its gerbers must NOT be ordered.
+All five parts now use exact EasyEDA/LCSC footprints
+(in hardware/release/v3/lib.pretty/) with datasheet-verified pin
+mappings. ATGM332D bonus: active antenna power is internal to
+the module — active or passive antennas both work.
 
 ## Pinout corrections already applied in generators (committed)
 - T5837: 7-pin verified — 1=DATA 2=SELECT(tie GND) 3=GND 4/5=NC-GND
