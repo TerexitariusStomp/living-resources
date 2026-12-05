@@ -80,3 +80,23 @@ per-part dimensions/pitch/positions from the datasheets), or convert
 the EasyEDA Pro footprints where they exist. THEN regenerate + reroute
 + re-export in one pass. The v3.1 pipeline run is a routability
 benchmark only — its gerbers must NOT be ordered.
+
+## Pinout corrections already applied in generators (committed)
+- T5837: 7-pin verified — 1=DATA 2=SELECT(tie GND) 3=GND 4/5=NC-GND
+  6=CLK 7=VDD — applied in gen_v3_pcb/gen_v3_sch
+- HP203B: QFN-8 verified — 2=GND 3=VDD 5=SCL 6=SDA 8=CSB-high — applied
+- BH1730FVC: 6-pin WSOF6 verified — 1=VCC 2=INT 3=GND 4=SDA 5=DVI(=VCC)
+  6=SCL — applied
+- STILL UNVERIFIED (must check before v3.2 regen): RX8900CE SON-10
+  pinout/land, ATGM332D-6N-74 module pad geometry — both currently
+  fantasy arrays.
+
+## Pipeline state at session end
+- freerouting running in background (nohup, survives session):
+  pid in `ps aux | grep freerouting`, log at /tmp/pipeline_v31.log,
+  stages: route -> heal loop -> clean -> zones -> drc -> fab export.
+- NOTE: this run is a routability benchmark on pre-pinout-fix data.
+  FINAL sequence after exotic land patterns land: regenerate PCB ->
+  rerun /tmp/pipeline_v31.sh (regenerate it from git history if /tmp
+  cleared) -> verify drc-report.txt zero electrical violations ->
+  reorder per the upload flow above.
