@@ -148,40 +148,42 @@ The ~$52/unit NextPCB figure is a **promotional first-order price**,
 not sustainable production cost — repeat orders reprice without the
 $200 discount and manual-quote parts add on top.
 
-## JLCPCB Economic PCBA quote — LIVE, captured Dec 2026 (v3 respin)
+## JLCPCB Economic PCBA quote — IN CART, final (v3 respin, Dec 2026)
 
-Captured on the Economic-tier SMT order for the respun board
-(ESP32-S3FH4R2 QFN-56 + support passives, SHT40, RAK3172-NI), qty 5:
+**Saved to cart and verified: total $242.89 for qty 5 turnkey —
+$48.58/board, ALL 30 BOM lines assembled, nothing hand-placed.**
+Cart entries (account terexmaps):
 
 ```
-PCB price                 $9.60   (eng fee $4.00, finish $1.30, board $4.30)
-Economic PCBA           $233.37
-  setup fee                $8.24
-  stencil                  $1.55
-  components (30 items)  $153.84   (~$30.77/board — matches the
-                                    $31.40/board Standard qty-3 figure)
-  extended components fee $64.89   (21 Extended parts × ~$3.07)
-  SMT assembly             $3.94
-  nitrogen reflow          $0.91
-TOTAL                   $242.97  → $48.59/board at qty 5
-build time: PCB 24h, assembly 1–2 days
+ecocell-v3-fab_Y3  PCB prototype      qty 5   $9.60   (green, 1.6mm, LeadFree HASL, 24h)
+ecocell-v3-fab_Y3  Economic PCBA      qty 5  $233.29  (top side, 1-2 days)
+                   ---------
+                   total             $242.89
 ```
 
-Comparison: Standard tier qty 3 was $185.29 ($61.76/board). The tiers
-aren't qty-matched, but component cost per board is volume-flat here,
-so the saving is real: ~$13/board, roughly 20%.
+PCBA breakdown: setup $8.24, stencil $1.55, components (30 items)
+$153.76, extended-components fee $64.89, SMT assembly $3.94,
+nitrogen reflow $0.91. pcbFileNo 657597c403af4edea220fc0b169d81b5.
+Shipping extra (~$25.51 UPS DDP). Product description filed as
+"Temperature Sensor — HS Code 902590".
 
-All 30 BOM lines matched to verified `componentProductType=0` parts
-(see JLCPCB-STANDARD-ORDER.md for the LCSC list). Caveats before
-ordering:
+Key facts learned placing it:
 
-- 3 lines (MK1 T5837, U_BARO HP203B, U_BPROT XB8089AF) showed 0 stock
-  at match time — JLCPCB pre-order/consign mechanism covers them, but
-  confirm at checkout review.
-  actually placing the order.
-- SAVE TO CART click-through incomplete in automation; the project
-  persists server-side (pcbFileNo d630531fe58f…), re-save manually in
-  one click if ordering.
+- **All three "difficult processing" parts (MK1 T5837, U_BARO HP203B,
+  U_BPROT XB8089AF) ARE included in the assembly** — stock was fine
+  (the zero readings were cached analysis artifacts). Per JLCPCB
+  policy these lines are reviewed after the order is placed; if
+  advanced PCBA options are required, additional fees are charged and
+  the review result arrives by email. Budget a small contingency.
+- **Economic PCBA accepted the 0.1mm/0.12mm design-rule gerbers with
+  no surcharge** — the Economic blocker was never trace width, it was
+  OSP surface finish. LeadFree HASL is required and selected.
+- Economic qty capped at 5 for this board; edge rails auto-added by
+  JLCPCB (panel becomes 110x90mm).
+- The order UI's part-selection checkboxes are zero-size hidden inputs;
+  automation had to drive the selection API
+  (`bomCpl/row/update/selectStatus`, selectStatus:1) directly — noted
+  in case of re-orders.
 
 ## Fab-readiness status (2026-12-04, post-routing)
 
@@ -190,7 +192,8 @@ ordering:
 - **0 DRC violations of any kind; 0 unconnected items**
 - cosmetic pass completed: all silkscreen references repositioned clear
   of copper/edges/each other; annotation texts moved to Cmts.User;
-  dangling stubs and dead escape tails trimmed- Design rules: 0.1mm clearance / 0.12mm width — at JLCPCB's minimum
+  dangling stubs and dead escape tails trimmed
+- Design rules: 0.1mm clearance / 0.12mm width — at JLCPCB's minimum
   capability. **Verify at order time that Economic PCBA accepts these;
   if quoting shows a surcharge or rejection, the fallback is Standard
   PCBA (same gerbers, no re-quote of parts needed) or relaxing the
