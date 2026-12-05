@@ -147,3 +147,41 @@ impedance rules; sale remains blocked in `manifest.json`.
 The ~$52/unit NextPCB figure is a **promotional first-order price**,
 not sustainable production cost — repeat orders reprice without the
 $200 discount and manual-quote parts add on top.
+
+## JLCPCB Economic PCBA quote — LIVE, captured Dec 2026 (v3 respin)
+
+Captured on the Economic-tier SMT order for the respun board
+(ESP32-S3FH4R2 QFN-56 + support passives, SHT40, RAK3172-NI), qty 5:
+
+```
+PCB price                 $9.60   (eng fee $4.00, finish $1.30, board $4.30)
+Economic PCBA           $233.37
+  setup fee                $8.24
+  stencil                  $1.55
+  components (30 items)  $153.84   (~$30.77/board — matches the
+                                    $31.40/board Standard qty-3 figure)
+  extended components fee $64.89   (21 Extended parts × ~$3.07)
+  SMT assembly             $3.94
+  nitrogen reflow          $0.91
+TOTAL                   $242.97  → $48.59/board at qty 5
+build time: PCB 24h, assembly 1–2 days
+```
+
+Comparison: Standard tier qty 3 was $185.29 ($61.76/board). The tiers
+aren't qty-matched, but component cost per board is volume-flat here,
+so the saving is real: ~$13/board, roughly 20%.
+
+All 30 BOM lines matched to verified `componentProductType=0` parts
+(see JLCPCB-STANDARD-ORDER.md for the LCSC list). Caveats before
+ordering:
+
+- 3 lines (MK1 T5837, U_BARO HP203B, U_BPROT XB8089AF) showed 0 stock
+  at match time — JLCPCB pre-order/consign mechanism covers them, but
+  confirm at checkout review.
+- The respin board still has 16 unrouted nets + 35 cosmetic DRC
+  violations (autorouter optimizer disabled to finish in time) —
+  **quote-valid, not fab-release-ready**. Clean up routing before
+  actually placing the order.
+- SAVE TO CART click-through incomplete in automation; the project
+  persists server-side (pcbFileNo d630531fe58f…), re-save manually in
+  one click if ordering.
