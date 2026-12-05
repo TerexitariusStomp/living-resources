@@ -100,3 +100,22 @@ benchmark only — its gerbers must NOT be ordered.
   rerun /tmp/pipeline_v31.sh (regenerate it from git history if /tmp
   cleared) -> verify drc-report.txt zero electrical violations ->
   reorder per the upload flow above.
+
+## T5837 verified footprint data (datasheet figures read directly)
+
+Pin positions (TOP VIEW, terminal side down — MIRROR X for PCB bottom view!):
+```
+  5(NC)   ring     4(NC)
+        (pin 3)
+  6 CLK           2 SELECT
+  7 VDD           1 DATA
+```
+- pin 3 GND = the annular ring pad itself (phi 1.025 inner / phi 1.625 outer)
+- 4 large rectangular pads 0.522x0.725mm in 2x2 = pins 1,2,6,7
+- 2 small pads 0.30x0.30mm at top = pins 4,5 (NC, tie GND)
+- land figure dims: rows 1.675mm apart vertically; horizontal dims
+  0.82/1.252/0.74 (column spacing interpretation needs care at draw time)
+- REQUIRES PCB sound hole 0.5-1.0mm at center, NO paste on hole
+- wiring: 1=PDM_DATA 2=GND(right ch) 3=GND 4/5=GND 6=PDM_CLK 7=SENSOR_3V3
+- figures captured at /tmp/t5837_p8.png (pin config) /tmp/t5837_p17.png
+  (land pattern) — re-extract from DS-000447 if /tmp cleared
