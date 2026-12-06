@@ -1,4 +1,4 @@
-ERC report (2026-12-04T22:19:03, Encoding UTF8)
+ERC report (2026-12-05T18:09:18, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -7,103 +7,124 @@ Report includes: Errors, Warnings
     @(53.34 mm, 17.78 mm): Label 'NC_U5_9'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(53.34 mm, 114.30 mm): Label 'LORA_PWR_EN'
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
     @(53.34 mm, 124.46 mm): Label 'S3_PWR_EN'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(53.34 mm, 129.54 mm): Label 'VBAT_ADC'
+    @(53.34 mm, 185.42 mm): Label 'NC_U5_69'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(53.34 mm, 185.42 mm): Label 'NC_U5_69'
+    @(53.34 mm, 551.18 mm): Label 'NC_BARO_INT1'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(53.34 mm, 566.42 mm): Label 'NC'
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(101.60 mm, 101.60 mm): Symbol U5 [U5]
+[footprint_link_issues]: Footprint 'ESOP-8' not found in library 'Package_SO'
+    ; warning
+    @(101.60 mm, 254.00 mm): Symbol U_BPROT [U_BPROT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(101.60 mm, 254.00 mm): Symbol U_BPROT [U_BPROT]
-[footprint_link_issues]: Footprint 'T5837' not found in library 'Sensor_Audio'
-    ; warning
-    @(101.60 mm, 406.40 mm): Symbol MK1 [MK1]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 406.40 mm): Symbol MK1 [MK1]
-[footprint_link_issues]: Footprint 'USB-C_6P' not found in library 'Connector_USB'
+    @(101.60 mm, 406.40 mm): Symbol U_ISNS [U_ISNS]
+[footprint_link_issues]: Footprint 'HP203B' not found in library 'Sensor'
     ; warning
-    @(101.60 mm, 558.80 mm): Symbol J_USB [J_USB]
+    @(101.60 mm, 558.80 mm): Symbol U_BARO [U_BARO]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 558.80 mm): Symbol J_USB [J_USB]
-[footprint_link_issues]: Footprint 'Wet_4P' not found in library 'Connector'
+    @(101.60 mm, 558.80 mm): Symbol U_BARO [U_BARO]
+[footprint_link_issues]: Footprint 'Battery_3P' not found in library 'Connector'
     ; warning
-    @(101.60 mm, 711.20 mm): Symbol J_HYD [J_HYD]
+    @(101.60 mm, 711.20 mm): Symbol J_BAT [J_BAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 711.20 mm): Symbol J_HYD [J_HYD]
-[footprint_link_issues]: Footprint 'Array_6' not found in library 'TestPoint'
+    @(101.60 mm, 711.20 mm): Symbol J_BAT [J_BAT]
+[footprint_link_issues]: Footprint 'PIR_3P' not found in library 'Connector'
     ; warning
-    @(101.60 mm, 863.60 mm): Symbol TP_U5 [TP_U5]
+    @(101.60 mm, 863.60 mm): Symbol J_PIR [J_PIR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 863.60 mm): Symbol TP_U5 [TP_U5]
+    @(101.60 mm, 863.60 mm): Symbol J_PIR [J_PIR]
+[footprint_link_issues]: Footprint 'PTC_1206' not found in library 'Fuse'
+    ; warning
+    @(101.60 mm, 1016.00 mm): Symbol F1 [F1]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 1016.00 mm): Symbol F1 [F1]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(101.60 mm, 1016.00 mm): Symbol R1 [R1]
+    @(101.60 mm, 1168.40 mm): Symbol R3 [R3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 1016.00 mm): Symbol R1 [R1]
-[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
-    ; warning
-    @(101.60 mm, 1168.40 mm): Symbol R6 [R6]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(101.60 mm, 1168.40 mm): Symbol R6 [R6]
+    @(101.60 mm, 1168.40 mm): Symbol R3 [R3]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(101.60 mm, 1320.80 mm): Symbol C5 [C5]
+    @(101.60 mm, 1320.80 mm): Symbol C2 [C2]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 1320.80 mm): Symbol C5 [C5]
+    @(101.60 mm, 1320.80 mm): Symbol C2 [C2]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(101.60 mm, 1473.20 mm): Symbol C10 [C10]
+    @(101.60 mm, 1473.20 mm): Symbol C7 [C7]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 1473.20 mm): Symbol C10 [C10]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(101.60 mm, 1625.60 mm): Symbol C15 [C15]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(101.60 mm, 1625.60 mm): Symbol C15 [C15]
+    @(101.60 mm, 1473.20 mm): Symbol C7 [C7]
 [footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
     ; warning
-    @(101.60 mm, 1778.00 mm): Symbol C20 [C20]
+    @(101.60 mm, 1625.60 mm): Symbol C12 [C12]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 1778.00 mm): Symbol C20 [C20]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(101.60 mm, 1930.40 mm): Symbol Y1 [Y1]
+    @(101.60 mm, 1625.60 mm): Symbol C12 [C12]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(101.60 mm, 2082.80 mm): Symbol C28 [C28]
+    @(101.60 mm, 1778.00 mm): Symbol C17 [C17]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 2082.80 mm): Symbol C28 [C28]
+    @(101.60 mm, 1778.00 mm): Symbol C17 [C17]
+[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
+    ; warning
+    @(101.60 mm, 1930.40 mm): Symbol C22 [C22]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 1930.40 mm): Symbol C22 [C22]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(101.60 mm, 2235.20 mm): Symbol C33 [C33]
+    @(101.60 mm, 2082.80 mm): Symbol C26 [C26]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 2235.20 mm): Symbol C33 [C33]
+    @(101.60 mm, 2082.80 mm): Symbol C26 [C26]
+[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
+    ; warning
+    @(101.60 mm, 2235.20 mm): Symbol C31 [C31]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 2235.20 mm): Symbol C31 [C31]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(101.60 mm, 2387.60 mm): Symbol R10 [R10]
+    @(101.60 mm, 2387.60 mm): Symbol R8 [R8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(101.60 mm, 2387.60 mm): Symbol R10 [R10]
+    @(101.60 mm, 2387.60 mm): Symbol R8 [R8]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(101.60 mm, 2540.00 mm): Symbol R13 [R13]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 2540.00 mm): Symbol R13 [R13]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(101.60 mm, 2692.40 mm): Symbol R18 [R18]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 2692.40 mm): Symbol R18 [R18]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(101.60 mm, 2844.80 mm): Symbol R23 [R23]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(101.60 mm, 2844.80 mm): Symbol R23 [R23]
 [isolated_pin_label]: Label connected to only one pin
     ; warning
     @(149.86 mm, 12.70 mm): Label 'NC_U5_73'
@@ -124,7 +145,7 @@ Report includes: Errors, Warnings
     @(149.86 mm, 165.10 mm): Label 'NC_U5_136'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(149.86 mm, 248.92 mm): Label 'NTC_PROT'
+    @(149.86 mm, 561.34 mm): Label 'NC_BARO_INT0'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
     @(256.54 mm, 55.88 mm): Label 'NC_U_S3_6'
@@ -137,6 +158,9 @@ Report includes: Errors, Warnings
 [isolated_pin_label]: Label connected to only one pin
     ; warning
     @(256.54 mm, 167.64 mm): Label 'NC_U_S3_28'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(256.54 mm, 558.80 mm): Label 'LIGHT_INT'
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(304.80 mm, 101.60 mm): Symbol U_S3 [U_S3]
@@ -146,87 +170,105 @@ Report includes: Errors, Warnings
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(304.80 mm, 254.00 mm): Symbol U_OR1 [U_OR1]
-[footprint_link_issues]: Footprint 'SHT4x' not found in library 'Sensor_Humidity'
+[footprint_link_issues]: Footprint 'SON-10' not found in library 'Package_SON'
     ; warning
-    @(304.80 mm, 406.40 mm): Symbol U_ENV [U_ENV]
+    @(304.80 mm, 406.40 mm): Symbol U_RTC [U_RTC]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 406.40 mm): Symbol U_ENV [U_ENV]
-[footprint_link_issues]: Footprint 'Solar_2P' not found in library 'Connector'
+    @(304.80 mm, 406.40 mm): Symbol U_RTC [U_RTC]
+[footprint_link_issues]: Footprint 'BH1730FVC' not found in library 'Sensor'
     ; warning
-    @(304.80 mm, 558.80 mm): Symbol J_SOLAR [J_SOLAR]
+    @(304.80 mm, 558.80 mm): Symbol U_LIGHT [U_LIGHT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 558.80 mm): Symbol J_SOLAR [J_SOLAR]
-[footprint_link_issues]: Footprint 'Wet_6P' not found in library 'Connector'
+    @(304.80 mm, 558.80 mm): Symbol U_LIGHT [U_LIGHT]
+[footprint_link_issues]: Footprint 'microSD' not found in library 'Connector_Card'
     ; warning
-    @(304.80 mm, 711.20 mm): Symbol J_C4D [J_C4D]
+    @(304.80 mm, 711.20 mm): Symbol J_SD [J_SD]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 711.20 mm): Symbol J_C4D [J_C4D]
-[footprint_link_issues]: Footprint 'Array_6' not found in library 'TestPoint'
+    @(304.80 mm, 711.20 mm): Symbol J_SD [J_SD]
+[footprint_link_issues]: The current configuration does not include the footprint library 'RF_Connector'
     ; warning
-    @(304.80 mm, 863.60 mm): Symbol TP_S3 [TP_S3]
+    @(304.80 mm, 863.60 mm): Symbol J_ANT_LORA [J_ANT_LORA]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 863.60 mm): Symbol TP_S3 [TP_S3]
+    @(304.80 mm, 863.60 mm): Symbol J_ANT_LORA [J_ANT_LORA]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(304.80 mm, 1016.00 mm): Symbol D1 [D1]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(304.80 mm, 1016.00 mm): Symbol R2 [R2]
+    @(304.80 mm, 1168.40 mm): Symbol R4 [R4]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1016.00 mm): Symbol R2 [R2]
+    @(304.80 mm, 1168.40 mm): Symbol R4 [R4]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 1168.40 mm): Symbol C1 [C1]
+    @(304.80 mm, 1320.80 mm): Symbol C3 [C3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1168.40 mm): Symbol C1 [C1]
+    @(304.80 mm, 1320.80 mm): Symbol C3 [C3]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 1320.80 mm): Symbol C6 [C6]
+    @(304.80 mm, 1473.20 mm): Symbol C8 [C8]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1320.80 mm): Symbol C6 [C6]
+    @(304.80 mm, 1473.20 mm): Symbol C8 [C8]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 1473.20 mm): Symbol C11 [C11]
+    @(304.80 mm, 1625.60 mm): Symbol C13 [C13]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1473.20 mm): Symbol C11 [C11]
+    @(304.80 mm, 1625.60 mm): Symbol C13 [C13]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 1625.60 mm): Symbol C16 [C16]
+    @(304.80 mm, 1778.00 mm): Symbol C18 [C18]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1625.60 mm): Symbol C16 [C16]
+    @(304.80 mm, 1778.00 mm): Symbol C18 [C18]
 [footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 1778.00 mm): Symbol C21 [C21]
+    @(304.80 mm, 1930.40 mm): Symbol C23 [C23]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 1778.00 mm): Symbol C21 [C21]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(304.80 mm, 1930.40 mm): Symbol L1 [L1]
+    @(304.80 mm, 1930.40 mm): Symbol C23 [C23]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 2082.80 mm): Symbol C29 [C29]
+    @(304.80 mm, 2082.80 mm): Symbol C27 [C27]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 2082.80 mm): Symbol C29 [C29]
+    @(304.80 mm, 2082.80 mm): Symbol C27 [C27]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(304.80 mm, 2235.20 mm): Symbol C34 [C34]
+    @(304.80 mm, 2235.20 mm): Symbol C32 [C32]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 2235.20 mm): Symbol C34 [C34]
+    @(304.80 mm, 2235.20 mm): Symbol C32 [C32]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(304.80 mm, 2387.60 mm): Symbol R11 [R11]
+    @(304.80 mm, 2387.60 mm): Symbol R9 [R9]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(304.80 mm, 2387.60 mm): Symbol R11 [R11]
+    @(304.80 mm, 2387.60 mm): Symbol R9 [R9]
+[footprint_link_issues]: Footprint 'R_0805' not found in library 'Resistor_SMD'
+    ; warning
+    @(304.80 mm, 2540.00 mm): Symbol R14 [R14]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(304.80 mm, 2540.00 mm): Symbol R14 [R14]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(304.80 mm, 2692.40 mm): Symbol R19 [R19]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(304.80 mm, 2692.40 mm): Symbol R19 [R19]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(304.80 mm, 2844.80 mm): Symbol R24 [R24]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(304.80 mm, 2844.80 mm): Symbol R24 [R24]
 [isolated_pin_label]: Label connected to only one pin
     ; warning
     @(353.06 mm, 30.48 mm): Label 'NC_U_S3_30'
@@ -274,303 +316,372 @@ Report includes: Errors, Warnings
     @(353.06 mm, 106.68 mm): Label 'NC_U_S3_45'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(353.06 mm, 147.32 mm): Label 'S3_XTAL_N'
+    @(353.06 mm, 396.24 mm): Label 'NC_T1'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(353.06 mm, 406.40 mm): Label 'NC_T2'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(459.74 mm, 561.34 mm): Label 'AFE_BIAS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(459.74 mm, 683.26 mm): Label 'NC_CAM_STROBE'
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(508.00 mm, 101.60 mm): Symbol U_LORA [U_LORA]
+[footprint_link_issues]: Footprint 'SC-70-6' not found in library 'Package_TO_SOT_SMD'
+    ; warning
+    @(508.00 mm, 254.00 mm): Symbol U_LSW1 [U_LSW1]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 254.00 mm): Symbol U_ISNS [U_ISNS]
-[footprint_link_issues]: Footprint 'HP203B' not found in library 'Sensor'
+    @(508.00 mm, 254.00 mm): Symbol U_LSW1 [U_LSW1]
+[footprint_link_issues]: Footprint 'ATGM332D-6N' not found in library 'Module'
     ; warning
-    @(508.00 mm, 406.40 mm): Symbol U_BARO [U_BARO]
+    @(508.00 mm, 406.40 mm): Symbol U_GNSS [U_GNSS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 406.40 mm): Symbol U_BARO [U_BARO]
-[footprint_link_issues]: Footprint 'Battery_3P' not found in library 'Connector'
+    @(508.00 mm, 406.40 mm): Symbol U_GNSS [U_GNSS]
+[footprint_link_issues]: Footprint 'SOIC-8' not found in library 'Package_SO'
     ; warning
-    @(508.00 mm, 558.80 mm): Symbol J_BAT [J_BAT]
+    @(508.00 mm, 558.80 mm): Symbol U_AFE1 [U_AFE1]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 558.80 mm): Symbol J_BAT [J_BAT]
-[footprint_link_issues]: Footprint 'PIR_3P' not found in library 'Connector'
+    @(508.00 mm, 558.80 mm): Symbol U_AFE1 [U_AFE1]
+[footprint_link_issues]: Footprint 'FPC_24' not found in library 'Connector'
     ; warning
-    @(508.00 mm, 711.20 mm): Symbol J_PIR [J_PIR]
+    @(508.00 mm, 711.20 mm): Symbol J_CAM [J_CAM]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 711.20 mm): Symbol J_PIR [J_PIR]
-[footprint_link_issues]: Footprint 'PTC_1206' not found in library 'Fuse'
+    @(508.00 mm, 711.20 mm): Symbol J_CAM [J_CAM]
+[footprint_link_issues]: The current configuration does not include the footprint library 'RF_Connector'
     ; warning
-    @(508.00 mm, 863.60 mm): Symbol F1 [F1]
+    @(508.00 mm, 863.60 mm): Symbol J_S3_ANT [J_S3_ANT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 863.60 mm): Symbol F1 [F1]
+    @(508.00 mm, 863.60 mm): Symbol J_S3_ANT [J_S3_ANT]
+[footprint_link_issues]: Footprint 'Power' not found in library 'Inductor_SMD'
+    ; warning
+    @(508.00 mm, 1016.00 mm): Symbol L_PWR [L_PWR]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(508.00 mm, 1016.00 mm): Symbol L_PWR [L_PWR]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(508.00 mm, 1016.00 mm): Symbol R3 [R3]
+    @(508.00 mm, 1168.40 mm): Symbol R5 [R5]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1016.00 mm): Symbol R3 [R3]
+    @(508.00 mm, 1168.40 mm): Symbol R5 [R5]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 1168.40 mm): Symbol C2 [C2]
+    @(508.00 mm, 1320.80 mm): Symbol C4 [C4]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1168.40 mm): Symbol C2 [C2]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(508.00 mm, 1320.80 mm): Symbol C7 [C7]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(508.00 mm, 1320.80 mm): Symbol C7 [C7]
+    @(508.00 mm, 1320.80 mm): Symbol C4 [C4]
 [footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 1473.20 mm): Symbol C12 [C12]
+    @(508.00 mm, 1473.20 mm): Symbol C9 [C9]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1473.20 mm): Symbol C12 [C12]
+    @(508.00 mm, 1473.20 mm): Symbol C9 [C9]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 1625.60 mm): Symbol C17 [C17]
+    @(508.00 mm, 1625.60 mm): Symbol C14 [C14]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1625.60 mm): Symbol C17 [C17]
+    @(508.00 mm, 1625.60 mm): Symbol C14 [C14]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(508.00 mm, 1778.00 mm): Symbol C19 [C19]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(508.00 mm, 1778.00 mm): Symbol C19 [C19]
 [footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 1778.00 mm): Symbol C22 [C22]
+    @(508.00 mm, 1930.40 mm): Symbol C24 [C24]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1778.00 mm): Symbol C22 [C22]
+    @(508.00 mm, 1930.40 mm): Symbol C24 [C24]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 1930.40 mm): Symbol C25 [C25]
+    @(508.00 mm, 2082.80 mm): Symbol C28 [C28]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 1930.40 mm): Symbol C25 [C25]
+    @(508.00 mm, 2082.80 mm): Symbol C28 [C28]
 [footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
     ; warning
-    @(508.00 mm, 2082.80 mm): Symbol C30 [C30]
+    @(508.00 mm, 2235.20 mm): Symbol C33 [C33]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 2082.80 mm): Symbol C30 [C30]
+    @(508.00 mm, 2235.20 mm): Symbol C33 [C33]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(508.00 mm, 2235.20 mm): Symbol R7 [R7]
+    @(508.00 mm, 2387.60 mm): Symbol R10 [R10]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(508.00 mm, 2235.20 mm): Symbol R7 [R7]
+    @(508.00 mm, 2387.60 mm): Symbol R10 [R10]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(508.00 mm, 2540.00 mm): Symbol R15 [R15]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(508.00 mm, 2540.00 mm): Symbol R15 [R15]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(508.00 mm, 2692.40 mm): Symbol R20 [R20]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(508.00 mm, 2692.40 mm): Symbol R20 [R20]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(508.00 mm, 2844.80 mm): Symbol C35 [C35]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(508.00 mm, 2844.80 mm): Symbol C35 [C35]
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(556.26 mm, 91.44 mm): Label 'RAK_BOOT'
+    @(556.26 mm, 561.34 mm): Label 'NC_AFE_OUT2'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(556.26 mm, 96.52 mm): Label 'RAK_RST'
+    @(556.26 mm, 734.06 mm): Label 'NC_CAM_Y1'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(556.26 mm, 248.92 mm): Label 'VIN_SENSE'
+    @(556.26 mm, 739.14 mm): Label 'NC_CAM_Y0'
 [footprint_link_issues]: Footprint 'ESOP-8' not found in library 'Package_SO'
     ; warning
     @(711.20 mm, 101.60 mm): Symbol U_CHG [U_CHG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(711.20 mm, 101.60 mm): Symbol U_CHG [U_CHG]
-[footprint_link_issues]: Footprint 'SON-10' not found in library 'Package_SON'
+[footprint_link_issues]: Footprint 'SC-70-6' not found in library 'Package_TO_SOT_SMD'
     ; warning
-    @(711.20 mm, 254.00 mm): Symbol U_RTC [U_RTC]
+    @(711.20 mm, 254.00 mm): Symbol U_LSW2 [U_LSW2]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 254.00 mm): Symbol U_RTC [U_RTC]
-[footprint_link_issues]: Footprint 'BH1730FVC' not found in library 'Sensor'
+    @(711.20 mm, 254.00 mm): Symbol U_LSW2 [U_LSW2]
+[footprint_link_issues]: Footprint 'T5837' not found in library 'Sensor_Audio'
     ; warning
-    @(711.20 mm, 406.40 mm): Symbol U_LIGHT [U_LIGHT]
+    @(711.20 mm, 406.40 mm): Symbol MK1 [MK1]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 406.40 mm): Symbol U_LIGHT [U_LIGHT]
-[footprint_link_issues]: Footprint 'microSD' not found in library 'Connector_Card'
+    @(711.20 mm, 406.40 mm): Symbol MK1 [MK1]
+[footprint_link_issues]: Footprint 'USB-C_6P' not found in library 'Connector_USB'
     ; warning
-    @(711.20 mm, 558.80 mm): Symbol J_SD [J_SD]
+    @(711.20 mm, 558.80 mm): Symbol J_USB [J_USB]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 558.80 mm): Symbol J_SD [J_SD]
-[footprint_link_issues]: The current configuration does not include the footprint library 'RF_Connector'
+    @(711.20 mm, 558.80 mm): Symbol J_USB [J_USB]
+[footprint_link_issues]: Footprint 'Wet_4P' not found in library 'Connector'
     ; warning
-    @(711.20 mm, 711.20 mm): Symbol J_ANT_LORA [J_ANT_LORA]
+    @(711.20 mm, 711.20 mm): Symbol J_HYD [J_HYD]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 711.20 mm): Symbol J_ANT_LORA [J_ANT_LORA]
+    @(711.20 mm, 711.20 mm): Symbol J_HYD [J_HYD]
+[footprint_link_issues]: Footprint 'Array_6' not found in library 'TestPoint'
+    ; warning
+    @(711.20 mm, 863.60 mm): Symbol TP_U5 [TP_U5]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 863.60 mm): Symbol D1 [D1]
+    @(711.20 mm, 863.60 mm): Symbol TP_U5 [TP_U5]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(711.20 mm, 1016.00 mm): Symbol R4 [R4]
+    @(711.20 mm, 1016.00 mm): Symbol R1 [R1]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 1016.00 mm): Symbol R4 [R4]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1168.40 mm): Symbol C3 [C3]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1168.40 mm): Symbol C3 [C3]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1320.80 mm): Symbol C8 [C8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1320.80 mm): Symbol C8 [C8]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1473.20 mm): Symbol C13 [C13]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1473.20 mm): Symbol C13 [C13]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1625.60 mm): Symbol C18 [C18]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1625.60 mm): Symbol C18 [C18]
-[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1778.00 mm): Symbol C23 [C23]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1778.00 mm): Symbol C23 [C23]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 1930.40 mm): Symbol C26 [C26]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 1930.40 mm): Symbol C26 [C26]
-[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
-    ; warning
-    @(711.20 mm, 2082.80 mm): Symbol C31 [C31]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(711.20 mm, 2082.80 mm): Symbol C31 [C31]
+    @(711.20 mm, 1016.00 mm): Symbol R1 [R1]
 [footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
     ; warning
-    @(711.20 mm, 2235.20 mm): Symbol R8 [R8]
+    @(711.20 mm, 1168.40 mm): Symbol R6 [R6]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(711.20 mm, 2235.20 mm): Symbol R8 [R8]
+    @(711.20 mm, 1168.40 mm): Symbol R6 [R6]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 1320.80 mm): Symbol C5 [C5]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 1320.80 mm): Symbol C5 [C5]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 1473.20 mm): Symbol C10 [C10]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 1473.20 mm): Symbol C10 [C10]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 1625.60 mm): Symbol C15 [C15]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 1625.60 mm): Symbol C15 [C15]
+[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 1778.00 mm): Symbol C20 [C20]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 1778.00 mm): Symbol C20 [C20]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 1930.40 mm): Symbol Y1 [Y1]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 2082.80 mm): Symbol C29 [C29]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2082.80 mm): Symbol C29 [C29]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 2235.20 mm): Symbol C34 [C34]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2235.20 mm): Symbol C34 [C34]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(711.20 mm, 2387.60 mm): Symbol R11 [R11]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2387.60 mm): Symbol R11 [R11]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(711.20 mm, 2540.00 mm): Symbol R16 [R16]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2540.00 mm): Symbol R16 [R16]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(711.20 mm, 2692.40 mm): Symbol R21 [R21]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2692.40 mm): Symbol R21 [R21]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(711.20 mm, 2844.80 mm): Symbol C36 [C36]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(711.20 mm, 2844.80 mm): Symbol C36 [C36]
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(759.46 mm, 93.98 mm): Label 'CHG_STAT'
+    @(759.46 mm, 99.06 mm): Label 'NC_CHG_DONE'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(759.46 mm, 406.40 mm): Label 'LIGHT_INT'
+    @(759.46 mm, 104.14 mm): Label 'CHG_STAT'
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(866.14 mm, 408.94 mm): Label 'AFE_BIAS'
+    @(866.14 mm, 111.76 mm): Label 'PWR_PG'
 [footprint_link_issues]: Footprint 'VSON-10' not found in library 'Package_SON'
     ; warning
     @(914.40 mm, 101.60 mm): Symbol U_PWR [U_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
     @(914.40 mm, 101.60 mm): Symbol U_PWR [U_PWR]
-[footprint_link_issues]: Footprint 'ATGM332D-6N' not found in library 'Module'
+[footprint_link_issues]: Footprint 'SC-70-6' not found in library 'Package_TO_SOT_SMD'
     ; warning
-    @(914.40 mm, 254.00 mm): Symbol U_GNSS [U_GNSS]
+    @(914.40 mm, 254.00 mm): Symbol U_LSW3 [U_LSW3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(914.40 mm, 254.00 mm): Symbol U_GNSS [U_GNSS]
-[footprint_link_issues]: Footprint 'SOIC-8' not found in library 'Package_SO'
+    @(914.40 mm, 254.00 mm): Symbol U_LSW3 [U_LSW3]
+[footprint_link_issues]: Footprint 'SHT4x' not found in library 'Sensor_Humidity'
     ; warning
-    @(914.40 mm, 406.40 mm): Symbol U_AFE1 [U_AFE1]
+    @(914.40 mm, 406.40 mm): Symbol U_ENV [U_ENV]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(914.40 mm, 406.40 mm): Symbol U_AFE1 [U_AFE1]
-[footprint_link_issues]: Footprint 'FPC_24' not found in library 'Connector'
+    @(914.40 mm, 406.40 mm): Symbol U_ENV [U_ENV]
+[footprint_link_issues]: Footprint 'Solar_2P' not found in library 'Connector'
     ; warning
-    @(914.40 mm, 558.80 mm): Symbol J_CAM [J_CAM]
+    @(914.40 mm, 558.80 mm): Symbol J_SOLAR [J_SOLAR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(914.40 mm, 558.80 mm): Symbol J_CAM [J_CAM]
+    @(914.40 mm, 558.80 mm): Symbol J_SOLAR [J_SOLAR]
+[footprint_link_issues]: Footprint 'Wet_6P' not found in library 'Connector'
+    ; warning
+    @(914.40 mm, 711.20 mm): Symbol J_C4D [J_C4D]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 711.20 mm): Symbol J_C4D [J_C4D]
+[footprint_link_issues]: Footprint 'Array_6' not found in library 'TestPoint'
+    ; warning
+    @(914.40 mm, 863.60 mm): Symbol TP_S3 [TP_S3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 863.60 mm): Symbol TP_S3 [TP_S3]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(914.40 mm, 1016.00 mm): Symbol R2 [R2]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1016.00 mm): Symbol R2 [R2]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1168.40 mm): Symbol C1 [C1]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1168.40 mm): Symbol C1 [C1]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1320.80 mm): Symbol C6 [C6]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1320.80 mm): Symbol C6 [C6]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1473.20 mm): Symbol C11 [C11]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1473.20 mm): Symbol C11 [C11]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1625.60 mm): Symbol C16 [C16]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1625.60 mm): Symbol C16 [C16]
+[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1778.00 mm): Symbol C21 [C21]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1778.00 mm): Symbol C21 [C21]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 1930.40 mm): Symbol C25 [C25]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 1930.40 mm): Symbol C25 [C25]
+[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
+    ; warning
+    @(914.40 mm, 2082.80 mm): Symbol C30 [C30]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 2082.80 mm): Symbol C30 [C30]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(914.40 mm, 2235.20 mm): Symbol R7 [R7]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 2235.20 mm): Symbol R7 [R7]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(914.40 mm, 2387.60 mm): Symbol R12 [R12]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 2387.60 mm): Symbol R12 [R12]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(914.40 mm, 2540.00 mm): Symbol R17 [R17]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 2540.00 mm): Symbol R17 [R17]
+[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
+    ; warning
+    @(914.40 mm, 2692.40 mm): Symbol R22 [R22]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
+    ; warning
+    @(914.40 mm, 2692.40 mm): Symbol R22 [R22]
 [footprint_link_issues]: The current configuration does not include the footprint library 'RF_Connector'
     ; warning
-    @(914.40 mm, 711.20 mm): Symbol J_S3_ANT [J_S3_ANT]
+    @(914.40 mm, 2844.80 mm): Symbol J_ANT_GNSS [J_ANT_GNSS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
     ; warning
-    @(914.40 mm, 711.20 mm): Symbol J_S3_ANT [J_S3_ANT]
-[footprint_link_issues]: Footprint 'Power' not found in library 'Inductor_SMD'
-    ; warning
-    @(914.40 mm, 863.60 mm): Symbol L_PWR [L_PWR]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 863.60 mm): Symbol L_PWR [L_PWR]
-[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
-    ; warning
-    @(914.40 mm, 1016.00 mm): Symbol R5 [R5]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1016.00 mm): Symbol R5 [R5]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1168.40 mm): Symbol C4 [C4]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1168.40 mm): Symbol C4 [C4]
-[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1320.80 mm): Symbol C9 [C9]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1320.80 mm): Symbol C9 [C9]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1473.20 mm): Symbol C14 [C14]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1473.20 mm): Symbol C14 [C14]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1625.60 mm): Symbol C19 [C19]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1625.60 mm): Symbol C19 [C19]
-[footprint_link_issues]: Footprint 'C_0805' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1778.00 mm): Symbol C24 [C24]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1778.00 mm): Symbol C24 [C24]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 1930.40 mm): Symbol C27 [C27]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 1930.40 mm): Symbol C27 [C27]
-[footprint_link_issues]: Footprint 'C_0603' not found in library 'Capacitor_SMD'
-    ; warning
-    @(914.40 mm, 2082.80 mm): Symbol C32 [C32]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 2082.80 mm): Symbol C32 [C32]
-[footprint_link_issues]: Footprint 'R_0603' not found in library 'Resistor_SMD'
-    ; warning
-    @(914.40 mm, 2235.20 mm): Symbol R9 [R9]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'gen'
-    ; warning
-    @(914.40 mm, 2235.20 mm): Symbol R9 [R9]
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
-    @(962.66 mm, 99.06 mm): Label 'PWR_PG'
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
-    @(962.66 mm, 104.14 mm): Label 'PWR_EN'
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
-    @(962.66 mm, 259.08 mm): Label 'GNSS_ANT'
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
-    @(962.66 mm, 568.96 mm): Label 'CAM_2V8'
-[isolated_pin_label]: Label connected to only one pin
-    ; warning
-    @(962.66 mm, 574.04 mm): Label 'CAM_1V2'
+    @(914.40 mm, 2844.80 mm): Symbol J_ANT_GNSS [J_ANT_GNSS]
 
- ** ERC messages: 189  Errors 0  Warnings 189
+ ** ERC messages: 226  Errors 0  Warnings 226
 
  ** Ignored checks:
     - Global label only appears once in the schematic

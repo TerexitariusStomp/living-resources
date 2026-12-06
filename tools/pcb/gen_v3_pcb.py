@@ -332,10 +332,10 @@ passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R6", "4.7k",
 
 
 # --- v3.1 redesign additions (datasheet-verified) ---
-# TPS63802 feedback divider: 369k/82k -> 3.3V (Vref 0.6V)
-passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R12", "369k",
+# TPS63802 feedback divider: 560k/100k -> 3.3V (Vref 0.5V, datasheet 8.5)
+passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R12", "560k",
         (74.0, 56.0), "SYS_3V3", "PWR_FB")
-passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R13", "82k",
+passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R13", "100k",
         (74.0, 58.0), "PWR_FB", "GND")
 # input current shunt 20mR in series with regulator input
 passive("Resistor_SMD.pretty", "R_0805_2012Metric", "R14", "0R02",

@@ -25,30 +25,30 @@ J_PIR,1,PIR sensor,3-pin locking,approved-PIR-harness,TBD,,land option
 J_ANT_LORA,1,MHF/U.FL bulkhead pigtail,IPEX,approved-RF-pigtail,TBD,,required,-SM-NI RF pad: hand-fit antenna/pigtail at bring-up
 J_S3_ANT,1,2.4GHz antenna pigtail,IPEX,approved-2.4G-antenna,TBD,,required,bare-chip WiFi/BT antenna; hand-fit, match TBD
 Y1,1,40MHz crystal 3225,C47089419,YXC,,placed,ESP32-S3FH4R2 XTAL ±10ppm 15pF
-"C25,C26,C27,C28,C29,C30",6,100nF 50V X7R,0603,TBD,generic,,placed,S3 VDD rail decoupling
-C31,1,10uF 25V X7R,0805,TBD,generic,,placed,S3 bulk
-"C32,C33",2,18pF C0G 50V,0603,TBD,generic,,placed,S3 crystal load caps
-C34,1,1uF 10V X7R,0603,TBD,generic,,placed,CHIP_PU RC delay
+"C25,C26,C27,C28,C29,C30",6,100nF 50V X7R,0603,C14663,generic,,placed,S3 VDD rail decoupling
+C31,1,10uF 25V X7R,0805,C15850,generic,,placed,S3 bulk
+"C32,C33",2,18pF C0G 50V,0603,C1647,generic,,placed,S3 crystal load caps
+C34,1,1uF 10V X7R,0603,C15849,generic,,placed,CHIP_PU RC delay
 "R7,R8,R9,R10,R20,R21,R22",7,10k 1%,0603,C98220,generic,,placed,S3 straps + camera reset pullup + RAK RST/BOOT strapping
-R11,1,0R 0603,0603,TBD,generic,,placed,LNA_IN series feed; pi-match TBD at bring-up
+R11,1,0R 0603,0603,C21189,generic,,placed,LNA_IN series feed; pi-match TBD at bring-up
 ANT_LORA,1,915 MHz external antenna,external,approved-915-antenna,TBD,,required,certified antenna ID only
 TP_U5,1,U5 SWD/UART pogo array,test-pad-array,TP-U5-V3,,,required,no sale header
 TP_S3,1,S3 UART0/boot pogo array,test-pad-array,TP-S3-V3,,,required,no sale header
 TP_PWR,1,input/battery/rail test points,test-pad-array,TP-PWR-V3,,,required,factory rail/current test
-"C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C13,C14,C15,C16,C17,C18,C19,C35,C36",19,100nF 50V X7R,0603,TBD,generic,,placed,U5/S3/LoRa/sensor decoupling + XB8089 VDD filter + camera rail
-"C9",1,2.2uF 16V X7R,0805,TBD,generic,,placed,U5 VCAP
-"C12,C20,C21,C24,C31",5,10uF 25V X7R,0805,TBD,generic,,placed,S3 bulk + VIN + VBAT storage
-"C22,C23",2,22uF 10V X7R,0805,TBD,generic,,placed,TPS63802 output/rail decoupling
-"R1,R2",2,5.1k 1%,0603,TBD,generic,,placed,USB CC1/CC2 Rd per USB-C spec
-R3,1,10k 1%,0603,TBD,generic,,placed,CN3165 TEMP bias pull-up to VIN
-R4,1,2k 1%,0603,TBD,generic,,placed,CN3165 ISET charge-current
-"R5,R6",2,4.7k 1%,0603,TBD,generic,,placed,I2C env bus pull-ups
+"C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C13,C14,C15,C16,C17,C18,C19,C35,C36",19,100nF 50V X7R,0603,C14663,generic,,placed,U5/S3/LoRa/sensor decoupling + XB8089 VDD filter + camera rail
+"C9",1,2.2uF 16V X7R,0805,C28234,generic,,placed,U5 VCAP
+"C12,C20,C21,C24,C31",5,10uF 25V X7R,0805,C15850,generic,,placed,S3 bulk + VIN + VBAT storage
+"C22,C23",2,22uF 10V X7R,0805,C45783,generic,,placed,TPS63802 output/rail decoupling
+"R1,R2",2,5.1k 1%,0603,C23186,generic,,placed,USB CC1/CC2 Rd per USB-C spec
+R3,1,10k 1%,0603,C25804,generic,,placed,CN3165 TEMP bias pull-up to VIN
+R4,1,2k 1%,0603,C22975,generic,,placed,CN3165 ISET charge-current
+"R5,R6",2,4.7k 1%,0603,C23162,generic,,placed,I2C env bus pull-ups
 F1,1,input polyfuse,1206,750mA resettable fuse,TBD,,placed,input path protection
 D1,1,input TVS,SMA,SMAJ5.0A,TBD,,placed,USB/solar input clamp
 D_TVS_SD,1,USB/SD ESD array,SOT-23-6,low-capacitance ESD array,TBD,,unplaced-candidate,verify signal integrity/leakage
-L_PWR,1,TPS63802 1uH power inductor 3A+,L_6.3x6.3mm,per-datasheet,TBD,,placed-candidate,datasheet nominal 1uH; validate saturation >=3A
-"R12",1,369k 1%,0603,TBD,generic,,placed,TPS63802 FB divider high-side
-"R13",1,82k 1%,0603,TBD,generic,,placed,TPS63802 FB divider low-side
+L_PWR,1,TPS63802 1uH power inductor 3A+,L_6.3x6.3mm,C404500,generic,,placed-candidate,datasheet nominal 1uH; validate saturation >=3A
+"R12",1,560k 1%,0603,C23203,UNI-ROYAL,,placed,TPS63802 FB divider high-side (Vref=0.5V)
+"R13",1,100k 1%,0603,C25803,UNI-ROYAL,,placed,TPS63802 FB divider low-side
 "R14",1,20mR 1% 0.5W,0805,TBD,generic,,placed,input current-sense shunt
-"R15,R17,R18,R19,R23,R24",6,100k 1%,0603,TBD,generic,,placed,load-switch CE pulls + VBAT telemetry divider
-"R16",1,1k 1%,0603,TBD,generic,,placed,XB8089 VDD sense filter
+"R15,R17,R18,R19,R23,R24",6,100k 1%,0603,C25803,generic,,placed,load-switch CE pulls + VBAT telemetry divider
+"R16",1,1k 1%,0603,C21190,generic,,placed,XB8089 VDD sense filter

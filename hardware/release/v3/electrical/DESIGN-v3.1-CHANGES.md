@@ -124,3 +124,16 @@ grounding.
 - Power architecture: redesigned end-to-end, datasheets cited above
 - ERC/DRC: clean at fab export time (see drc-report.txt)
 - New this rev: single-pin-net audit step required at export
+
+## v3.1 late additions (post-review round 2)
+
+- **TPS63802 FB divider fatal error**: design used 369k/82k computed against a
+  misremembered 0.6V reference. Datasheet VFB is 500mV (±1%), so the rail
+  would have regulated at 2.75V — below ESP32-S3 minimum, brownout on arrival.
+  Corrected to 560k/100k → 3.3V exact. Values fixed in gen_v3_sch.py,
+  gen_v3_pcb.py, schematic, board, BOM. LCSC: C23203 (560k), C25803 (100k).
+- Jellybean LCSC numbers assigned for all basic passives (0603/0805 basic or
+  preferred parts): 100nF C14663, 10uF C15850, 22uF C45783, 1uF C15849,
+  2.2uF C28234, 18pF C1647, 10k C25804, 5.1k C23186, 4.7k C23162,
+  2k C22975, 1k C21190, 100k C25803, 0R C21189, 1uH/6A inductor C404500.
+  Still open: 20mR shunt (extended part regardless), polyfuse/TVS/ESD picks.
