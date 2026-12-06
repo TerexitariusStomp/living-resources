@@ -23,6 +23,7 @@ J_C4D,1,C4D/CTD head,6-pin locking,approved-gland-harness,TBD,,shore option,UART
 J_CAM,1,OV2640 flex,24-pin FPC,OV2640-FPC,TBD,,required,camera lane; controlled cable length
 J_PIR,1,PIR sensor,3-pin locking,approved-PIR-harness,TBD,,land option
 J_ANT_LORA,1,MHF/U.FL bulkhead pigtail,IPEX,approved-RF-pigtail,TBD,,required,-SM-NI RF pad: hand-fit antenna/pigtail at bring-up
+J_ANT_GNSS,1,GNSS antenna IPEX,IPEX,approved-GNSS-antenna,TBD,,required,active or passive antenna; module powers active ant via RF_IN
 J_S3_ANT,1,2.4GHz antenna pigtail,IPEX,approved-2.4G-antenna,TBD,,required,bare-chip WiFi/BT antenna; hand-fit, match TBD
 Y1,1,40MHz crystal 3225,C47089419,YXC,,placed,ESP32-S3FH4R2 XTAL ±10ppm 15pF
 "C25,C26,C27,C28,C29,C30",6,100nF 50V X7R,0603,C14663,generic,,placed,S3 VDD rail decoupling
@@ -49,6 +50,6 @@ D_TVS_SD,1,USB/SD ESD array,SOT-23-6,low-capacitance ESD array,TBD,,unplaced-can
 L_PWR,1,TPS63802 1uH power inductor 3A+,L_6.3x6.3mm,C404500,generic,,placed-candidate,datasheet nominal 1uH; validate saturation >=3A
 "R12",1,560k 1%,0603,C23203,UNI-ROYAL,,placed,TPS63802 FB divider high-side (Vref=0.5V)
 "R13",1,100k 1%,0603,C25803,UNI-ROYAL,,placed,TPS63802 FB divider low-side
-"R14",1,20mR 1% 0.5W,0805,TBD,generic,,placed,input current-sense shunt
+"R14",1,20mR 1% 0.5W,0805,C723411,YAGEO,,placed,input current-sense shunt (400mW, 50ppm)
 "R15,R17,R18,R19,R23,R24",6,100k 1%,0603,C25803,generic,,placed,load-switch CE pulls + VBAT telemetry divider
 "R16",1,1k 1%,0603,C21190,generic,,placed,XB8089 VDD sense filter
