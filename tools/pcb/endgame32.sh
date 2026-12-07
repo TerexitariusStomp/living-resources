@@ -9,7 +9,8 @@ echo "=== import ses ==="
 python3 - <<'PYEOF' 2>/dev/null
 import pcbnew
 b = pcbnew.LoadBoard('/tmp/reroute.kicad_pcb')
-assert pcbnew.ImportSpecctraSES(b, '/tmp/v32.ses')
+import os
+assert pcbnew.ImportSpecctraSES(b, os.environ.get('SES','/tmp/v32.ses'))
 pcbnew.SaveBoard('/tmp/rerouted.kicad_pcb', b)
 print('ses imported')
 PYEOF
@@ -24,6 +25,8 @@ done
 echo "=== cleanup ==="
 python3 dedup_copper.py /tmp/endgame.kicad_pcb 2>/dev/null | tail -1
 python3 leaf_trim.py /tmp/endgame.kicad_pcb 2>/dev/null | tail -1
+kicad-cli pcb drc --format json --output /tmp/noncopper-drc.json /tmp/endgame.kicad_pcb 2>/dev/null
+python3 noncopper_fix.py /tmp/endgame.kicad_pcb /tmp/noncopper-drc.json 2>/dev/null | tail -1
 
 echo "=== rebuild GND zones + fill ==="
 python3 - <<'PYEOF' 2>/dev/null
@@ -59,10 +62,25 @@ print('zones filled')
 PYEOF
 
 echo "=== gnd connectivity heal ==="
-python3 gnd_heal.py /tmp/endgame.kicad_pcb 2>/dev/null | tail -2 || echo "gnd_heal n/a"
+kicad-cli pcb drc --format json --output /tmp/pre-heal-drc.json /tmp/endgame.kicad_pcb 2>/dev/null
+python3 gnd_heal.py /tmp/endgame.kicad_pcb /tmp/pre-heal-drc.json 2>/dev/null | tail -2 || echo "gnd_heal n/a"
 python3 stitch_grid.py /tmp/endgame.kicad_pcb 2>/dev/null | tail -2 || echo "stitch n/a"
+python3 - <<'PYEOF' 2>/dev/null
+import pcbnew
+BP = '/tmp/endgame.kicad_pcb'
+b = pcbnew.LoadBoard(BP)
+pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+pcbnew.SaveBoard(BP, b)
+print('zones refilled after heal')
+PYEOF
 
 echo "=== final DRC ==="
 kicad-cli pcb drc /tmp/endgame.kicad_pcb -o /tmp/endgame-drc.txt --format report 2>/dev/null
 grep -oE '\[[a-z_]+\]' /tmp/endgame-drc.txt | sort | uniq -c | sort -rn | head -8
 echo "=== ENDGAME DONE ==="
+
+echo "=== finalize: install board + fab export ==="
+cp /tmp/endgame.kicad_pcb $BOARD
+python3 export_v3_fab.py 2>&1 | tail -3
+echo "=== fab zip ==="
+ls -la $ELEC/ecocell-v3-fab.zip 2>/dev/null

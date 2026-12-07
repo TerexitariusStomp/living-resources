@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # EcoCell v3 — quote pack
 
+> **CURRENT TRUTH (2026-12-06): use `../electrical/ecocell-v3-fab.zip`,
+> `jlcpcb/BOM.csv`, and `jlcpcb/CPL.csv` as they exist in git now. Do NOT
+> check out the historical $242.89 cart referenced below; it contains stale
+> pre-correction gerbers/BOM. The current JLC package is 34 BOM lines and
+> 82 CPL placements, exactly matched. Final DRC has 0 unconnected pads and
+> no electrical/mechanical errors; only cosmetic silkscreen overlap warnings
+> remain. Historical quote text below is retained for cost context.**
+
 Vendor-ready upload bundles for first-article PCBA quotes. Status:
 **first-article only** — the board is routed and DRC-clean but has not had
 human schematic/layout peer review. Order at prototyping risk.
@@ -16,7 +24,7 @@ Standard quote was $185.29 for 3). Three Standard-only parts were replaced:
 | AHT20 | SHT40-AD1B-R2 (same I2C temp/humidity function) | C2909890 | AHT20 Standard-only |
 | RAK3172-T-9-SM-I (IPEX) | RAK3172-T-9-SM-NI (RF pad, wire antenna) | C19723907 | -I variant Standard-only |
 
-**Every one of the 30 BOM lines now carries an LCSC number verified
+**Every one of the current 34 BOM lines carries an LCSC number verified
 Economic+Standard eligible and in stock** (checked against the live
 JLCPCB parts API 2026-12-04). Passives are on Basic free-feeder parts
 wherever possible; 18pF/24nH/crystal/2.2uF are the only extended passives.
@@ -51,7 +59,7 @@ pcbway/  gerbers-ecocell-v3.zip   same Gerber set
 | Surface finish | HASL lead-free (REQUIRED for Economic PCBA — OSP disables it) |
 | Min hole | within fab defaults |
 | Quantity | quote both **3** and **10** |
-| Assembly | SMT, top side only — 33 BOM lines cover all placed SMT parts (Economic tier) |
+| Assembly | SMT, top side only — 34 BOM lines / 82 placements cover all machine-placed SMT parts |
 
 ## Per-site notes
 
@@ -148,10 +156,9 @@ The ~$52/unit NextPCB figure is a **promotional first-order price**,
 not sustainable production cost — repeat orders reprice without the
 $200 discount and manual-quote parts add on top.
 
-## JLCPCB Economic PCBA quote — IN CART, final (v3 respin, Dec 2026)
+## JLCPCB Economic PCBA quote — HISTORICAL, DO NOT CHECK OUT
 
-**Saved to cart and verified: total $242.89 for qty 5 turnkey —
-$48.58/board, ALL 30 BOM lines assembled, nothing hand-placed.**
+**Historical cart snapshot: total $242.89 for qty 5 turnkey. STALE — do not check out; regenerate the order from the current files.**
 Cart entries (account terexmaps):
 
 ```

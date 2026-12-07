@@ -25,7 +25,7 @@ TW = 0.1             # track width
 TW2 = TW / 2
 CLR = 0.1             # copper clearance
 MARG = TW2 + CLR + 0.02       # point-test margin for track cells
-VIA_D, VIA_DRILL = 0.45, 0.2
+VIA_D, VIA_DRILL = 0.6, 0.3
 VIA_MARG = VIA_D / 2 + CLR + 0.02  # via annulus + clearance
 CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 
@@ -172,8 +172,7 @@ def astar(seeds, goals, nc, maxpop=1500000):
                 if nl is not None:
                     nbrs.append((ix, iy, nl))
         for nx2, ny2, nl in nbrs:
-            if not free(nl, nx2 * GS, ny2 * GS, nc) and \
-                    (nx2, ny2, nl) not in gset:
+            if not free(nl, nx2 * GS, ny2 * GS, nc):
                 continue
             ns = (nx2, ny2, nl)
             bend = 0

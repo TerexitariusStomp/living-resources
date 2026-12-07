@@ -282,7 +282,7 @@ passive("Capacitor_SMD.pretty", "C_0603_1608Metric", "C33", "18pF",
         (18.0, 6.5), "S3_XTAL_N", "GND")
 passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R7", "10k",
         (25.6, 12.0), "SYS_3V3", "S3_EN")         # CHIP_PU pull-up
-passive("Capacitor_SMD.pretty", "C_0603_1608Metric", "C34", "100nF",
+passive("Capacitor_SMD.pretty", "C_0603_1608Metric", "C34", "1uF",
         (25.6, 14.2), "S3_EN", "GND")             # CHIP_PU RC delay
 passive("Resistor_SMD.pretty", "R_0603_1608Metric", "R8", "10k",
         (25.6, 16.4), "SYS_3V3", "S3_BOOT")       # GPIO0 pull-up
@@ -387,9 +387,9 @@ for fp in board.GetFootprints():
         if pad.GetNetname() in ("", "<no net>"):
             pad.SetNet(net(f"NC_{fp.GetReference()}_{pad.GetNumber()}"))
 
-note("ECOCCELL V3 DRAFT PLACEMENT — NOT ROUTED", 34, 4)
-note("ANTENNA KEEPOUT — NO COPPER/ COMPONENTS", 6, 22)
-note("ANTENNA KEEPOUT — NO COPPER/ COMPONENTS", 78, 22)
+note("EcoCell v3.2", 34, 4)
+note("ANTENNA KEEPOUT", 6, 22)
+note("ANTENNA KEEPOUT", 78, 22)
 
 pcbnew.SaveBoard(OUT, board)
 print("wrote", OUT)

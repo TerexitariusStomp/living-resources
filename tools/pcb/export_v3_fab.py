@@ -65,7 +65,9 @@ for fp in b.GetFootprints():
     ref = fp.GetReference()
     if ref.startswith(("H", "FID", "J", "TP")):
         continue  # mounting holes, fiducials, hand-fit connectors, testpoints
-    if fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE:
+    has_smd = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
+                  for p in fp.Pads())
+    if not has_smd:
         continue
     pos = fp.GetPosition()
     cpl.append([ref, round(pcbnew.ToMM(pos.x), 3), round(pcbnew.ToMM(pos.y), 3),
@@ -78,7 +80,7 @@ def key(r):
 cpl.sort(key=key)
 out = os.path.join(ELEC, "..", "quote-pack", "jlcpcb", "CPL.csv")
 with open(out, "w", newline="") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     w.writerows(cpl)
 print("CPL:", len(cpl), "placements ->", out)

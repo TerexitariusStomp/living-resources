@@ -1,12 +1,12 @@
 G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*
-G04 #@! TF.CreationDate,2026-12-05T18:09:16-07:00*
+G04 #@! TF.CreationDate,2026-12-06T19:51:11-07:00*
 G04 #@! TF.ProjectId,ecocell-v3,65636f63-656c-46c2-9d76-332e6b696361,rev?*
 G04 #@! TF.SameCoordinates,Original*
 G04 #@! TF.FileFunction,Soldermask,Top*
 G04 #@! TF.FilePolarity,Negative*
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-05 18:09:16*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-06 19:51:11*
 %MOMM*%
 %LPD*%
 G01*
@@ -70,7 +70,7 @@ G04 Aperture macros list end*
 %ADD28RoundRect,0.075000X-0.075000X-0.662500X0.075000X-0.662500X0.075000X0.662500X-0.075000X0.662500X0*%
 %ADD29R,0.500000X1.400000*%
 %ADD30R,0.500000X1.200000*%
-%ADD31C,0.380000*%
+%ADD31C,0.500000*%
 %ADD32R,0.522000X0.725000*%
 %ADD33FreePoly0,0.000000*%
 %ADD34FreePoly1,0.000000*%

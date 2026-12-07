@@ -22,7 +22,7 @@ GS = 0.12
 VM = 0.52            # via annulus + clearance + slack
 VIA_D, VIA_DRILL = 0.6, 0.3
 VM_S = 0.45          # small-via margin: 0.225 annulus + 0.2 clr + slack
-VIA_DS, VIA_DRILLS = 0.45, 0.2
+VIA_DS, VIA_DRILLS = 0.6, 0.3
 CU = [pcbnew.F_Cu, pcbnew.B_Cu]
 BUCK = 1.0
 

@@ -1,3 +1,38 @@
+# EcoCell v3.2 — FINAL ROUTED ORDER PACKAGE (2026-12-06)
+
+## Current truth — use this section, not older notes below
+
+**The board is routed, installed, and exported.** Use only these fresh files:
+
+- Gerbers/drill zip: `hardware/release/v3/electrical/ecocell-v3-fab.zip`
+  (sha256 `728604bd2b4e0f2f889457e97bdec9ee6258987a024b5aeb1f8cbd9ab37aa1f1`)
+- JLC BOM: `hardware/release/v3/quote-pack/jlcpcb/BOM.csv` — 34 grouped lines,
+  every line has an LCSC part number
+- JLC CPL: `hardware/release/v3/quote-pack/jlcpcb/CPL.csv` — 82 SMT placements,
+  exactly matched by the BOM (0 missing / 0 extra)
+
+Final KiCad DRC: **0 unconnected pads; no electrical or mechanical errors**.
+Remaining DRC output is 87 cosmetic silkscreen warnings only (57
+silk-over-copper, 30 silk-overlap). These are accepted for first articles;
+fabs normally clip silk at solder mask. The old scaffold text “NOT ROUTED”
+was removed, edge-clipped silk was fixed, dangling copper/vias were cleaned,
+and close duplicate vias were merged.
+
+Late hardware corrections in the final board:
+
+- U_ENV GND is connected through a legal right-side escape and a fab-legal
+  0.45mm/0.3mm via outside the sensor keepout.
+- T5837 acoustic hole is now a **0.5mm NPTH**, matching the datasheet's
+  recommended 0.5–1.0mm sound hole; it is not a zero-annulus plated pad.
+- C34 is 1µF (CHIP_PU delay), L1 is deleted, L_PWR is the datasheet-nominal
+  1µH inductor C404500, and the TPS63802 feedback divider is 560k/100k.
+
+**Do not check out the stale $242.89 v3.0 JLCPCB cart.** Upload the fresh zip,
+BOM, and CPL as a new quote/order. Historical quotes below are cost context
+only. Routing postmortem details are in `electrical/ROUTING-LESSONS.md`.
+
+---
+
 # EcoCell v3.1 — reorder runbook (next session)
 
 ## State
