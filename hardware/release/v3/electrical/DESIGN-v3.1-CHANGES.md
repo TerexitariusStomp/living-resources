@@ -46,13 +46,13 @@ datasheet NTC topology.
 Real part is **SOP-8-PP** (not SOT-23-6): pins 1-4=VM, 5/7/8=GND,
 6=VDD, EP=GND. It is a **low-side** protector — it interrupts the
 battery NEGATIVE, not the positive rail. Redesigned accordingly:
-- J_BAT pin 2 (pack negative) → VM pins; system GND is the protected side
+- J3 pin 2 (pack negative) → VM pins; system GND is the protected side
 - Positive rail is simply VBAT_RAW throughout; VBAT_PROT net eliminated
 - Added datasheet filter: 1k + 100nF on VDD sense
 - Charger BAT/FB connect directly to VBAT_RAW
 
 ### 6. Camera — power pins missing, connector pinout wrong
-J_CAM was a 12-pad fantasy with no power/control. Now full 24-pin
+J5 was a 12-pad fantasy with no power/control. Now full 24-pin
 module-standard pinout: Y2-Y9→D0-D7 on pins 19/21/22/20/18/16/14/12,
 XCLK=13, PCLK=17, VSYNC=7, HREF=9, SIOD=3, SIOC=5, RESET=6,
 PWDN=8→GND, grounds on 2/15. AVDD/DVDD/DOVDD (4/10/11) all on
@@ -99,8 +99,8 @@ hydro/C4D heads. Cleaner and correct.
 - **AFE (TLV9062)**: power pins corrected (pin 8 = VCC) but the analog
   front-end signal chain remains a scaffold — hydrophone/ultrasonic
   head design needs a real analog design pass before those lanes work.
-- **Connectors are mechanical placeholders** (J_USB/J_BAT/J_SOLAR/
-  J_CAM/etc use generated pad arrays). Electrically correct nets,
+- **Connectors are mechanical placeholders** (J1/J3/J2/
+  J5/etc use generated pad arrays). Electrically correct nets,
   but the machine-assembly connector upgrade (real USB-C, JST, FPC
   footprints + JLC parts) is remaining work — see below.
 - LoRa antenna / WiFi antenna / GNSS antenna IPEX connectors are

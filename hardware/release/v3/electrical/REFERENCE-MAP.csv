@@ -1,0 +1,27 @@
+LegacyRef,Reference,Description
+U_LORA,U9,RAK3172 LoRa module
+U_CHG,U10,CN3165 battery charger
+U_PWR,U11,TPS63802 buck-boost regulator
+U_BPROT,U12,XB8089AF battery protector
+U_ISNS,U13,INA180A4 current-sense amplifier
+U_RTC,U14,RX8900CE real-time clock
+U_GNSS,U15,ATGM332D GNSS module
+U_ENV,U16,SHT40 environmental sensor
+U_BARO,U17,HP203B pressure sensor
+U_LIGHT,U18,BH1730FVC light sensor
+J_USB,J1,USB-C receptacle
+J_SOLAR,J2,Solar input connector
+J_BAT,J3,Battery connector
+J_SD,J4,microSD socket
+J_CAM,J5,Camera FFC connector
+J_HYD,J6,Hydrophone connector
+J_C4D,J7,C4D sensor connector
+J_PIR,J8,PIR connector
+J_ANT_LORA,J9,LoRa antenna connector
+J_S3_ANT,J10,2.4 GHz antenna connector
+J_ANT_GNSS,J11,GNSS antenna connector
+TP_U5,TP1,U5 production test pads
+TP_PWR,TP2,Power-path test pads
+TP_S3,TP3,ESP32-S3 production test pads
+TP_U5RX,TP4,U5 UART RX test pad
+L_PWR,L1,TPS63802 power inductor

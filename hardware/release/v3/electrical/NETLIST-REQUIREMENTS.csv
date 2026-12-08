@@ -1,17 +1,17 @@
 net,from,to,class,rule,validation
-VIN_5V,J_SOLAR/J_USB,F1/CN3165/input-OR,power,input-priority; OVP/ESD/reverse protection,transition + surge test
+VIN_5V,J2/J1,F1/CN3165/input-OR,power,input-priority; OVP/ESD/reverse protection,transition + surge test
 VBAT_RAW,J_BAT_VBAT,XB8089AF,power,protected cell only; no primary battery charge,independent cutoff test
 VBAT_PROT,XB8089AF,LM66100/CN3165 BAT,power,charge/discharge path; NTC supervised,charge/termination/protection test
 VSYS_OR,OR selection,TPS63802 IN,power,no backfeed to USB/solar/battery,transition/backfeed test
-SYS_3V3,TPS63802 OUT,U5/U_S3/U_LORA,power,quiet bulk + local decoupling; brownout margin,rail sequence test
+SYS_3V3,TPS63802 OUT,U5/U_S3/U9,power,quiet bulk + local decoupling; brownout margin,rail sequence test
 U5_UART_S3,U5,U_S3,digital,provisioned frame/transport link,loopback + CRC test
-S3_UART_RAK,U_S3,U_LORA UART,digital,RUI3 AT/P2P bearer only,profile lock test
+S3_UART_RAK,U_S3,U9 UART,digital,RUI3 AT/P2P bearer only,profile lock test
 U5_PDM_MIC,T5837,U5 MDF,digital,short clock/data route; clock integrity,acoustic sweep
-U5_I2C_ENV,U5,"SHT40/HP203B/BH1730/RX8900/head ID",digital,one pull-up domain; address table frozen,bus scan test
-U5_SPI_SD,U5,J_SD,digital,SDMMC routing; card detect/write protect,card stress test
-U5_USB,U5/J_USB D+/D-,USB-FS,data,production recovery optional; ESD protected,enumeration test
-S3_USB,S3/J_USB D+/D-,USB-FS,data,recovery/provisioning path; confirm no bus contention,enumeration test
-U5_1PPS,U_GNSS,U5,timing,1PPS timestamp capture; RTC FOUT holdover,sync age/drift test
+U5_I2C_ENV,U5,"SHT40/HP203B/BH1730/RX8900/head ID",digital,devices on SYS_3V3; pull-ups on SENSOR_3V3; enable sensor rail before bus transactions,bus scan after rail enable
+U5_SPI_SD,U5,J4,digital,SDMMC routing; card detect/write protect,card stress test
+U5_USB,U5/J1 D+/D-,USB-FS,data,production recovery optional; ESD protected,enumeration test
+S3_USB,S3/J1 D+/D-,USB-FS,data,recovery/provisioning path; confirm no bus contention,enumeration test
+U5_1PPS,U15,U5,timing,1PPS timestamp capture; RTC FOUT holdover,sync age/drift test
 U5_BATT_ADC,INA180+VBAT divider,U5,analog,measure input/battery current and voltage,calibration test
-LORA_ANT,U_LORA RF,MHF pigtail/external antenna,RF,50-ohm controlled path; grant-paired antenna only,conducted/radiated spot check
+LORA_ANT,U9 RF,MHF pigtail/external antenna,RF,50-ohm controlled path; grant-paired antenna only,conducted/radiated spot check
 S3_ANT,U_S3 integrated antenna area,keepout,RF,module keepout per Espressif guideline,host RF review

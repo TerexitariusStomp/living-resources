@@ -1,55 +1,50 @@
-Refs,Qty,Value,Footprint,MPN,Manufacturer,Alternate,Status,Notes
-U5,1,STM32U575ZGT6,LQFP-144_20x20mm,STM32U575ZGT6,STMicroelectronics,,candidate,science MCU; final pinout pending CubeMX project
-U_S3,1,ESP32-S3FH4R2,QFN-56-1EP_7x7mm,C3013940,Espressif,ESP32-S3-WROOM-1-N8R2 (Standard-only),economic-respin,bare chip for JLCPCB Economic PCBA; 4MB+2MB in-package; loses module cert — RF layout needs review
-U_LORA,1,RAK3172-T-9-SM-NI,Module,C19723907,RAKwireless,RAK3172-T-9-SM-I (Standard-only),economic-respin,US915+TCXO no-IPEX variant; RF solder pad feeds board antenna path
-U_GNSS,1,ATGM332D-6N-74,Module,C20417138,Zhongke Micro,,candidate,UART + 1PPS; antenna keepout required
-U_RTC,1,RX8900CE,SON-10,C54946598,Epson-compatible,,candidate,DTCXO; FOUT may replace separate 32.768k crystal
-MK1,1,T5837,MEMS-MIC,C6909259,Infineon/TDK-compatible,,candidate,digital PDM air/ultrasonic microphone
-U_ENV,1,SHT40-AD1B-R2,DFN-4-1.5x1.5mm,C2909890,Sensirion,AHT20 (Standard-only),economic-respin,I2C 0x44 humidity+temperature
-U_BARO,1,HP203B,LGA,C138665,HopeRF,BMP581 science-upgrade,candidate,I2C pressure+temperature
-U_LIGHT,1,BH1730FVC,WSOF-6,C79616,ROHM,BH1750 fallback,candidate,I2C light
-U_CHG,1,CN3165,ESOP-8,C559035,CONSONANCE,,candidate,5V-class 1S charger; TEMP pin to pack NTC
-U_PWR,1,TPS63802DLAR,VSON,C2845237,Texas Instruments,TPS63070 wide-input variant,candidate,1.3-5.5V buck-boost
-U_BPROT,1,XB8089AF,SOT-23-6,C2760019,Xysemi,,candidate,independent 1S Li-ion protection
-"U_OR1,U_LSW1,U_LSW2,U_LSW3",4,LM66100DCKR,SC-70-6,C2869734,Texas Instruments,,placed,battery ideal-path + sensor/lora/camera domain load switches (CE active-low)
-U_ISNS,1,INA180A4IDBVR,SOT-23-5,C188337,Texas Instruments,,candidate,analog battery/input current telemetry
-U_AFE1,1,TLV9062IDR,SOIC-8,C398355,Texas Instruments,,candidate,external ultrasonic/analog front end
-J_USB,1,USB-C USB2/power,USB-C_6P,C53207139,generic,,candidate,must expose VBUS/GND/CC1/CC2/D+/D-
-J_SD,1,microSD,TF-01A-family,C20613191,generic,,candidate,push-push/push-pull; endurance TBD
-J_BAT,1,BAT 1S + NTC,3-pin locking,approved-pack-connector,TBD,,required,VBAT/GND/NTC; keyed
-J_SOLAR,1,SOLAR 5V input,2-pin locking,approved-solar-harness,TBD,,required,5V-class panel only baseline
-J_HYD,1,HYD/analog sensor head,4-pin locking,approved-gland-harness,TBD,,shore option,3V3A/GND/AIN/ID
-J_C4D,1,C4D/CTD head,6-pin locking,approved-gland-harness,TBD,,shore option,UART or analog/ID per final head
-J_CAM,1,OV2640 flex,24-pin FPC,OV2640-FPC,TBD,,required,camera lane; controlled cable length
-J_PIR,1,PIR sensor,3-pin locking,approved-PIR-harness,TBD,,land option
-J_ANT_LORA,1,MHF/U.FL bulkhead pigtail,IPEX,approved-RF-pigtail,TBD,,required,-SM-NI RF pad: hand-fit antenna/pigtail at bring-up
-J_ANT_GNSS,1,GNSS antenna IPEX,IPEX,approved-GNSS-antenna,TBD,,required,active or passive antenna; module powers active ant via RF_IN
-J_S3_ANT,1,2.4GHz antenna pigtail,IPEX,approved-2.4G-antenna,TBD,,required,bare-chip WiFi/BT antenna; hand-fit, match TBD
-Y1,1,40MHz crystal 3225,C47089419,YXC,,placed,ESP32-S3FH4R2 XTAL ±10ppm 15pF
-"C25,C26,C27,C28,C29,C30",6,100nF 50V X7R,0603,C14663,generic,,placed,S3 VDD rail decoupling
-C31,1,10uF 25V X7R,0805,C15850,generic,,placed,S3 bulk
-"C32,C33",2,18pF C0G 50V,0603,C1647,generic,,placed,S3 crystal load caps
-C34,1,1uF 10V X7R,0603,C15849,generic,,placed,CHIP_PU RC delay
-"R7,R8,R9,R10,R20,R21,R22",7,10k 1%,0603,C98220,generic,,placed,S3 straps + camera reset pullup + RAK RST/BOOT strapping
-R11,1,0R 0603,0603,C21189,generic,,placed,LNA_IN series feed; pi-match TBD at bring-up
-ANT_LORA,1,915 MHz external antenna,external,approved-915-antenna,TBD,,required,certified antenna ID only
-TP_U5,1,U5 SWD/UART pogo array,test-pad-array,TP-U5-V3,,,required,no sale header
-TP_S3,1,S3 UART0/boot pogo array,test-pad-array,TP-S3-V3,,,required,no sale header
-TP_PWR,1,input/battery/rail test points,test-pad-array,TP-PWR-V3,,,required,factory rail/current test
-"C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C13,C14,C15,C16,C17,C18,C19,C35,C36",19,100nF 50V X7R,0603,C14663,generic,,placed,U5/S3/LoRa/sensor decoupling + XB8089 VDD filter + camera rail
-"C9",1,2.2uF 16V X7R,0805,C28234,generic,,placed,U5 VCAP
-"C12,C20,C21,C24,C31",5,10uF 25V X7R,0805,C15850,generic,,placed,S3 bulk + VIN + VBAT storage
-"C22,C23",2,22uF 10V X7R,0805,C45783,generic,,placed,TPS63802 output/rail decoupling
-"R1,R2",2,5.1k 1%,0603,C23186,generic,,placed,USB CC1/CC2 Rd per USB-C spec
-R3,1,10k 1%,0603,C25804,generic,,placed,CN3165 TEMP bias pull-up to VIN
-R4,1,2k 1%,0603,C22975,generic,,placed,CN3165 ISET charge-current
-"R5,R6",2,4.7k 1%,0603,C23162,generic,,placed,I2C env bus pull-ups
-F1,1,input polyfuse,1206,750mA resettable fuse,TBD,,placed,input path protection
-D1,1,input TVS,SMA,SMAJ5.0A,TBD,,placed,USB/solar input clamp
-D_TVS_SD,1,USB/SD ESD array,SOT-23-6,low-capacitance ESD array,TBD,,unplaced-candidate,verify signal integrity/leakage
-L_PWR,1,TPS63802 1uH power inductor 3A+,L_6.3x6.3mm,C404500,generic,,placed-candidate,datasheet nominal 1uH; validate saturation >=3A
-"R12",1,560k 1%,0603,C23203,UNI-ROYAL,,placed,TPS63802 FB divider high-side (Vref=0.5V)
-"R13",1,100k 1%,0603,C25803,UNI-ROYAL,,placed,TPS63802 FB divider low-side
-"R14",1,20mR 1% 0.5W,0805,C723411,YAGEO,,placed,input current-sense shunt (400mW, 50ppm)
-"R15,R17,R18,R19,R23,R24",6,100k 1%,0603,C25803,generic,,placed,load-switch CE pulls + VBAT telemetry divider
-"R16",1,1k 1%,0603,C21190,generic,,placed,XB8089 VDD sense filter
+Comment,Designator,Footprint,LCSC Part #,Status
+STM32U575ZGT6,U5,LQFP-144_20x20mm,C5271004,engineering
+ESP32-S3FH4R2,U_S3,QFN-56-1EP_7x7mm,C3013940,engineering
+RAK3172-T-9-SM-NI,U9,RAK3172 module,C19723907,engineering
+ATGM332D-6N-74,U15,16x12.2mm module,C20417138,engineering
+RX8900CE,U14,SON-10,C54946598,engineering
+T5837 PDM microphone,MK1,MEMS-MIC,C6909259,engineering
+SHT40-AD1B-R2,U16,DFN-4,C2909890,engineering
+HP203B,U17,LGA,C138665,engineering
+BH1730FVC,U18,WSOF-6,C79616,engineering
+CN3165,U10,ESOP-8,C559035,engineering
+TPS63802DLAR,U11,VSON-10,C2845237,engineering
+XB8089AF,U12,SOP-8-PP,C2760019,engineering
+LM66100DCKR,"U_OR1,U_OR2",SC-70-6,C2869734,engineering
+TPS22918DBVR,"U_LSW1,U_LSW2,U_LSW3",SOT-23-6,C131941,engineering
+INA180A4IDBVR,U13,SOT-23-5,C188337,engineering
+TLV9062IDR,U_AFE1,SOIC-8,C398355,engineering
+XC6206P282MR,U6,SOT-23,C347374,engineering
+XC6206P122MR-G,U7,SOT-23,C424699,engineering
+USBLC6-2SC6,U8,SOT-23-6,C7519,engineering
+USB4105-GF-A-120,J1,USB-C SMD,C5184243,engineering
+1040310811 microSD socket,J4,SMD,C585350,engineering
+B3B-PH-SM4-TB(LF)(SN),J3,SMD P=2mm,C160353,engineering
+B2B-PH-SM4-TB(LF)(SN),J2,SMD P=2mm,C160352,engineering
+BM04B-GHS-TBT(LF)(SN),J6,SMD P=1.25mm,C161692,engineering
+BM06B-GHS-TBT(LF)(SN),J7,SMD P=1.25mm,C189892,engineering
+F32R-1A7H1-11024,J5,SMD P=0.5mm,C3167938,engineering
+BM03B-GHS-TBT(LF)(SN),J8,SMD P=1.25mm,C161691,engineering
+U.FL-R-SMT-1(10),"J9,J11,J10",SMD,C88373,engineering
+40MHz crystal 3225 10ppm,Y1,Crystal_SMD_3225-4Pin,C47089419,engineering
+100nF 50V X7R,"C1,C2,C3,C4,C5,C6,C7,C8,C10,C11,C13,C14,C15,C16,C17,C18,C19,C25,C26,C27,C28,C29,C30,C35,C36,C41",0603,C14663,engineering
+2.2uF 16V X7R,C9,0805,C28234,engineering
+10uF 25V X7R,"C12,C20,C21,C24,C31",0805,C15850,engineering
+22uF 10V X7R,"C22,C23",0805,C45783,engineering
+18pF C0G 50V,"C32,C33",0603,C1647,engineering
+1uF 10V X7R,"C34,C37,C38,C39,C40",0603,C15849,engineering
+5.1k 1%,"R1,R2",0603,C23186,engineering
+10k 1%,"R3,R7,R8,R9,R10,R20,R21,R22",0603,C25804,engineering
+2k 1%,R4,0603,C22975,engineering
+4.7k 1%,"R5,R6,R36,R37",0603,C23162,engineering
+0R,R11,0603,C21189,engineering
+560k 1%,R12,0603,C23203,engineering
+100k 1%,"R13,R15,R17,R18,R19,R23,R24,R33,R34,R35",0603,C25803,engineering
+20mR 1% 0.5W,R14,0805,C723411,engineering
+1k 1%,R16,0603,C21190,engineering
+33R 1%,"R25,R26",0603,C23140,engineering
+47k 1%,"R27,R28,R29,R30,R31,R32",0603,C25819,engineering
+input polyfuse 750mA 1206,F1,1206,C20987,engineering
+input TVS SMAJ5.0A,D1,SMA,C83329,engineering
+TPS63802 1uH 6A power inductor,L1,L_6.3x6.3mm,C404500,engineering

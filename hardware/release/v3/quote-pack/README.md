@@ -1,19 +1,20 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # EcoCell v3 — quote pack
 
-> **CURRENT TRUTH (2026-12-06): use `../electrical/ecocell-v3-fab.zip`,
-> `jlcpcb/BOM.csv`, and `jlcpcb/CPL.csv` as they exist in git now. Do NOT
-> check out the historical $242.89 cart referenced below; it contains stale
-> pre-correction gerbers/BOM. The current JLC package is 34 BOM lines and
-> 82 CPL placements, exactly matched. Final DRC has 0 unconnected pads and
-> no electrical/mechanical errors; only cosmetic silkscreen overlap warnings
-> remain. Historical quote text below is retained for cost context.**
+> **Production/sale hold.** The installed v3.2 engineering candidate passes
+> physical DRC and ERC; its 49-line controlled BOM, 115-placement CPL, and
+> Gerber/drill package were regenerated and pass repository package checks.
+> Full schematic/PCB parity still has 156 warning-level net/pin differences,
+> and no first-article, independent-review, RF/EMC, regulatory, or mechanical
+> evidence exists. Do not use this pack for a production or commercial order.
+> Historical carts and quote tables below are not current approvals; recheck
+> stock, price, and variant details before any engineering-prototype order.
 
-Vendor-ready upload bundles for first-article PCBA quotes. Status:
-**first-article only** — the board is routed and DRC-clean but has not had
-human schematic/layout peer review. Order at prototyping risk.
+Historical vendor-quote context plus current source pointers. The current
+engineering package is not production-approved; see
+`../PRODUCTION-HARDENING-STATE.md` and `../REORDER-RUNBOOK.md`.
 
-## v3-E Economic respin (current)
+## v3-E Economic respin (historical quote basis)
 
 The board was respun to qualify for JLCPCB **Economic PCBA** (the original
 Standard quote was $185.29 for 3). Three Standard-only parts were replaced:
@@ -24,10 +25,10 @@ Standard quote was $185.29 for 3). Three Standard-only parts were replaced:
 | AHT20 | SHT40-AD1B-R2 (same I2C temp/humidity function) | C2909890 | AHT20 Standard-only |
 | RAK3172-T-9-SM-I (IPEX) | RAK3172-T-9-SM-NI (RF pad, wire antenna) | C19723907 | -I variant Standard-only |
 
-**Every one of the current 34 BOM lines carries an LCSC number verified
-Economic+Standard eligible and in stock** (checked against the live
-JLCPCB parts API 2026-12-04). Passives are on Basic free-feeder parts
-wherever possible; 18pF/24nH/crystal/2.2uF are the only extended passives.
+The 2026-12-04 vendor check covered a previous 34-line BOM only. It does not
+verify stock, eligibility, or pricing for the current 49-line BOM; re-run the
+supplier matcher at quote time. The historical quote favored Basic parts
+where possible.
 
 Compliance note: the bare ESP32-S3FH4R2 loses the module's pre-certified
 radio path — this respin is **engineering-prototype only**, not for sale
@@ -59,7 +60,7 @@ pcbway/  gerbers-ecocell-v3.zip   same Gerber set
 | Surface finish | HASL lead-free (REQUIRED for Economic PCBA — OSP disables it) |
 | Min hole | within fab defaults |
 | Quantity | quote both **3** and **10** |
-| Assembly | SMT, top side only — 34 BOM lines / 82 placements cover all machine-placed SMT parts |
+| Assembly | SMT, top side only — current JLC files contain 49 grouped BOM lines and 115 placements; verify machine eligibility in the live matcher |
 
 ## Per-site notes
 
@@ -95,17 +96,16 @@ price and repeatable price separately.
 - **Passives are now placed and billed** with verified LCSC numbers:
   100 nF/2.2 µF/10 µF/22 µF caps, 5.1 k/10 k/2 k/4.7 k 1% resistors,
   fuse, TVS and inductor. Turnkey assembly covers all 48 SMT placements.
-- `L_PWR` is **C167212 FXL0630-R47-M** (0.47 µH, 18 A, 7×6.6 mm) on a
+- `L1` is **C167212 FXL0630-R47-M** (0.47 µH, 18 A, 7×6.6 mm) on a
   6.3×6.3 mm footprint — verify pad fit or swap to a 6×6 mm 0.47 µH part
   before fabrication. The quote includes it.
 - The live JLCPCB order has **all 26 BOM lines at qty 3**. MK1 (T5837),
-  U_ENV (AHT20), U_BARO (HP203B) and U_BPROT (XB8089AF) were re-selected
-  and priced; U_BPROT had exactly 3 in stock and U_ENV was pre-order/consign,
+  U16 (AHT20), U17 (HP203B) and U12 (XB8089AF) were re-selected
+  and priced; U12 had exactly 3 in stock and U16 was pre-order/consign,
   so confirm lead time at checkout.
-- Passives carry real LCSC numbers in `BOM.csv`; `BOM-quote.csv` keeps
-  `TBD`/`generic` for vendor matcher substitution. Do not upload the full
-  `CPL.csv` (60 placements, includes hand-fit connectors/test pads) for
-  turnkey assembly — use `CPL-quote.csv` (48 SMT placements).
+- Historical v3-E quote files used 60/48-placement CPL variants. They are not
+  the current source; use the regenerated current JLC files only after
+  rechecking BOM/CPL coverage and live machine-assembly eligibility.
 
 ## Real quotes captured (Dec 2026, gerbers actually uploaded)
 
@@ -128,12 +128,12 @@ applied live via Edit-Part on the SMT order:
 
 - **Resistors** → Yageo RC0603FR in-stock parts: R1/R2 C105580,
   R3 C98220, R4 C105576, R5/R6 C99782.
-- **L_PWR** → FXL0630-R47-M C167212 (0.47 µH, 18 A) — corrects both the
+- **L1** → FXL0630-R47-M C167212 (0.47 µH, 18 A) — corrects both the
   wrong auto-match (3.3 µH) and the old 1 µH spec error.
-- **D1** → SMAJ5.0A C83329; **MK1** T5837 C6909259; **U_ENV** AHT20
-  C2757850; **U_BARO** HP203B C138665; **U_BPROT** XB8089AF C2760019 —
+- **D1** → SMAJ5.0A C83329; **MK1** T5837 C6909259; **U16** AHT20
+  C2757850; **U17** HP203B C138665; **U12** XB8089AF C2760019 —
   all confirmed qty 3 (JLCPCB pre-order/consign covers zero-stock lines).
-- **U_LORA = RAK3172-T-9-SM-I (C19723909)** — ⚠️ **variant deviation**:
+- **U9 = RAK3172-T-9-SM-I (C19723909)** — ⚠️ **variant deviation**:
   JLCPCB does not stock RAK3172-**TE**-9-SM-I. -T-9 has ±2.5 ppm TCXO
   vs -TE-9's ±0.5 ppm; same 900 MHz band, IPEX, -40..85 °C. Pin- and
   firmware-compatible, but the market-matrix cert reference names the
@@ -176,8 +176,8 @@ Shipping extra (~$25.51 UPS DDP). Product description filed as
 
 Key facts learned placing it:
 
-- **All three "difficult processing" parts (MK1 T5837, U_BARO HP203B,
-  U_BPROT XB8089AF) ARE included in the assembly** — stock was fine
+- **All three "difficult processing" parts (MK1 T5837, U17 HP203B,
+  U12 XB8089AF) ARE included in the assembly** — stock was fine
   (the zero readings were cached analysis artifacts). Per JLCPCB
   policy these lines are reviewed after the order is placed; if
   advanced PCBA options are required, additional fees are charged and
@@ -211,5 +211,5 @@ Key facts learned placing it:
   QFN bottom-row pins 21-26 (0.4mm pitch) to y26.3 on F.Cu; signal
   egress rides B-layer vertical highways x15.4-19.8 to the camera
   connector; power rails were kept out of the escape window x14-20/
-  y19-26. U_ENV footprint rule area relaxed to allow pad-connection
+  y19-26. U16 footprint rule area relaxed to allow pad-connection
   tracks/vias (thermal mass impact negligible at these trace sizes).

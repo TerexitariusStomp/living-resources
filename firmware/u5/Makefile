@@ -4,7 +4,9 @@
 # checkout; both default to the local ~/.local/opt install.
 
 STM32CUBE_U5 ?= $(HOME)/.local/opt/STM32CubeU5
-ARM_PREFIX   ?= arm-none-eabi-
+ARM_GCC_LOCAL := $(firstword $(wildcard \
+  $(HOME)/.local/opt/arm-gnu-toolchain-*/bin/arm-none-eabi-gcc))
+ARM_PREFIX   ?= $(if $(ARM_GCC_LOCAL),$(patsubst %gcc,%,$(ARM_GCC_LOCAL)),arm-none-eabi-)
 CC      := $(ARM_PREFIX)gcc
 OBJCOPY := $(ARM_PREFIX)objcopy
 SIZE    := $(ARM_PREFIX)size
@@ -30,6 +32,7 @@ CSRCS := src/main.c \
   src/env_i2c.c \
   src/s3_link.c \
   src/dbg_uart.c \
+  src/syscalls.c \
   src/pdm_adf.c \
   src/sd_spool.c \
   ../common/c/v3_power.c \

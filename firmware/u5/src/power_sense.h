@@ -10,7 +10,9 @@ typedef struct {
     uint16_t vbat_mv;
     int16_t ibus_ma;
     uint16_t die_temp_c10;
-    bool charge_enabled;
+    bool charge_active;
+    bool power_good;
+    bool light_int_asserted;
     bool protection_cutoff;
     bool s3_keep_awake;
 } u5_power_sample_t;

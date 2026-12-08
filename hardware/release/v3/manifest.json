@@ -1,30 +1,52 @@
 {
   "schema": "ecocell-v3-release-manifest/1",
-  "hardware_rev": "v3.0-pilot",
+  "hardware_rev": "v3.2-engineering-candidate",
   "status": "pre-release-blocked",
-  "design_scaffold": "routed-draft",
+  "design_scaffold": "production-hardening-wip",
   "sale_allowed": false,
   "sale_markets": [],
   "sale_radio": {
-    "mcu": "ESP32-S3-WROOM-1-N8R2",
-    "lora": "RAK3172-TE",
-    "initial_profile": "us-dts-500k-sf8-rak3172te-v1"
+    "mcu": "bare ESP32-S3FH4R2; certification is not assumed",
+    "lora": "RAK3172-T-9-SM-NI; regional certification scope unverified",
+    "initial_profile": null
   },
   "engineering_only": [
     "ESP32-S3FH4R2",
-    "Ra-01SH"
+    "RAK3172-T-9-SM-NI",
+    "raw-transducer-operation"
   ],
   "generated_artifacts": [
     "electrical/ecocell-v3.kicad_sch",
     "electrical/ecocell-v3.kicad_pcb",
     "electrical/ecocell-v3.kicad_pro",
     "electrical/ecocell-v3.net",
+    "electrical/gen.kicad_sym",
+    "electrical/sym-lib-table",
+    "electrical/fp-lib-table",
+    "electrical/REFERENCE-MAP.csv",
+    "lib.pretty/README.md",
+    "lib.pretty/MIC-SMD_7P-L3.5-W2.7_MMICT5837-00-012.kicad_mod",
+    "lib.pretty/OSC-SMD_10P-L3.2-W2.5-BL_RX8130CE.kicad_mod",
+    "lib.pretty/QFN-8_HP203B.kicad_mod",
+    "lib.pretty/WIRELM-SMD_ATGM332D-6N-74.kicad_mod",
+    "lib.pretty/WSOF-6_L2.6-W1.6-P0.50-BL-EP.kicad_mod",
+    "lib.pretty/L_6.3x6.3_H3.kicad_mod",
+    "electrical/erc-report.txt",
     "electrical/ecocell-v3.dsn",
     "electrical/ecocell-v3.ses",
     "electrical/ecocell-v3-schematic.pdf",
     "electrical/ecocell-v3-cpl.csv",
     "electrical/drc-report.txt",
-    "electrical/fab/"
+    "electrical/drc-report-all.txt",
+    "electrical/drc-parity-report-all.txt",
+    "electrical/PARITY-DISPOSITIONS.csv",
+    "electrical/BOM-CONTROLLED.csv",
+    "electrical/CPL-REQUIRED.csv",
+    "quote-pack/jlcpcb/BOM.csv",
+    "quote-pack/jlcpcb/CPL.csv",
+    "electrical/fab/",
+    "mechanical/ecocell-v3-board.step",
+    "mechanical/step-export.log"
   ],
   "required_before_release": [
     "peer-reviewed-schematic-and-routed-pcb",

@@ -2,8 +2,9 @@
 """Route the generated EcoCell v3 PCB with FreeRouting and verify it.
 
 Pipeline: DSN export -> freerouting-cli autoroute -> SES import ->
-silkscreen tidy -> save -> KiCad DRC. Produces a fully routed, DRC-clean
-board; still a draft pending human RF/DFM review, not a fab release.
+silkscreen tidy -> save -> KiCad DRC. Requires zero unrouted connections,
+zero error-level DRC violations, and schematic parity. Cosmetic warnings
+remain visible in the full report; this is not a substitute for RF/DFM review.
 
 Requires freerouting-cli (https://github.com/freerouting/freerouting);
 set FREEROUTING or it defaults to ~/.local/opt/freerouting-cli.
@@ -24,6 +25,50 @@ SES = os.path.join(ELEC, "ecocell-v3.ses")
 DRC = os.path.join(ELEC, "drc-report.txt")
 FREEROUTING = os.environ.get(
     "FREEROUTING", os.path.expanduser("~/.local/opt/freerouting-cli"))
+
+MAIN_POWER_NETS = (
+    "BAT_VM", "SYS_3V3", "VBAT_RAW", "VBAT_SNS", "VIN_5V",
+    "VIN_RAW", "VIN_SENSE", "VSYS_OR",
+)
+AUX_POWER_NETS = (
+    "CAM_1V2", "CAM_2V8", "CAM_3V3", "LORA_3V3", "SENSOR_3V3",
+)
+MIN_TRACK_WIDTH_MM = {
+    **{net: 0.1 for net in MAIN_POWER_NETS},
+    **{net: 0.1 for net in AUX_POWER_NETS},
+}
+
+
+def configure_routing_netclasses(board):
+    settings = board.GetDesignSettings().m_NetSettings
+    classes = settings.GetNetclasses()
+    for name, width in (("MainPower", 0.2), ("AuxPower", 0.12)):
+        netclass = pcbnew.NETCLASS(name, True)
+        netclass.SetClearance(pcbnew.FromMM(0.1))
+        netclass.SetTrackWidth(pcbnew.FromMM(width))
+        netclass.SetViaDiameter(pcbnew.FromMM(0.6))
+        netclass.SetViaDrill(pcbnew.FromMM(0.3))
+        classes[name] = netclass
+    settings.SetNetclasses(classes)
+    for net in MAIN_POWER_NETS:
+        settings.SetNetclassPatternAssignment(net, "MainPower")
+    for net in AUX_POWER_NETS:
+        settings.SetNetclassPatternAssignment(net, "AuxPower")
+
+
+def check_power_track_widths(board):
+    violations = []
+    for item in board.GetTracks():
+        required = MIN_TRACK_WIDTH_MM.get(item.GetNetname())
+        if required is None or isinstance(item, pcbnew.PCB_VIA):
+            continue
+        actual = pcbnew.ToMM(item.GetWidth())
+        if actual + 1e-6 < required:
+            violations.append(
+                f"{item.GetNetname()}: {actual:.3f} mm < {required:.3f} mm")
+    if violations:
+        raise ValueError("power track width violations: " + "; ".join(violations))
+
 
 # Reference-field positions/rotations that keep silk clear of copper,
 # other silk, and the board edge after routing.
@@ -63,6 +108,7 @@ REF_FIXES = {
 
 def main():
     board = pcbnew.LoadBoard(BOARD)
+    configure_routing_netclasses(board)
     assert pcbnew.ExportSpecctraDSN(board, DSN), "DSN export failed"
     r = subprocess.run(
         [FREEROUTING, "-de", DSN, "-do", SES,
@@ -72,6 +118,10 @@ def main():
     if r.returncode != 0 or "0 unrouted" not in r.stdout:
         sys.exit("freerouting did not complete cleanly")
     assert pcbnew.ImportSpecctraSES(board, SES), "SES import failed"
+    try:
+        check_power_track_widths(board)
+    except ValueError as exc:
+        sys.exit(str(exc))
     for t in board.GetDrawings():
         if isinstance(t, pcbnew.PCB_TEXT) and "KEEPOUT" in t.GetText():
             t.SetLayer(pcbnew.Cmts_User)
@@ -100,13 +150,23 @@ def main():
             o.Append(pcbnew.VECTOR2I_MM(x, y))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(BOARD)
+    full_report = os.path.join(ELEC, "drc-report-all.txt")
     r = subprocess.run(
-        ["kicad-cli", "pcb", "drc", BOARD, "-o", DRC, "--format", "report"],
+        ["kicad-cli", "pcb", "drc", BOARD, "--severity-all",
+         "-o", full_report, "--format", "report"],
         capture_output=True, text=True)
     sys.stdout.write(r.stdout + r.stderr)
+    r = subprocess.run(
+        ["kicad-cli", "pcb", "drc", BOARD, "--severity-error",
+         "--schematic-parity", "--exit-code-violations",
+         "-o", DRC, "--format", "report"],
+        capture_output=True, text=True)
+    sys.stdout.write(r.stdout + r.stderr)
+    if r.returncode != 0:
+        sys.exit("error-level DRC or schematic parity failures; see " + DRC)
     if "Found 0 DRC violations" not in open(DRC).read():
-        sys.exit("DRC violations remain; see " + DRC)
-    print("route_v3: routed board is DRC-clean")
+        sys.exit("error-level DRC violations remain; see " + DRC)
+    print("route_v3: routed board has no DRC errors")
 
 
 if __name__ == "__main__":

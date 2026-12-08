@@ -76,47 +76,47 @@
       (place U5 58000 -45000 front 0 (PN STM32U575ZGT6))
     )
     (component "microSD_HC_Molex_104031-0811"
-      (place J_SD 44000 -72000 front 180 (PN microSD))
+      (place J4 44000 -72000 front 180 (PN microSD))
     )
     (component ""
-      (place J_CAM 8000 -45000 front 0 (PN "OV2640 FPC"))
+      (place J5 8000 -45000 front 0 (PN "OV2640 FPC"))
     )
     (component ::1
-      (place U_BARO 36000 -55000 front 0 (PN HP203B))
+      (place U17 36000 -55000 front 0 (PN HP203B))
     )
     (component ::2
-      (place J_C4D 104000 -52000 front 0 (PN "C4D/CTD 6P"))
+      (place J7 104000 -52000 front 0 (PN "C4D/CTD 6P"))
     )
     (component ::3
-      (place U_CHG 84000 -58000 front 0 (PN CN3165))
-      (place L_PWR 76000 -51000 front 0 (PN PWR))
+      (place U10 84000 -58000 front 0 (PN CN3165))
+      (place L1 76000 -51000 front 0 (PN PWR))
       (place U_OR1 62000 -58000 front 0 (PN LM66100))
-      (place U_PWR 70000 -58000 front 0 (PN TPS63802DLAR))
+      (place U11 70000 -58000 front 0 (PN TPS63802DLAR))
     )
     (component L_0603_1608Metric
       (place L1 10000 -9500 front 0 (PN 24nH))
     )
     (component ::4
-      (place TP_U5 55000 -30000 front 0 (PN "U5 SWD/UART"))
-      (place TP_S3 46000 -26000 front 0 (PN "S3 UART/BOOT"))
-      (place TP_PWR 76000 -47000 front 0 (PN "POWER TEST"))
+      (place TP1 55000 -30000 front 0 (PN "U5 SWD/UART"))
+      (place TP3 46000 -26000 front 0 (PN "S3 UART/BOOT"))
+      (place TP2 76000 -47000 front 0 (PN "POWER TEST"))
     )
     (component ::5
-      (place J_BAT 82000 -72000 front 0 (PN "BAT+NTC 3P"))
+      (place J3 82000 -72000 front 0 (PN "BAT+NTC 3P"))
     )
     (component ::6
       (place MK1 20000 -55000 front 0 (PN T5837))
-      (place U_LIGHT 44000 -55000 front 0 (PN BH1730FVC))
+      (place U18 44000 -55000 front 0 (PN BH1730FVC))
     )
     (component ::7
-      (place J_ANT_LORA 106000 -5000 front 0 (PN "IPEX - RF pad antenna"))
-      (place J_S3_ANT 6500 -4000 front 0 (PN "IPEX 2.4GHz"))
+      (place J9 106000 -5000 front 0 (PN "IPEX - RF pad antenna"))
+      (place J10 6500 -4000 front 0 (PN "IPEX 2.4GHz"))
     )
     (component D_SMA
       (place D1 8000 -66000 front 0 (PN SMAJ5.0A))
     )
     (component "SOT-23-5"
-      (place U_ISNS 52000 -62000 front 0 (PN INA180))
+      (place U13 52000 -62000 front 0 (PN INA180))
     )
     (component C_0805_2012Metric
       (place C22 63000 -64500 front 0 (PN 22uF))
@@ -132,37 +132,37 @@
       (place F1 14000 -66000 front 0 (PN 0.75A))
     )
     (component ::8
-      (place J_SOLAR 70000 -72000 front 0 (PN "SOLAR 2P"))
+      (place J2 70000 -72000 front 0 (PN "SOLAR 2P"))
     )
     (component RAK3172
-      (place U_LORA 94000 -12000 front 180 (PN "RAK3172-T-9-SM-NI"))
+      (place U9 94000 -12000 front 180 (PN "RAK3172-T-9-SM-NI"))
     )
     (component "SOIC-8_3.9x4.9mm_P1.27mm"
       (place U_AFE1 82000 -42000 front 90 (PN TLV9062))
     )
     (component ::9
-      (place J_HYD 104000 -42000 front 0 (PN "HYD/ULTRA 4P"))
+      (place J6 104000 -42000 front 0 (PN "HYD/ULTRA 4P"))
     )
     (component "Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
-      (place U_ENV 29000 -55000 front 0 (PN "SHT40-AD1B-R2"))
+      (place U16 29000 -55000 front 0 (PN "SHT40-AD1B-R2"))
     )
     (component ::10
-      (place U_GNSS 58000 -14000 front 0 (PN "ATGM332D-6N-74"))
+      (place U15 58000 -14000 front 0 (PN "ATGM332D-6N-74"))
     )
     (component ::11
-      (place U_RTC 38000 -50000 front 0 (PN RX8900CE))
+      (place U14 38000 -50000 front 0 (PN RX8900CE))
     )
     (component ::12
-      (place J_PIR 18000 -52000 front 0 (PN "PIR 3P"))
+      (place J8 18000 -52000 front 0 (PN "PIR 3P"))
     )
     (component "Crystal_SMD_3225-4Pin_3.2x2.5mm"
       (place Y1 14000 -7500 front 0 (PN 40MHz))
     )
     (component "SOT-23-6"
-      (place U_BPROT 94000 -58000 front 0 (PN XB8089AF))
+      (place U12 94000 -58000 front 0 (PN XB8089AF))
     )
     (component ::13
-      (place J_USB 18000 -72000 front 0 (PN "USB-C 6P"))
+      (place J1 18000 -72000 front 0 (PN "USB-C 6P"))
     )
     (component "QFN-56-1EP_7x7mm_P0.4mm_EP4x4mm"
       (place U_S3 16000 -15000 front 0 (PN "ESP32-S3FH4R2"))
@@ -927,24 +927,24 @@
   (network
     (net SYS_3V3
       (pins C8-1 R7-1 U5-6 U5-17 U5-32 U5-33 U5-39 U5-52 U5-62 U5-72 U5-84 U5-95 U5-106
-        U5-108 U5-121 U5-131 U5-144 J_SD-4 C10-1 C5-1 C29-1 C3-1 R5-2 C11-1 TP_U5-1
-        C27-1 C25-1 U_ISNS-1 C22-1 C28-1 C7-1 R6-2 C12-1 U_PWR-5 TP_S3-1 C23-1 C6-1
-        C30-1 C2-1 C1-1 R8-1 C31-1 U_RTC-1 C26-1 TP_PWR-6 C4-1 U_S3-2 U_S3-3 U_S3-20
+        U5-108 U5-121 U5-131 U5-144 J4-4 C10-1 C5-1 C29-1 C3-1 R5-2 C11-1 TP1-1
+        C27-1 C25-1 U13-1 C22-1 C28-1 C7-1 R6-2 C12-1 U11-5 TP3-1 C23-1 C6-1
+        C30-1 C2-1 C1-1 R8-1 C31-1 U14-1 C26-1 TP2-6 C4-1 U_S3-2 U_S3-3 U_S3-20
         U_S3-29 U_S3-46 U_S3-55 U_S3-56)
     )
     (net GND
       (pins C8-2 R9-2 U5-16 U5-30 U5-31 U5-38 U5-48 U5-51 U5-61 U5-71 U5-83 U5-94
-        U5-107 U5-120 U5-130 U5-138 U5-143 J_SD-6 C10-2 C5-2 C29-2 C3-2 C15-2 U_BARO-2
-        R3-2 C17-2 J_C4D-6 C11-2 U_CHG-2 TP_U5-2 J_BAT-2 C27-2 MK1-2 MK1-5 C25-2 R4-2
-        J_ANT_LORA-2 C34-2 D1-1 U_LIGHT-2 U_ISNS-2 C22-2 C18-2 U_OR1-3 U_OR1-5 C28-2
-        R1-2 C14-2 C7-2 J_SOLAR-2 C12-2 U_LORA-11 U_LORA-17 U_LORA-18 U_LORA-23 U_LORA-28
-        R10-2 C16-2 C33-2 C9-2 U_AFE1-4 U_PWR-2 C20-2 R2-2 TP_S3-2 C23-2 C6-2 J_HYD-4
-        C30-2 C2-2 C1-2 C19-2 C24-2 U_ENV-4 C31-2 U_GNSS-2 U_RTC-2 J_PIR-2 C26-2 TP_PWR-2
-        Y1-2 Y1-4 C32-2 C4-2 U_BPROT-2 U_BPROT-5 J_USB-6 U_S3-57 C13-2 J_S3_ANT-2
+        U5-107 U5-120 U5-130 U5-138 U5-143 J4-6 C10-2 C5-2 C29-2 C3-2 C15-2 U17-2
+        R3-2 C17-2 J7-6 C11-2 U10-2 TP1-2 J3-2 C27-2 MK1-2 MK1-5 C25-2 R4-2
+        J9-2 C34-2 D1-1 U18-2 U13-2 C22-2 C18-2 U_OR1-3 U_OR1-5 C28-2
+        R1-2 C14-2 C7-2 J2-2 C12-2 U9-11 U9-17 U9-18 U9-23 U9-28
+        R10-2 C16-2 C33-2 C9-2 U_AFE1-4 U11-2 C20-2 R2-2 TP3-2 C23-2 C6-2 J6-4
+        C30-2 C2-2 C1-2 C19-2 C24-2 U16-4 C31-2 U15-2 U14-2 J8-2 C26-2 TP2-2
+        Y1-2 Y1-4 C32-2 C4-2 U12-2 U12-5 J1-6 U_S3-57 C13-2 J10-2
         C21-2)
     )
     (net S3_EN
-      (pins R7-2 C34-1 TP_S3-3 U_S3-4)
+      (pins R7-2 C34-1 TP3-3 U_S3-4)
     )
     (net S3_STRAP45
       (pins R9-1 U_S3-51)
@@ -968,7 +968,7 @@
       (pins U5-7)
     )
     (net RTC_FOUT
-      (pins U5-8 U_RTC-5)
+      (pins U5-8 U14-5)
     )
     (net NC_U5_9
       (pins U5-9)
@@ -1013,25 +1013,25 @@
       (pins U5-24)
     )
     (net U5_NRST
-      (pins U5-25 TP_U5-5)
+      (pins U5-25 TP1-5)
     )
     (net HYDRO_AIN
-      (pins U5-26 U_AFE1-2 J_HYD-1)
+      (pins U5-26 U_AFE1-2 J6-1)
     )
     (net ULTRA_AIN
-      (pins U5-27 U_AFE1-1 J_HYD-2)
+      (pins U5-27 U_AFE1-1 J6-2)
     )
     (net C4D_P
-      (pins U5-28 J_C4D-1 U_AFE1-5)
+      (pins U5-28 J7-1 U_AFE1-5)
     )
     (net C4D_N
-      (pins U5-29 J_C4D-2 U_AFE1-6)
+      (pins U5-29 J7-2 U_AFE1-6)
     )
     (net GNSS_1PPS
-      (pins U5-34 U_GNSS-5)
+      (pins U5-34 U15-5)
     )
     (net RTC_INT
-      (pins U5-35 U_RTC-6)
+      (pins U5-35 U14-6)
     )
     (net U5_S3_TX
       (pins U5-36 U_S3-47)
@@ -1055,10 +1055,10 @@
       (pins U5-44)
     )
     (net IBUS_ADC
-      (pins U5-45 U_ISNS-3)
+      (pins U5-45 U13-3)
     )
     (net PIR_WAKE
-      (pins U5-46 J_PIR-3 U_S3-37)
+      (pins U5-46 J8-3 U_S3-37)
     )
     (net BAT_CUT_EN
       (pins U5-47 U_OR1-4)
@@ -1130,7 +1130,7 @@
       (pins U5-76)
     )
     (net U5_UART_TX
-      (pins U5-77 TP_U5-6)
+      (pins U5-77 TP1-6)
     )
     (net U5_UART_RX
       (pins U5-78)
@@ -1169,10 +1169,10 @@
       (pins U5-91)
     )
     (net GNSS_TX
-      (pins U5-92 U_GNSS-3)
+      (pins U5-92 U15-3)
     )
     (net GNSS_RX
-      (pins U5-93 U_GNSS-4)
+      (pins U5-93 U15-4)
     )
     (net NC_U5_96
       (pins U5-96)
@@ -1181,19 +1181,19 @@
       (pins U5-97)
     )
     (net SDMMC_D0
-      (pins U5-98 J_SD-7)
+      (pins U5-98 J4-7)
     )
     (net SDMMC_D1
-      (pins U5-99 J_SD-8)
+      (pins U5-99 J4-8)
     )
     (net SD_CD
-      (pins U5-100 J_SD-9)
+      (pins U5-100 J4-9)
     )
     (net U5_RAK_TX
-      (pins U5-101 U_LORA-2)
+      (pins U5-101 U9-2)
     )
     (net U5_RAK_RX
-      (pins U5-102 U_LORA-1)
+      (pins U5-102 U9-1)
     )
     (net NC_U5_103
       (pins U5-103)
@@ -1202,22 +1202,22 @@
       (pins U5-104)
     )
     (net SWDIO
-      (pins U5-105 TP_U5-3)
+      (pins U5-105 TP1-3)
     )
     (net SWCLK
-      (pins U5-109 TP_U5-4)
+      (pins U5-109 TP1-4)
     )
     (net NC_U5_110
       (pins U5-110)
     )
     (net SDMMC_D2
-      (pins U5-111 J_SD-1)
+      (pins U5-111 J4-1)
     )
     (net SDMMC_D3
-      (pins U5-112 J_SD-2)
+      (pins U5-112 J4-2)
     )
     (net SDMMC_CK
-      (pins U5-113 J_SD-5)
+      (pins U5-113 J4-5)
     )
     (net NC_U5_114
       (pins U5-114)
@@ -1226,7 +1226,7 @@
       (pins U5-115)
     )
     (net SDMMC_CMD
-      (pins U5-116 J_SD-3)
+      (pins U5-116 J4-3)
     )
     (net NC_U5_117
       (pins U5-117)
@@ -1280,10 +1280,10 @@
       (pins U5-137)
     )
     (net I2C_ENV_SCL
-      (pins U5-139 U_BARO-4 J_C4D-4 U_LIGHT-4 R6-1 U_ENV-2 U_RTC-4)
+      (pins U5-139 U17-4 J7-4 U18-4 R6-1 U16-2 U14-4)
     )
     (net I2C_ENV_SDA
-      (pins U5-140 R5-1 U_BARO-3 J_C4D-3 U_LIGHT-3 U_ENV-1 U_RTC-3)
+      (pins U5-140 R5-1 U17-3 J7-3 U18-3 U16-1 U14-3)
     )
     (net NC_U5_141
       (pins U5-141)
@@ -1292,65 +1292,65 @@
       (pins U5-142)
     )
     (net NC_J_SD_10
-      (pins J_SD-10)
+      (pins J4-10)
     )
     (net NC_J_SD_SH
-      (pins J_SD-SH J_SD-SH@1 J_SD-SH@2 J_SD-SH@3)
+      (pins J4-SH J4-SH@1 J4-SH@2 J4-SH@3)
     )
     (net SENSOR_3V3
-      (pins C15-1 U_BARO-1 C17-1 J_C4D-5 MK1-1 U_LIGHT-1 C18-1 C14-1 C16-1 U_AFE1-7
-        J_HYD-3 C19-1 U_ENV-3 U_GNSS-1 J_PIR-1)
+      (pins C15-1 U17-1 C17-1 J7-5 MK1-1 U18-1 C18-1 C14-1 C16-1 U_AFE1-7
+        J6-3 C19-1 U16-3 U15-1 J8-1)
     )
     (net CAM_D0
-      (pins J_CAM-1 U_S3-9)
+      (pins J5-1 U_S3-9)
     )
     (net CAM_D1
-      (pins J_CAM-2 U_S3-10)
+      (pins J5-2 U_S3-10)
     )
     (net CAM_D2
-      (pins J_CAM-3 U_S3-11)
+      (pins J5-3 U_S3-11)
     )
     (net CAM_D3
-      (pins J_CAM-4 U_S3-12)
+      (pins J5-4 U_S3-12)
     )
     (net CAM_D4
-      (pins J_CAM-5 U_S3-21)
+      (pins J5-5 U_S3-21)
     )
     (net CAM_D5
-      (pins J_CAM-6 U_S3-22)
+      (pins J5-6 U_S3-22)
     )
     (net CAM_D6
-      (pins J_CAM-7 U_S3-23)
+      (pins J5-7 U_S3-23)
     )
     (net CAM_D7
-      (pins J_CAM-8 U_S3-24)
+      (pins J5-8 U_S3-24)
     )
     (net CAM_XCLK
-      (pins J_CAM-9 U_S3-13)
+      (pins J5-9 U_S3-13)
     )
     (net CAM_PCLK
-      (pins J_CAM-10 U_S3-16)
+      (pins J5-10 U_S3-16)
     )
     (net CAM_VSYNC
-      (pins J_CAM-11 U_S3-17)
+      (pins J5-11 U_S3-17)
     )
     (net CAM_HREF
-      (pins J_CAM-12 U_S3-18)
+      (pins J5-12 U_S3-18)
     )
     (net NTC_BAT
-      (pins R3-1 U_CHG-4 J_BAT-3)
+      (pins R3-1 U10-4 J3-3)
     )
     (net VIN_5V
-      (pins U_CHG-1 F1-2 C20-1 TP_PWR-1 C21-1)
+      (pins U10-1 F1-2 C20-1 TP2-1 C21-1)
     )
     (net VBAT_PROT
-      (pins U_CHG-3 U_OR1-1 TP_PWR-4 U_BPROT-3 U_BPROT-6)
+      (pins U10-3 U_OR1-1 TP2-4 U12-3 U12-6)
     )
     (net CHG_STAT
-      (pins U_CHG-5)
+      (pins U10-5)
     )
     (net ISET
-      (pins U_CHG-6 R4-1)
+      (pins U10-6 R4-1)
     )
     (net S3_XTAL_P
       (pins L1-1 U_S3-54)
@@ -1359,115 +1359,115 @@
       (pins L1-2 Y1-1 C32-1)
     )
     (net VBAT_RAW
-      (pins J_BAT-1 C24-1 TP_PWR-3 U_BPROT-1)
+      (pins J3-1 C24-1 TP2-3 U12-1)
     )
     (net SW_A
-      (pins L_PWR-1 U_PWR-3)
+      (pins L1-1 U11-3)
     )
     (net SW_B
-      (pins L_PWR-2 U_PWR-4)
+      (pins L1-2 U11-4)
     )
     (net NC_L_PWR_3
-      (pins L_PWR-3)
+      (pins L1-3)
     )
     (net NC_L_PWR_4
-      (pins L_PWR-4)
+      (pins L1-4)
     )
     (net NC_L_PWR_5
-      (pins L_PWR-5)
+      (pins L1-5)
     )
     (net NC_L_PWR_6
-      (pins L_PWR-6)
+      (pins L1-6)
     )
     (net LORA_RF
-      (pins J_ANT_LORA-1 U_LORA-12)
+      (pins J9-1 U9-12)
     )
     (net VIN_RAW
-      (pins D1-2 F1-1 J_SOLAR-1 J_USB-1)
+      (pins D1-2 F1-1 J2-1 J1-1)
     )
     (net LIGHT_INT
-      (pins U_LIGHT-5)
+      (pins U18-5)
     )
     (net VIN_SENSE
-      (pins U_ISNS-4)
+      (pins U13-4)
     )
     (net VSYS_OR
-      (pins U_ISNS-5 U_OR1-2 U_OR1-6 U_PWR-1 TP_PWR-5)
+      (pins U13-5 U_OR1-2 U_OR1-6 U11-1 TP2-5)
     )
     (net CC1_RD
-      (pins R1-1 J_USB-4)
+      (pins R1-1 J1-4)
     )
     (net NC_U_LORA_3
-      (pins U_LORA-3)
+      (pins U9-3)
     )
     (net S3_RAK_RX
-      (pins U_LORA-4 U_S3-15)
+      (pins U9-4 U_S3-15)
     )
     (net S3_RAK_TX
-      (pins U_LORA-5 U_S3-14)
+      (pins U9-5 U_S3-14)
     )
     (net NC_U_LORA_6
-      (pins U_LORA-6)
+      (pins U9-6)
     )
     (net NC_U_LORA_7
-      (pins U_LORA-7)
+      (pins U9-7)
     )
     (net NC_U_LORA_8
-      (pins U_LORA-8)
+      (pins U9-8)
     )
     (net NC_U_LORA_9
-      (pins U_LORA-9)
+      (pins U9-9)
     )
     (net NC_U_LORA_10
-      (pins U_LORA-10)
+      (pins U9-10)
     )
     (net NC_U_LORA_13
-      (pins U_LORA-13)
+      (pins U9-13)
     )
     (net NC_U_LORA_14
-      (pins U_LORA-14)
+      (pins U9-14)
     )
     (net NC_U_LORA_15
-      (pins U_LORA-15)
+      (pins U9-15)
     )
     (net NC_U_LORA_16
-      (pins U_LORA-16)
+      (pins U9-16)
     )
     (net NC_U_LORA_19
-      (pins U_LORA-19)
+      (pins U9-19)
     )
     (net NC_U_LORA_20
-      (pins U_LORA-20)
+      (pins U9-20)
     )
     (net RAK_BOOT
-      (pins U_LORA-21)
+      (pins U9-21)
     )
     (net RAK_RST
-      (pins U_LORA-22)
+      (pins U9-22)
     )
     (net LORA_3V3
-      (pins U_LORA-24 C13-1)
+      (pins U9-24 C13-1)
     )
     (net NC_U_LORA_25
-      (pins U_LORA-25)
+      (pins U9-25)
     )
     (net NC_U_LORA_26
-      (pins U_LORA-26)
+      (pins U9-26)
     )
     (net NC_U_LORA_27
-      (pins U_LORA-27)
+      (pins U9-27)
     )
     (net NC_U_LORA_29
-      (pins U_LORA-29)
+      (pins U9-29)
     )
     (net NC_U_LORA_30
-      (pins U_LORA-30)
+      (pins U9-30)
     )
     (net NC_U_LORA_31
-      (pins U_LORA-31)
+      (pins U9-31)
     )
     (net NC_U_LORA_32
-      (pins U_LORA-32)
+      (pins U9-32)
     )
     (net S3_STRAP46
       (pins R10-1 U_S3-52)
@@ -1479,37 +1479,37 @@
       (pins U_AFE1-3)
     )
     (net PWR_PG
-      (pins U_PWR-6)
+      (pins U11-6)
     )
     (net CC2_RD
-      (pins R2-1 J_USB-5)
+      (pins R2-1 J1-5)
     )
     (net S3_BOOT
-      (pins TP_S3-4 R8-2 U_S3-5)
+      (pins TP3-4 R8-2 U_S3-5)
     )
     (net S3_UART_TX
-      (pins TP_S3-5 U_S3-49)
+      (pins TP3-5 U_S3-49)
     )
     (net S3_UART_RX
-      (pins TP_S3-6 U_S3-50)
+      (pins TP3-6 U_S3-50)
     )
     (net GNSS_ANT
-      (pins U_GNSS-6)
+      (pins U15-6)
     )
     (net S3_RF_IN
       (pins R11-1 U_S3-1)
     )
     (net S3_RF
-      (pins R11-2 J_S3_ANT-1)
+      (pins R11-2 J10-1)
     )
     (net NTC_PROT
-      (pins U_BPROT-4)
+      (pins U12-4)
     )
     (net USB_DP
-      (pins J_USB-2 U_S3-26)
+      (pins J1-2 U_S3-26)
     )
     (net USB_DM
-      (pins J_USB-3 U_S3-25)
+      (pins J1-3 U_S3-25)
     )
     (net NC_U_S3_6
       (pins U_S3-6)

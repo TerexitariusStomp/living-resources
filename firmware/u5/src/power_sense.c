@@ -15,8 +15,8 @@
 #define VBAT_ADC_CHANNEL   ADC_CHANNEL_13   /* PC4 */
 #define IBUS_ADC_CHANNEL   ADC_CHANNEL_14   /* PC5 */
 #define VBAT_DIVIDER_X2    2u               /* 100k/100k divider */
-#define INA180_GAIN_MV_PER_V 20u            /* INA180A1 */
-#define SHUNT_MILLIOHM     10u
+#define INA180_GAIN_MV_PER_V 200u           /* INA180A4 */
+#define SHUNT_MILLIOHM     20u
 
 static ADC_HandleTypeDef u5_adc;
 
@@ -49,7 +49,11 @@ bool u5_power_sense_init(void)
     u5_adc.Init.OversamplingMode = DISABLE;
     u5_adc.Init.LeftBitShift = ADC_LEFTBITSHIFT_NONE;
     u5_adc.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DR;
-    return HAL_ADC_Init(&u5_adc) == HAL_OK;
+    if (HAL_ADC_Init(&u5_adc) != HAL_OK) {
+        return false;
+    }
+    return HAL_ADCEx_Calibration_Start(&u5_adc, ADC_CALIB_OFFSET,
+                                       ADC_SINGLE_ENDED) == HAL_OK;
 }
 
 static uint16_t adc_read_counts(uint32_t channel)
@@ -82,9 +86,16 @@ bool u5_power_sense_sample(u5_power_sample_t *s)
     uint32_t v_mv = ((uint32_t)vbat * 3300u) / 4095u;
     s->vbat_mv = (uint16_t)(v_mv * VBAT_DIVIDER_X2);
     uint32_t i_mv = ((uint32_t)ibus * 3300u) / 4095u;
-    /* INA180 output volts = I * Rshunt * gain; VREF bidirectional midrail. */
-    s->ibus_ma = (int16_t)(((int32_t)i_mv - 1650) * 1000 /
+    /* INA180A4 is unidirectional: Vout = I * 20mR * 200, so 4mV/mA.
+     * v3.2 protection cutoff is autonomous hardware and is not directly
+     * visible here; a collapsed battery/rail is detected through the ADC and
+     * power-good input instead. */
+    s->ibus_ma = (int16_t)((int32_t)i_mv * 1000 /
                            ((int32_t)SHUNT_MILLIOHM * INA180_GAIN_MV_PER_V));
+    s->power_good = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1) == GPIO_PIN_SET;
+    s->charge_active = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_7) == GPIO_PIN_RESET;
+    s->light_int_asserted = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_10) == GPIO_PIN_RESET;
+    s->protection_cutoff = false;
     return true;
 }
 

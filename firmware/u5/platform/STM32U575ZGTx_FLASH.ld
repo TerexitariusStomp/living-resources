@@ -17,6 +17,12 @@ MEMORY
   SRAM4  (xrw) : ORIGIN = 0x28000000, LENGTH = 16K
 }
 
+PHDRS
+{
+  flash PT_LOAD FLAGS(5);  /* read + execute */
+  ram   PT_LOAD FLAGS(6);  /* read + write */
+}
+
 SECTIONS
 {
   .isr_vector :
@@ -24,7 +30,7 @@ SECTIONS
     . = ALIGN(4);
     KEEP(*(.isr_vector))
     . = ALIGN(4);
-  } >FLASH
+  } >FLASH :flash
 
   .text :
   {
@@ -33,51 +39,51 @@ SECTIONS
     KEEP(*(.init)) KEEP(*(.fini))
     . = ALIGN(4);
     _etext = .;
-  } >FLASH
+  } >FLASH :flash
 
   .rodata :
   {
     . = ALIGN(4);
     *(.rodata) *(.rodata*)
     . = ALIGN(4);
-  } >FLASH
+  } >FLASH :flash
 
-  .ARM.extab : { *(.ARM.extab* .gnu.linkonce.armextab.*) } >FLASH
+  .ARM.extab : { *(.ARM.extab* .gnu.linkonce.armextab.*) } >FLASH :flash
   .ARM :
   {
     __exidx_start = .;
     *(.ARM.exidx*)
     __exidx_end = .;
-  } >FLASH
+  } >FLASH :flash
 
   .preinit_array :
   {
     PROVIDE_HIDDEN(__preinit_array_start = .);
     KEEP(*(.preinit_array*))
     PROVIDE_HIDDEN(__preinit_array_end = .);
-  } >FLASH
+  } >FLASH :flash
   .init_array :
   {
     PROVIDE_HIDDEN(__init_array_start = .);
     KEEP(*(SORT(.init_array.*))) KEEP(*(.init_array*))
     PROVIDE_HIDDEN(__init_array_end = .);
-  } >FLASH
+  } >FLASH :flash
   .fini_array :
   {
     PROVIDE_HIDDEN(__fini_array_start = .);
     KEEP(*(SORT(.fini_array.*))) KEEP(*(.fini_array*))
     PROVIDE_HIDDEN(__fini_array_end = .);
-  } >FLASH
+  } >FLASH :flash
 
   _sidata = LOADADDR(.data);
   .data :
   {
     . = ALIGN(4);
     _sdata = .;
-    *(.data) *(.data*) *(.RamFunc) *(.RamFunc*)
+    *(.data) *(.data*)
     . = ALIGN(4);
     _edata = .;
-  } >RAM AT> FLASH
+  } >RAM AT> FLASH :ram
 
   .bss :
   {
@@ -88,9 +94,9 @@ SECTIONS
     . = ALIGN(4);
     _ebss = .;
     __bss_end__ = _ebss;
-  } >RAM
+  } >RAM :ram
 
-  ._user_heap_stack :
+  ._user_heap_stack (NOLOAD) :
   {
     . = ALIGN(8);
     PROVIDE(end = .);
@@ -98,14 +104,14 @@ SECTIONS
     . = . + _Min_Heap_Size;
     . = . + _Min_Stack_Size;
     . = ALIGN(8);
-  } >RAM
+  } >RAM :NONE
 
   .sram4 (NOLOAD) :
   {
     . = ALIGN(4);
     *(.sram4) *(.sram4*)
     . = ALIGN(4);
-  } >SRAM4
+  } >SRAM4 :NONE
 
   /DISCARD/ : { libc.a(*) libm.a(*) libgcc.a(*) }
 

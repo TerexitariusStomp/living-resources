@@ -6,6 +6,7 @@ not routed and is not a fabrication output. Logical schematic/net files carry
 the connectivity intent until the reviewed pin map and routing pass lands.
 """
 
+import csv
 import os
 import pcbnew
 from pcbnew import VECTOR2I_MM
@@ -15,6 +16,14 @@ OUT = os.path.normpath(os.path.join(
     HERE, "..", "..", "hardware", "release", "v3", "electrical",
     "ecocell-v3.kicad_pcb"))
 FPLIB = "/usr/share/kicad/footprints"
+REFERENCE_MAP_PATH = os.path.normpath(os.path.join(
+    HERE, "..", "..", "hardware", "release", "v3", "electrical",
+    "REFERENCE-MAP.csv"))
+with open(REFERENCE_MAP_PATH, newline="") as f:
+    REFERENCE_MAP = {
+        row["LegacyRef"]: row["Reference"]
+        for row in csv.DictReader(f)
+    }
 BOARD_W, BOARD_H = 110.0, 80.0
 
 board = pcbnew.NewBoard(os.path.abspath(OUT))
@@ -86,7 +95,13 @@ def note(text, x, y):
 
 
 def load(libdir, fpname, ref, value, pos, rot=0.0, pin_nets=None):
+    ref = REFERENCE_MAP.get(ref, ref)
     fp = pcbnew.FootprintLoad(os.path.join(FPLIB, libdir), fpname)
+    nickname = "EcoCell" if os.path.basename(libdir) == "lib.pretty" else \
+        os.path.basename(libdir).removesuffix(".pretty")
+    fpid = fp.GetFPID()
+    fpid.SetLibNickname(pcbnew.UTF8(nickname))
+    fpid.SetLibItemName(pcbnew.UTF8(fpname))
     fp.SetReference(ref); fp.SetValue(value)
     fp.SetPosition(VECTOR2I_MM(*pos))
     if rot: fp.SetOrientationDegrees(rot)
@@ -98,6 +113,7 @@ def load(libdir, fpname, ref, value, pos, rot=0.0, pin_nets=None):
 
 
 def box_fp(ref, value, pos, width=6.0, height=3.0, pads=6, pin_nets=None):
+    ref = REFERENCE_MAP.get(ref, ref)
     fp = pcbnew.FOOTPRINT(board)
     fp.SetReference(ref); fp.SetValue(value)
     for i in range(pads):
@@ -190,7 +206,8 @@ try_load("Package_TO_SOT_SMD.pretty", "SOT-363_SC-70-6",
          "U_OR1", "LM66100", (62, 58), pin_nets={"1":"VBAT_RAW","2":"GND","3":"BAT_CUT_EN","4":"GND","5":"GND","6":"VSYS_OR"})
 try_load("Package_TO_SOT_SMD.pretty", "SOT-23-5",
          "U_ISNS", "INA180", (52, 62), pin_nets={"1":"IBUS_ADC","2":"GND","3":"VSYS_OR","4":"VIN_SENSE","5":"SYS_3V3"})
-try_load("Inductor_SMD.pretty", "L_6.3x6.3_H3",
+try_load(os.path.join(HERE, "..", "..", "hardware", "release", "v3",
+                      "lib.pretty"), "L_6.3x6.3_H3",
          "L_PWR", "PWR", (76, 51), pin_nets={"1":"SW_A","2":"SW_B"})
 
 # Sensors and analog front end.

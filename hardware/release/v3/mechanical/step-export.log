@@ -1,0 +1,45 @@
+Could not add 3D model for L1.
+File not found: ${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_6.3x6.3_H3.step
+Could not add 3D model for U18.
+File not found: exotics.3dshapes/WSOF-6_L1.6-W2.6-H0.8-P0.50.wrl
+Could not add 3D model for U15.
+File not found: exotics.3dshapes/WIRELM-SMD_ATGM332D-6N-74.wrl
+Could not add 3D model for U12.
+File not found: ${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.514x3.2mm.step
+Could not add 3D model for U16.
+File not found: ${KICAD10_3DMODEL_DIR}/Sensor_Humidity.3dshapes/Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad.step
+Could not add 3D model for U9.
+File not found: ${KICAD10_3DMODEL_DIR}/RF_Module.3dshapes/RAK3172.step
+Could not add 3D model for J2.
+File not found: ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical.step
+Could not add 3D model for U17.
+File not found: exotics.3dshapes/QFN-8_L3.8-W3.6-H1.2-P0.9.wrl
+Could not add 3D model for J3.
+File not found: ${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical.step
+Could not add 3D model for J4.
+File not found: ${KICAD10_3DMODEL_DIR}/Connector_Card.3dshapes/microSD_HC_Molex_104031-0811.step
+Could not add 3D model for U14.
+File not found: exotics.3dshapes/OSC-SMD_10P-L3.2-W2.5-BL_RX8130CE.wrl
+Could not add 3D model for J5.
+File not found: ${KICAD10_3DMODEL_DIR}/Connector_FFC-FPC.3dshapes/Amphenol_F32R-1A7x1-11024_1x24-1MP_P0.5mm_Horizontal.step
+Could not add 3D model for U10.
+File not found: ${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.514x3.2mm.step
+Could not add 3D model for MK1.
+File not found: ${KICAD10_3DMODEL_DIR}/Sensor_Audio.3dshapes/Knowles_LGA-5_3.5x2.65mm.step
+Could not add 3D model for J1.
+File not found: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step
+STEP file '/home/shredder/Documents/living-resources/hardware/release/v3/mechanical/ecocell-v3-board.step' created.
+
+Export time 1.752 s
+10:25:57 PM: Debug: Adding duplicate image handler for 'PNG file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'JPEG file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'TIFF file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'GIF file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'PNM file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'PCX file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'IFF file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'Windows icon file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'Windows cursor file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'TGA file'
+10:25:57 PM: Debug: Adding duplicate image handler for 'XPM file'

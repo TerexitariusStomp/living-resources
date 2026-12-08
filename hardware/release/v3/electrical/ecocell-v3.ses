@@ -47,47 +47,47 @@
       (place U5 580000 -450000 front 0)
     )
     (component "microSD_HC_Molex_104031-0811"
-      (place "J_SD" 440000 -720000 front 180)
+      (place "J4" 440000 -720000 front 180)
     )
     (component ""
-      (place "J_CAM" 80000 -450000 front 0)
+      (place "J5" 80000 -450000 front 0)
     )
     (component ::1
-      (place "U_BARO" 360000 -550000 front 0)
+      (place "U17" 360000 -550000 front 0)
     )
     (component ::2
-      (place "J_C4D" 1040000 -520000 front 0)
+      (place "J7" 1040000 -520000 front 0)
     )
     (component ::3
-      (place "L_PWR" 760000 -510000 front 0)
-      (place "U_CHG" 840000 -580000 front 0)
+      (place "L1" 760000 -510000 front 0)
+      (place "U10" 840000 -580000 front 0)
       (place "U_OR1" 620000 -580000 front 0)
-      (place "U_PWR" 700000 -580000 front 0)
+      (place "U11" 700000 -580000 front 0)
     )
     (component "L_0603_1608Metric"
       (place L1 100000 -95000 front 0)
     )
     (component ::4
-      (place "TP_PWR" 760000 -470000 front 0)
-      (place "TP_S3" 460000 -260000 front 0)
-      (place "TP_U5" 550000 -300000 front 0)
+      (place "TP2" 760000 -470000 front 0)
+      (place "TP3" 460000 -260000 front 0)
+      (place "TP1" 550000 -300000 front 0)
     )
     (component ::5
-      (place "J_BAT" 820000 -720000 front 0)
+      (place "J3" 820000 -720000 front 0)
     )
     (component ::6
       (place MK1 200000 -550000 front 0)
-      (place "U_LIGHT" 440000 -550000 front 0)
+      (place "U18" 440000 -550000 front 0)
     )
     (component ::7
-      (place "J_ANT_LORA" 1060000 -50000 front 0)
-      (place "J_S3_ANT" 65000 -40000 front 0)
+      (place "J9" 1060000 -50000 front 0)
+      (place "J10" 65000 -40000 front 0)
     )
     (component "D_SMA"
       (place D1 80000 -660000 front 0)
     )
     (component "SOT-23-5"
-      (place "U_ISNS" 520000 -620000 front 0)
+      (place "U13" 520000 -620000 front 0)
     )
     (component "C_0805_2012Metric"
       (place C12 360000 -260000 front 0)
@@ -103,37 +103,37 @@
       (place F1 140000 -660000 front 0)
     )
     (component ::8
-      (place "J_SOLAR" 700000 -720000 front 0)
+      (place "J2" 700000 -720000 front 0)
     )
     (component RAK3172
-      (place "U_LORA" 940000 -120000 front 180)
+      (place "U9" 940000 -120000 front 180)
     )
     (component "SOIC-8_3.9x4.9mm_P1.27mm"
       (place "U_AFE1" 820000 -420000 front 90)
     )
     (component ::9
-      (place "J_HYD" 1040000 -420000 front 0)
+      (place "J6" 1040000 -420000 front 0)
     )
     (component "Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
-      (place "U_ENV" 290000 -550000 front 0)
+      (place "U16" 290000 -550000 front 0)
     )
     (component ::10
-      (place "U_GNSS" 580000 -140000 front 0)
+      (place "U15" 580000 -140000 front 0)
     )
     (component ::11
-      (place "U_RTC" 380000 -500000 front 0)
+      (place "U14" 380000 -500000 front 0)
     )
     (component ::12
-      (place "J_PIR" 180000 -520000 front 0)
+      (place "J8" 180000 -520000 front 0)
     )
     (component "Crystal_SMD_3225-4Pin_3.2x2.5mm"
       (place Y1 140000 -75000 front 0)
     )
     (component "SOT-23-6"
-      (place "U_BPROT" 940000 -580000 front 0)
+      (place "U12" 940000 -580000 front 0)
     )
     (component ::13
-      (place "J_USB" 180000 -720000 front 0)
+      (place "J1" 180000 -720000 front 0)
     )
     (component "QFN-56-1EP_7x7mm_P0.4mm_EP4x4mm"
       (place "U_S3" 160000 -150000 front 0)

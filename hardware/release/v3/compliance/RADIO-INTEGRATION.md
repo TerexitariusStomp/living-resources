@@ -4,7 +4,7 @@
 
 ESP32-S3-WROOM-1-N8R2 and RAK3172-TE are integrated only under their grant conditions. The finished host still requires product-level review for unintentional emissions, RF exposure, co-location, labeling, antenna pairing, and user instructions.
 
-**Economic respin (v3-E):** U_S3 is now bare ESP32-S3FH4R2 and U_LORA is
+**Economic respin (v3-E):** U_S3 is now bare ESP32-S3FH4R2 and U9 is
 RAK3172-T-9-SM-NI. The FH4R2 has no module grant — boards from this
 respins are engineering/pilot units only until the host radio section is
 separately certified (chip-level certification does not transfer).

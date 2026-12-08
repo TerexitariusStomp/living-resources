@@ -1,15 +1,21 @@
 component,physical_pin,function_net,verification_status,notes
-U5,6,SYS_3V3,footprint-verified,VBAT supply; final backup-domain decision pending
-U5,8,RTC_FOUT,footprint-verified,RX8900CE FOUT/LSE-bypass candidate; STM32 clock compatibility pending
+U5,6,SYS_3V3,footprint-verified,VBAT supply input
+U5,8,RTC_FOUT,footprint-verified,RX8900CE FOUT input candidate; validate timer/clock use in firmware
 U5,25,U5_NRST,footprint-verified,reset
 U5,26-29,"HYDRO_AIN,ULTRA_AIN,C4D_P,C4D_N",ST-open-pin-data-verified,PC0-PC3 = ADC1_IN1-IN4/ADC4_IN1-IN4
 U5,34,GNSS_1PPS,ST-open-pin-data-verified,PA0 TIM2_CH1/TIM5_CH1 input capture
 U5,36-37,"U5_S3_TX,U5_S3_RX",ST-open-pin-data-verified,PA2/PA3 = USART2_TX/RX
-U5,40-45,"SENSOR_PWR_EN,LORA_PWR_EN,CAM_PWR_EN,S3_PWR_EN,VBAT_ADC,IBUS_ADC",ST-open-pin-data-verified,PA4-PA7 GPIO; PC4/PC5 = ADC1_IN13/IN14
-U5,46-47,"PIR_WAKE,BAT_CUT_EN",ST-open-pin-data-verified,PB0/PB1 GPIO+EXTI
+U5,40,SENSOR_PWR_EN,ST-open-pin-data-verified,PA4 active-high TPS22918 enable
+U5,41,LORA_PWR_EN,ST-open-pin-data-verified,PA5 active-high TPS22918 enable
+U5,42,CAM_PWR_EN,ST-open-pin-data-verified,PA6 active-high TPS22918 enable
+U5,43,CHG_STAT,ST-open-pin-data-verified,PA7 input; CN3165 open-drain status pulled up to SYS_3V3
+U5,44,VBAT_ADC,ST-open-pin-data-verified,PC4 ADC1_IN13 from 100k/100k VBAT_RAW divider
+U5,45,IBUS_ADC,ST-open-pin-data-verified,PC5 ADC1_IN14 from INA180A4 and 20mR shunt
+U5,46,PIR_WAKE,ST-open-pin-data-verified,PB0 GPIO/EXTI
+U5,47,PWR_PG,ST-open-pin-data-verified,PB1 input; TPS63802 open-drain PG pulled up to SYS_3V3
 U5,92-93,"GNSS_TX,GNSS_RX",ST-open-pin-data-verified,PG7/PG8 = LPUART1_TX/RX; fixes PB10/PB12 conflict
-U5,69,NC_U5_69,reserved,PB10 freed; USART3_TX conflicts with PD8 debug UART
-U5,73,NC_U5_73,reserved,PB12 freed; no UART RX function on this pin
+U5,69,LIGHT_INT,ST-open-pin-data-verified,PB10 GPIO input/EXTI; BH1730 open-drain interrupt with external pull-up
+U5,73,NC_U5_73,reserved,PB12 spare GPIO; no UART RX function on this pin
 U5,77-78,"U5_UART_TX,U5_UART_RX",ST-open-pin-data-verified,PD8/PD9 = USART3_TX/RX debug
 U5,98-99,SDMMC_D0/D1,ST-open-pin-data-verified,PC8/PC9 = SDMMC1_D0/D1
 U5,100,SD_CD,ST-open-pin-data-verified,PA8 GPIO
@@ -46,11 +52,11 @@ U_S3,52,S3_STRAP46,datasheet-verified,GPIO46 strap — 10k pull-down (SPI boot)
 U_S3,53-54,"S3_XTAL_N,S3_XTAL_P",datasheet-verified,40MHz crystal + 24nH series + load caps
 U_S3,57,GND,datasheet-verified,EP thermal pad
 U_S3,"6,7,8,28,30-36,38-45",NC_U_S3_*,reserved,GPIO1-3/26-32 SPI flash/33-38/39-40 JTAG/48 unused
-U_ENV,1-4,"I2C_ENV_SDA,I2C_ENV_SCL,SENSOR_3V3,GND",datasheet-verified,SHT40-AD1B-R2 DFN-4 (was AHT20)
-U_LORA,1-2,"U5_RAK_RX,U5_RAK_TX",symbol+footprint-verified,UART2 PA3/PA2 reserved diagnostic/control
-U_LORA,4-5,"S3_RAK_RX,S3_RAK_TX",symbol+footprint-verified,UART1 PB6/PB7 primary AT/P2P bearer
-U_LORA,"11,17,18,23,28",GND,symbol+footprint-verified,module grounds
-U_LORA,12,LORA_RF,symbol+footprint-verified,-SM-NI RF solder pad; antenna hand-fit at bring-up
-U_LORA,21,RAK_BOOT,symbol+footprint-verified,BOOT0
-U_LORA,22,RAK_RST,symbol+footprint-verified,reset
-U_LORA,24,LORA_3V3,symbol+footprint-verified,VDD
+U16,1-4,"I2C_ENV_SDA,I2C_ENV_SCL,SYS_3V3,GND",datasheet-verified,SHT40-AD1B-R2 DFN-4; sensor IC remains on always-on rail
+U9,1-2,"U5_RAK_RX,U5_RAK_TX",symbol+footprint-verified,UART2 PA3/PA2 reserved diagnostic/control
+U9,4-5,"S3_RAK_RX,S3_RAK_TX",symbol+footprint-verified,UART1 PB6/PB7 primary AT/P2P bearer
+U9,"11,17,18,23,28",GND,symbol+footprint-verified,module grounds
+U9,12,LORA_RF,symbol+footprint-verified,-SM-NI RF solder pad; antenna hand-fit at bring-up
+U9,21,RAK_BOOT,symbol+footprint-verified,BOOT0
+U9,22,RAK_RST,symbol+footprint-verified,reset
+U9,24,LORA_3V3,symbol+footprint-verified,VDD

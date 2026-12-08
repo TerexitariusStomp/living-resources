@@ -1,10 +1,9 @@
-rail,source,nominal_v,continuous_ma,peak_ma,shed_order,owner,notes
-SYS_3V3,TPS63802,3.3,250,900,always-on-critical,U5+S3 base,system rail after input/battery OR path
-S3_3V3,SYS_3V3,3.3,120,500,3,ESP32-S3,Wi-Fi/BLE/camera bursts dominate
-LORA_3V3,SYS_3V3 via load switch,3.3,35,130,4,RAK3172-TE,TX bursts; duty-cycle managed
-CAM_2V8_1V2,SYS_3V3 via camera rails,1.2-2.8,40,120,5,OV2640,gated with camera
-SD_3V3,SYS_3V3,3.3,30,150,2,microSD,write bursts; graceful flush required
-SENSOR_3V3A,SYS_3V3 via load switch,3.3,15,60,6,env/analog heads,quiet analog domain
-GNSS_3V3,SYS_3V3 via load switch,3.3,25,80,6,ATGM332D,hot-start versus cold-start duty cycle
-CHG_IN,USB/solar input,4.6-5.5,500,1000,n/a,CN3165,input-priority path; charger current programmed
-BAT_1S,protected pack,3.0-4.2,500,1200,n/a,XB8089AF+LM66100,solar charging simultaneous when input sufficient
+rail,source,nominal_v,continuous_ma_est,peak_ma_est,shed_order,owner,notes
+SYS_3V3,TPS63802,3.3,250,900,always-on-critical,"U5,S3,RTC,environment,GNSS,SD","Preliminary aggregate estimate; verify burst load, ripple, and thermal behavior on first article."
+SENSOR_3V3,SYS_3V3 via U_LSW1,3.3,15,60,6,"microphone,AFE,PIR,external heads","External sensor domain; shared I2C pull-ups use this rail and require it enabled before bus transactions."
+LORA_3V3,SYS_3V3 via U_LSW2,3.3,35,130,4,RAK3172-T-9-SM-NI,"Estimated TX burst; verify against selected regional profile and antenna."
+CAM_3V3,SYS_3V3 via U_LSW3,3.3,40,180,5,"camera I/O and LDO input","Preliminary estimate; verify camera variant startup and capture current."
+CAM_2V8,U6 from CAM_3V3,2.8,30,100,5,OV2640,"Analog rail estimate; verify with exact sensor and camera flex."
+CAM_1V2,U7 from CAM_3V3,1.2,20,60,5,OV2640,"Core rail estimate; verify against exact sensor's startup and active current."
+CHG_IN,USB/solar input,4.6-5.5,500,1000,n/a,CN3165,"R3/R4 set the charge profile; validate input-current limit and thermal rise."
+BAT_1S,protected pack,3.0-4.2,500,1200,n/a,XB8089AF+LM66100,"Preliminary estimate only; confirm pack capability, cutoff behavior, and peak draw."

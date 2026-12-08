@@ -1,35 +1,87 @@
-# EcoCell v3.2 — FINAL ROUTED ORDER PACKAGE (2026-12-06)
+# EcoCell v3.2 — pre-order validation runbook
 
 ## Current truth — use this section, not older notes below
 
-**The board is routed, installed, and exported.** Use only these fresh files:
+**HARD HOLD for production, sale, and field deployment.** The routed v3.2
+engineering candidate is installed; physical DRC and ERC are clean, and the
+Gerber/BOM/CPL outputs are synchronized. Full schematic/PCB parity is now
+clean (0 warnings) with native KiCad no-connect net naming, regression-gated
+by `tools/pcb/audit_v3_parity.py`. There is still no first-article,
+independent-review, RF/EMC, regulatory, or mechanical-fit evidence. Do not
+treat the package as production-approved.
 
-- Gerbers/drill zip: `hardware/release/v3/electrical/ecocell-v3-fab.zip`
-  (sha256 `728604bd2b4e0f2f889457e97bdec9ee6258987a024b5aeb1f8cbd9ab37aa1f1`)
-- JLC BOM: `hardware/release/v3/quote-pack/jlcpcb/BOM.csv` — 34 grouped lines,
-  every line has an LCSC part number
-- JLC CPL: `hardware/release/v3/quote-pack/jlcpcb/CPL.csv` — 82 SMT placements,
-  exactly matched by the BOM (0 missing / 0 extra)
+The repository package check passes. The controlled BOM has 49 grouped
+lines; the JLCPCB CPL has 115 placements. Current DRC/parity reports, hashes,
+and validation status are recorded in `PRODUCTION-HARDENING-STATE.md`.
+`electrical/PARITY-DISPOSITIONS.csv` is the regression-audit output; it is
+empty while parity is clean and is not a substitute for datasheet or
+independent review.
 
-Final KiCad DRC: **0 unconnected pads; no electrical or mechanical errors**.
-Remaining DRC output is 87 cosmetic silkscreen warnings only (57
-silk-over-copper, 30 silk-overlap). These are accepted for first articles;
-fabs normally clip silk at solder mask. The old scaffold text “NOT ROUTED”
-was removed, edge-clipped silk was fixed, dangling copper/vias were cleaned,
-and close duplicate vias were merged.
+## Substitution outcome (2026-12-07) — read before ordering
 
-Late hardware corrections in the final board:
+The board now carries substitute parts because the originals were
+unassemblable at JLCPCB: J1 is TYPE-C-31-M-12 (C165948) and MK1 is
+SPH0641LU4H-1 (C2879853). The controlled BOM and JLC BOM already carry
+these numbers — do not "correct" them back to USB4105/T5837.
 
-- U_ENV GND is connected through a legal right-side escape and a fab-legal
-  0.45mm/0.3mm via outside the sensor keepout.
-- T5837 acoustic hole is now a **0.5mm NPTH**, matching the datasheet's
-  recommended 0.5–1.0mm sound hole; it is not a zero-annulus plated pad.
-- C34 is 1µF (CHIP_PU delay), L1 is deleted, L_PWR is the datasheet-nominal
-  1µH inductor C404500, and the TPS63802 feedback divider is 560k/100k.
+When running the JLCPCB SMT flow:
 
-**Do not check out the stale $242.89 v3.0 JLCPCB cart.** Upload the fresh zip,
-BOM, and CPL as a new quote/order. Historical quotes below are cost context
-only. Routing postmortem details are in `electrical/ROUTING-LESSONS.md`.
+- After Process BOM & CPL, MK1 (SPH0641LU4H-1) and U17 (HP203B) arrive
+  UNCHECKED — JLC flags both "assembly difficult, reviewed after order".
+  Manually check both rows or the order silently drops them (qty 0).
+  This is a notice, not a stockout; both assemble as standard PCBA with
+  post-order review.
+- Rotation state verified 2026-12-07 in the placement viewer: MK1 pin-1
+  upper-left matches footprint pad 1 (rotation 0 correct); J1 pin row
+  faces the board interior. U9 RAK3172 has no JLC 3D model — rely on
+  JLC's pre-production placement confirmation for it, every order.
+- Gerber detection should read "2 layer board of 80x110mm"; expect JLC
+  to add edge rails (panel becomes 110x90mm).
+
+## U9 RAK3172 rotation reference card (for JLC pre-production review)
+
+JLC has no 3D model for the RAK3172, so the preview cannot show its
+orientation. When JLC sends the pre-production placement confirmation,
+verify U9 with these geometric facts (board coordinates, mm):
+
+- U9 center (94, 12), CPL rotation 180.
+- The module's 12-pin edge (pins 1-12) must face EAST toward the board
+  edge / antenna connector; the 8-pin edge (17-24) faces the board
+  interior. Edge pin counts are visually distinguishable: 12 vs 8 vs 8
+  vs 4.
+- Pin 12 (LORA_RF output) must land at approximately (101.4, 6.75),
+  within ~5 mm of the J9 antenna U.FL connector at (106, 5). If the RF
+  pad is anywhere else, the module is rotated wrong — reject the
+  placement confirmation.
+- Pin 1 (UART2_RXD) lands at approx (101.4, 17.75); pin 24 (VDD) at
+  approx (86.6, 17.75).
+
+## Debug/probe access (verified present 2026-12-07)
+
+The design already carries routed probe pads — no soldering needed for
+first-article debug:
+
+- TP1 at (55, 30) top side: SYS_3V3, GND, SWDIO, SWCLK, U5_NRST,
+  U5_UART_TX — small pads (0.9x0.8 mm at 1.3 mm pitch): use fine probes;
+  a full-size pogo array is a documented v3.3 improvement.
+- TP2 at (76, 47): VIN_5V, GND, VBAT_RAW, VIN_SENSE, VSYS_OR, SYS_3V3.
+- TP3 at (46, 26): SYS_3V3, GND, S3_EN, S3_BOOT, S3_UART_TX, S3_UART_RX.
+- TP4 at (61.5, 28.8): U5_UART_RX (large 1.5 mm pad).
+
+Before a production or commercial order, require all of the following from
+the same final board revision:
+
+- full schematic/PCB parity remains clean (regression-gated; any new warning fails the audit)
+- `tools/pcb/audit_v3_layout.py` advisory findings are reviewed (RF feeds, decoupling distances, stitching)
+- `tools/pcb/export_v3_fab.py` completes successfully
+- controlled BOM, JLC BOM, required placements, and JLC CPL coverage checks pass
+- fab zip and all generated outputs are reviewed and their hashes recorded
+- independent schematic/layout review and first-article evidence are complete
+- RF/EMC, regulatory, and mechanical gates are complete for each destination market
+
+**Do not check out either historical JLCPCB cart** described below. They do
+not match the current v3.2 candidate. Earlier routing and DRC claims in this
+file are historical notes, not evidence for the current candidate.
 
 ---
 
@@ -50,7 +102,7 @@ only. Routing postmortem details are in `electrical/ROUTING-LESSONS.md`.
    - 20mR 0805 1% 0.5W current shunt (R14)
    - 10k 0603 1%: reuse C25804 (add R20,R21,R22 designators)
    - LM66100DCKR: reuse C2869734, qty now 4
-   - 1uH power inductor 6.3x6.3mm >=3A sat (L_PWR — was FXL0630-R47-M,
+   - 1uH power inductor 6.3x6.3mm >=3A sat (L1 — was FXL0630-R47-M,
      need 1R0 sibling or equivalent)
    - crystal 40MHz: C47089419 stays; 18pF load caps stay
 2. XB8089AF: verify JLC part C2760019 package is SOP-8-EP (matches the
@@ -68,7 +120,7 @@ only. Routing postmortem details are in `electrical/ROUTING-LESSONS.md`.
 - Firmware images needed at order time: merged ESP32-S3 factory bin
   (bootloader+partition+app) + STM32U5 hex. BOTH chips — JLC will
   evaluate whether they can program both; the U5 needs SWD access
-  (TP_U5 pogo array exists — provide as the programming interface,
+  (TP1 pogo array exists — provide as the programming interface,
   or they use the USB-C for the S3).
 - Hand-fit elimination: connectors are still mechanical placeholders.
   True zero-hand-work needs real connector footprints + parts (USB-C,
@@ -80,6 +132,7 @@ only. Routing postmortem details are in `electrical/ROUTING-LESSONS.md`.
   debug session (port 9222, profile persists login as terexmaps)
 - surface finish MUST be LeadFree HASL for Economic (OSP blocks it)
 - the 3 difficult parts (T5837/HP203B/XB8089AF) need API-driven
+  (HISTORICAL — pre-substitution note; MK1 is now SPH0641LU4H-1)
   selection: bomCpl/row/update/selectStatus with selectStatus:1 —
   checkboxes are cosmetic (see git history cdd3b20 notes)
 - product description cascader: Sensor/Controller/Precision Instrument
