@@ -1,15 +1,22 @@
 item,qty,specification,sku_status,validation
 PCBA,1,validated EcoCell v3 sale-configuration PCBA,blocked,first article + test traveler
-Enclosure,1,IP67-class UV-stabilized polycarbonate/ASA enclosure,TBD,ingress + UV + service test
-Main gasket,1,enclosure-matched silicone/EPDM gasket,TBD,compression/leak/service-cycle test
-Acoustic vent,1,IP-rated breathable acoustic membrane,TBD,swept frequency + ingress test
-Camera window,1,UV-stable optical window with gasket,TBD,image quality + ingress test
-LoRa bulkhead,1,approved 915 MHz bulkhead pigtail/antenna pair,TBD,certification pairing + strain relief
-Solar gland,1,IP-rated cable gland for 5V solar harness,TBD,pull + ingress test
-Battery connector gland,1,IP-rated battery/service gland,TBD,pull + ingress + service test
-Shore sensor glands,2-4,IP-rated wet-side sensor harness glands,TBD,wet-side leak + pull test
-Mounting plate,1,drainage-tolerant pole/tree/backplate mount,TBD,vibration + corrosion test
-Fasteners,1 set, corrosion-resistant enclosure/mount fasteners,TBD,salt/corrosion + torque test
+Enclosure (land),1,Hammond 1554H2GY 180x120x60 polycarbonate IP68 UV-stabilized,specified in ENCLOSURE-LAND-DESIGN.md,ingress + UV + service test
+Main gasket,1,factory silicone gasket integral to 1554H2GY — spares: Hammond replacement gasket for size H,specified,compression/leak/service-cycle test
+Adapter plate (land),1,laser-cut/milled/printed per cad/enclosure_land_plate.scad,CAD frozen — verify insert pattern against physical enclosure,vibration + fit test
+Acoustic vent,1,adhesive ePTFE membrane IP68 oleophobic ≥Ø10mm active area,specified in ENCLOSURE-LAND-DESIGN §4,swept frequency + ingress test
+Camera window,1,cast acrylic Ø20x2 bonded full-perimeter + internal matte shroud,specified in ENCLOSURE-LAND-DESIGN §3,image quality + ingress test
+LoRa bulkhead,1,IP67 rear-mount SMA bulkhead + certified antenna/pigtail pair per antenna record,specified,certification pairing + strain relief
+Solar gland,1,nylon M12x1.5 IP68 clamping 3–6.5mm,specified,pull + ingress test
+Battery connector gland,0,DELETED — battery service via lid opening; no penetration required,design-closed,n/a
+Sensor harness blanking plug,1,M16 IP68 blanking plug (or M16 gland if harness fitted),specified,pull + ingress test
+Shore sensor glands,2-4,IP-rated wet-side sensor harness glands — shore kit only; submersible uses potted penetrators instead,specified for shore kit,wet-side leak + pull test
+Mounting plate,1,Hammond 1554FT foot kit + pole bracket per ENCLOSURE-LAND-DESIGN §6,specified,vibration + corrosion test
+Fasteners,1 set,A4/316 stainless with nylon isolation washers,specified,salt/corrosion + torque test
+Submersible housing,1,4in Sch80 PVC 300mm body + 2 machined acetal end caps per cad/enclosure_water_endcap.scad — ENCLOSURE-WATER-DESIGN.md,design frozen — proof-test per unit,45m-equiv hydrostatic proof 60min
+Submersible O-rings,4+2,FKM 75A CS 3.53mm ~94mm ID + silicone grease,specified,proof-test per unit
+Wet-side penetrators,1-2,epoxy-potted cable penetrator construction per ENCLOSURE-WATER-DESIGN §3,specified,proof-test per unit; rebuild cap on cable failure
+Submersible sled,1,laser-cut per cad/enclosure_water_sled.scad + extraction cord,CAD frozen,fit + extraction test
+C4D electrode rings,2,clamp-band external rings per C4D head design — through-wall coupling,validation pending,through-wall vs wet-electrode reference comparison
 Battery pack,1,approved protected 1S Li-ion/LiPo pack with NTC,blocked,UN38.3 + IEC62133 + supplier CoC
 SD card,1,industrial-rated formatted microSD,TBD,endurance + spool recovery test
 Labels,1 set,"serial, radio IDs, warnings, QR, battery/market labels",TBD,market-language review
