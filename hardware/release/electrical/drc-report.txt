@@ -1,6 +1,6 @@
 ** Drc report for ecocell-ocean.kicad_pcb **
-** Created on 2026-11-16T21:07:59 **
-** Report includes: Errors, Warnings, Exclusions **
+** Created on 2026-12-09T19:39:37 **
+** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
 

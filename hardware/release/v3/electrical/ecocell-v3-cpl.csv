@@ -42,8 +42,8 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "C41","100nF USBLC6 VBUS bypass","C_0603_1608Metric",29.000000,-69.000000,0.000000,top
 "D1","input TVS SMAJ5.0A","D_SMA",8.000000,-66.000000,0.000000,top
 "F1","input polyfuse 0.75A","Fuse_1206_3216Metric",14.000000,-66.000000,0.000000,top
-"FID1","FID","Fiducial_1mm_Mask2mm",3.000000,-76.000000,0.000000,top
-"FID2","FID","Fiducial_1mm_Mask2mm",107.000000,-76.000000,0.000000,top
+"FID1","FID","Fiducial_1mm_Mask2mm",10.000000,-76.000000,0.000000,top
+"FID2","FID","Fiducial_1mm_Mask2mm",100.000000,-76.000000,0.000000,top
 "FID3","FID","Fiducial_1mm_Mask2mm",107.000000,-30.000000,0.000000,top
 "J1","TYPE-C-31-M-12 USB-C receptacle (JLC substitute)","USB_C_Receptacle_HRO_TYPE-C-31-M-12",18.000000,-77.680000,0.000000,top
 "J2","5V-class solar input","JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical",70.000000,-75.000000,0.000000,top

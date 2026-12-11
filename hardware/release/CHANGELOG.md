@@ -1,6 +1,117 @@
 # EcoCell Ocean — Release Changelog
 
+## unreleased — R0 closed as rejected/superseded
+
+### 2026-12-09 — ESP32-S3 programming-access reference ECO
+
+- Implemented `tools/pcb/eco_debug_access.py` in the authoritative copper:
+  module pad 27 is now the `IO0` net; bare 1.0 mm `TP_EN` and `TP_BOOT`
+  service test pads expose EN and GPIO0/IO0 with DRC-clean routed copper. The
+  pads are excluded from the BOM and placement file because they are PCB
+  features, not assembled parts.
+- Updated `BRING-UP.md` and added `electrical/ECO-DEBUG-ACCESS.md`. The
+  regression checker now requires the test-pad nets and copper continuity.
+  Current parity is 122 components / 385 connected pads.
+- This removes direct module-pad probing for bench service only. It does not
+  create or validate a production programming fixture, connector, ESD
+  strategy, or CM test process; R0 production remains rejected/superseded.
+
+
+### 2026-12-09 — TP4056 pack-temperature/current reference ECO
+
+- Implemented the charger safety architecture correction in the authoritative
+  copper with `tools/pcb/eco_tp4056_temp.py`: `J_BAT` is now a 3-pin XH
+  connector with pin 3 as the pack-NTC input; added `R_NTCU=4.75k` from
+  charger `VIN` to `NTC`; changed `R_NTC` to 44.2k; reduced `R_PROG` to 5.6k
+  (about 0.196 A nominal). The battery ground pin uses a solid plane
+  connection because thermal relief starved at the congested connector.
+- Regenerated the PCB-derived schematic/netlist. The regression checker now
+  requires the TEMP divider, pack-NTC input, values, and copper continuity.
+  Parity at that step was 120 components / 382 connected pads.
+- Added `electrical/ECO-TP4056-TEMP.md` with the nominal threshold calculation
+  (about 0.32 °C cold / 45.4 °C hot for the specified 10k/B3977 thermistor)
+  and the physical measurements required before any experimental charging.
+- Updated the controlled BOM and harness: 53 BOM lines / 107 PCB parts,
+  `J_BAT=B3B-XH-A`, and an offboard Vishay `NTCLE100E3103JB0` reference
+  thermistor candidate. The BOM exporter/checker now supports multiple
+  offboard references rather than hard-coding the pump diode.
+- This is still a reference correction on a rejected/superseded R0 board,
+  not charger approval or production release.
+
+
+### 2026-12-09 — Ocean R0 production program rejected and superseded by v3
+
+- Closed the Ocean R0 production-release program by engineering rejection,
+  not approval. Added `electrical/OCEAN-R0-DISPOSITION.md` documenting the
+  design-level reasons: originally unsafe/incomplete pack-temperature architecture (now reference-corrected but unvalidated),
+  power-stage and decoupling geometry requiring relayout, EOL microphone,
+  uncontrolled CdS/pump parts, missing product inputs, and inadequate
+  programming access.
+- Rewrote `electrical/PRODUCTION-READINESS.md` so the 13 former gates are
+  closed as rejected/reference/superseded rather than left ambiguously open.
+  This is not production approval and must not be used as evidence for v3.
+- Reclassified the 10 former BOM HOLD rows as `SUPERSEDED`; the underlying
+  technical objections remain in their notes. The R0 BOM is a historical
+  reference, not a quoteable or buildable BOM.
+- Updated the release README and fabrication checker so package integrity is
+  still verified but the production state is explicitly reported as
+  superseded/rejected. `--require-production` now fails for this package
+  even when no legacy HOLD rows remain.
+- Added `v3/OCEAN-SUCCESSION.md` mapping which R0 blockers are architecturally
+  addressed by v3.2 and which physical/external gates remain open there.
+
 ## unreleased — R0 in progress
+
+### 2026-12-10 — TP4056 charge-enable copper ECO
+
+- Implemented the routed TP4056 `CE` correction in the authoritative PCB:
+  removed the local `U_CHG.8`-to-GND escape, reassigned `U_CHG.8` to `VIN`,
+  and added a DRC-clean 0.20 mm outer-layer connection with two through
+  vias to the existing `U_CHG.4`/`VIN` copper. Charger placement did not
+  change.
+- Regenerated the PCB-derived schematic and netlist. Verification after the
+  ECO: PCB DRC 0 violations / 0 unconnected pads, schematic ERC 0 errors /
+  0 warnings, and parity at that step passed 119 components / 379 connected pads.
+- The correction is routed, not approved: independent pinout/layout review,
+  CM acceptance, serialized first-article validation, and the separate
+  charger TEMP/pack-protection/current/thermal safety holds remain open.
+
+### 2026-12-10 — prototype-package hardening
+
+- Reconciled the controlled Ocean BOM to the routed PCB's current
+  references, values, and footprints; replaced stale amplifier, switch,
+  MCU, and pressure-sensor entries. Production-risk items remain explicitly
+  marked HOLD/REVIEW rather than being presented as approved substitutes.
+- The BOM exporter now checks exact PCB coverage and exports manufacturer,
+  MPN, assembly side, and status data. Bare PCB test pads are no longer
+  represented as hand-soldered components.
+- Corrected harness connector families and pin maps against the PCB, and
+  added a machine-checkable connector-map regression check.
+- Fabrication export now regenerates top/bottom assembly drawings, bundles
+  the review and test documents, validates BOM/CPL/manifest/ZIP contents,
+  and refreshes the release checksum manifest.
+- Production disposition remains HOLD. No PCB copper changes or unsafe
+  programming-interface retrofit were promoted; physical first-article
+  validation and supplier approvals remain open.
+- Rechecked the candidate BOM against manufacturer evidence: the 0603
+  10 uF and 22 uF capacitors now use higher-voltage same-package candidates,
+  while effective-capacitance checks remain on HOLD. Corrected the Molex
+  104031-0811 microSD process note to SMT/reflow per its product spec.
+- Updated microphone lifecycle guidance: the ICS-43434 last-time-buy date
+  has passed, SPH0645LM4H-1 is also obsolete, and the active SPH0655LM4H-1-8
+  is PDM rather than a drop-in for this I2S board.
+- Separated `R_NTC` from ordinary 10 kΩ BOM resistors and documented that
+  it is a fixed pull-down, not a battery thermistor. `J_BAT` is two-wire;
+  charger/TEMP behavior and pack-level temperature protection are now
+  explicit production holds. No board copper was changed.
+- A datasheet pin audit found a hard charger defect: TP4056 `U_CHG.8` is
+  active-high `CE`, but the released PCB ties it to GND and disables the
+  charger. Added a hard production hold, BOM/DFM/bring-up warnings, and a
+  parity-checker diagnostic plus a proposed ECO record preferring `VIN/VCC`.
+  A trial route to `VBAT` introduced DRC violations and was discarded;
+  release copper remains unchanged pending a reviewed, DRC-clean ECO.
+- Added the lifecycle review to the fab archive and regenerated the BOM,
+  drawings, ZIP, and manifests (27 archive files; 70 release hashes).
 
 - Reconstructed `ecocell-ocean` electrical package after workspace loss:
   deterministic netlist emitter (`gen_ocean_sch.py`, 115 components /

@@ -1984,4 +1984,48 @@
 				(pin passive line (at 48.26 0 180) (length 5.08) (name "GND" (effects (font (size 0.9 0.9)))) (number "2" (effects (font (size 0.9 0.9)))))
 			)
 		)
+		(symbol "H1" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
+			(property "Reference" "H1" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "M2.5 NPTH" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "MountingHole:MountingHole_2.7mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "H1_0_1"
+				(rectangle (start -43.18 0) (end 43.18 0) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "H1_1_1"
+			)
+		)
+		(symbol "H2" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
+			(property "Reference" "H2" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "M2.5 NPTH" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "MountingHole:MountingHole_2.7mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "H2_0_1"
+				(rectangle (start -43.18 0) (end 43.18 0) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "H2_1_1"
+			)
+		)
+		(symbol "H3" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
+			(property "Reference" "H3" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "M2.5 NPTH" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "MountingHole:MountingHole_2.7mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "H3_0_1"
+				(rectangle (start -43.18 0) (end 43.18 0) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "H3_1_1"
+			)
+		)
+		(symbol "H4" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
+			(property "Reference" "H4" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "M2.5 NPTH" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "MountingHole:MountingHole_2.7mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "H4_0_1"
+				(rectangle (start -43.18 0) (end 43.18 0) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "H4_1_1"
+			)
+		)
 )

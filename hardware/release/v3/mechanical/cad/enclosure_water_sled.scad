@@ -12,12 +12,14 @@ rail_w    = 8;      // side rail width
 rung_w    = 12;     // cross-rung width
 corner_r  = 3;
 
-// board hole pattern — same verify-against-board caveat as the land plate
-board_dx  = 104;
-board_dy  = 74;
+// board hole pattern — absolute board-coordinate positions verified against
+// ecocell-v3.kicad_pcb H1-H4. x runs along the sled length; y is centered
+// across the sled width. Pattern is trapezoidal, not a corner rectangle.
+board_holes = [[40, 4], [80, 4], [4, 76], [106, 76]];
 board_hole = 2.7;
-board_off_x = 12;   // from sled end
+board_off_x = 12;   // board x-origin from sled end
 board_center_y = sled_w/2;
+board_off_y = board_center_y - 40;  // board y=0 edge; board width is 80
 
 // battery strap slots
 strap_w   = 4;
@@ -39,8 +41,8 @@ module rr(x, y, w, l) {
 }
 
 module board_holes() {
-  for (x = [0, board_dx]) for (y = [0, board_dy])
-    translate([board_off_x + x, board_center_y - board_dy/2 + y, -1])
+  for (p = board_holes)
+    translate([board_off_x + p[0], board_off_y + p[1], -1])
       cylinder(d = board_hole, h = sled_t + 2);
 }
 

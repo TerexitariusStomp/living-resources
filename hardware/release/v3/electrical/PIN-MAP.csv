@@ -13,13 +13,13 @@ U5,44,VBAT_ADC,ST-open-pin-data-verified,PC4 ADC1_IN13 from 100k/100k VBAT_RAW d
 U5,45,IBUS_ADC,ST-open-pin-data-verified,PC5 ADC1_IN14 from INA180A4 and 20mR shunt
 U5,46,PIR_WAKE,ST-open-pin-data-verified,PB0 GPIO/EXTI
 U5,47,PWR_PG,ST-open-pin-data-verified,PB1 input; TPS63802 open-drain PG pulled up to SYS_3V3
-U5,92-93,"GNSS_TX,GNSS_RX",ST-open-pin-data-verified,PG7/PG8 = LPUART1_TX/RX; fixes PB10/PB12 conflict
+U5,92-93,"GNSS_TX,GNSS_RX",ST-open-pin-data-verified,PG7/PG8 = LPUART1_TX/RX; firmware enables TX/RX pin swap because copper is straight to GNSS TXD0/RXD0; fixes PB10/PB12 conflict
 U5,69,LIGHT_INT,ST-open-pin-data-verified,PB10 GPIO input/EXTI; BH1730 open-drain interrupt with external pull-up
 U5,73,NC_U5_73,reserved,PB12 spare GPIO; no UART RX function on this pin
 U5,77-78,"U5_UART_TX,U5_UART_RX",ST-open-pin-data-verified,PD8/PD9 = USART3_TX/RX debug
 U5,98-99,SDMMC_D0/D1,ST-open-pin-data-verified,PC8/PC9 = SDMMC1_D0/D1
 U5,100,SD_CD,ST-open-pin-data-verified,PA8 GPIO
-U5,101-102,"U5_RAK_TX,U5_RAK_RX",ST-open-pin-data-verified,PA9/PA10 = USART1_TX/RX
+U5,101-102,"U5_RAK_TX,U5_RAK_RX",ST-open-pin-data-verified,PA9/PA10 = USART1 TX/RX; firmware enables TX/RX pin swap because copper is straight to RAK UART2 TX/RX
 U5,103-104,"NC_U5_103,NC_U5_104",reviewed-reserved,PA11/PA12 USB left unconnected — S3 owns the USB-C port (avoids dual-host topology)
 U5,105,SWDIO,pin-verified,PA13
 U5,109,SWCLK,pin-verified,PA14
@@ -45,7 +45,7 @@ U_S3,"21-24","CAM_D4,CAM_D5,CAM_D6,CAM_D7",datasheet-verified,GPIO15/16(XTAL_32K
 U_S3,25-26,"USB_DM,USB_DP",datasheet-verified,GPIO19/20 native USB
 U_S3,27,CAM_SCL,datasheet-verified,GPIO21
 U_S3,37,PIR_WAKE,datasheet-verified,GPIO47 (SPICLK_P pad)
-U_S3,47-48,"U5_S3_TX,U5_S3_RX",datasheet-verified,GPIO41/42 (MTDI/MTMS) UART2
+U_S3,47-48,"U5_S3_TX,U5_S3_RX",datasheet-verified,GPIO41/42 (MTDI/MTMS) UART2; firmware uses GPIO41=RX GPIO42=TX to match straight U5 copper
 U_S3,49-50,"S3_UART_TX,S3_UART_RX",datasheet-verified,GPIO43/44 UART0
 U_S3,51,S3_STRAP45,datasheet-verified,GPIO45 strap — 10k pull-down (VDD_SPI=3.3V)
 U_S3,52,S3_STRAP46,datasheet-verified,GPIO46 strap — 10k pull-down (SPI boot)

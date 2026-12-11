@@ -1,0 +1,54 @@
+Qty,References,Value,Footprint,Manufacturer,MPN,Alternate,Layer,Assembly,Status,Notes
+32,"C_AA,C_AFEDC,C_AIN,C_AVDD,C_CTDAV,C_CTDDV,C_CT_AMP,C_CT_CAM,C_CT_DAC,C_CT_ILLUM,C_DVDD,C_EN,C_ENV,C_LO,C_MIC,C_PRES,C_SD,C_U_SW_AMP_IN,C_U_SW_CAM_IN,C_U_SW_DAC_IN,C_U_SW_ILLUM_IN,C_EXP1,C_AMPV2,C_EXP2,C_LO2,C_REFC2,C_3V3B,C_5V2,C_AMP_5V2,C_ILLUM_5V2,C_CAM_3V32,C_DAC_3V32",100nF,C_0603_1608Metric,Samsung Electro-Mechanics,CL10B104KB8NNNC,,bottom,SMT,CANDIDATE,Confirm voltage rating and effective capacitance at DC bias.
+1,C_AC,1uF,C_0603_1608Metric,Samsung Electro-Mechanics,CL10B105KB8NNNC,,bottom,SMT,CANDIDATE,Confirm voltage rating and effective capacitance at DC bias.
+11,"C_AMPV,C_BAT,C_BI,C_REFC,C_VB,C_5V,C_AMP_5V,C_ILLUM_5V,C_3V3A,C_CAM_3V3,C_DAC_3V3",10uF,C_0603_1608Metric,Samsung Electro-Mechanics,CL10A106MO8NQNC,,bottom,SMT,SUPERSEDED,16V X5R 20%; candidate same-footprint higher-rating part. Confirm effective capacitance at each rail (especially +5V) against the reviewed circuit requirement before approval. R0 production program is rejected/superseded; retain rationale for audit only.
+1,C_LIN,22uF,C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MP8NUNE,,bottom,SMT,SUPERSEDED,10V X5R 20%; candidate same-footprint higher-rating part. Confirm effective capacitance at +5V against the reviewed regulator requirement before approval. R0 production program is rejected/superseded; retain rationale for audit only.
+1,C_REFI,100nF,C_0603_1608Metric,Samsung Electro-Mechanics,CL10B104KB8NNNC,,top,SMT,CANDIDATE,Confirm voltage rating and effective capacitance at DC bias.
+1,D_CHRG,RED,LED_0603_1608Metric,Wurth,150060RS75000,,bottom,SMT,CANDIDATE,Verify polarity against board silkscreen at first article.
+1,D_STDBY,GRN,LED_0603_1608Metric,Wurth,150060GS75000,,bottom,SMT,CANDIDATE,Verify polarity against board silkscreen at first article.
+1,J_AUX,AUX,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,JST,B2B-XH-A(LF)(SN),,top,THT,CANDIDATE,Board header only; specify mating housing and crimp contacts in harness BOM.
+1,J_BAT,BAT,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,JST,B3B-XH-A(LF)(SN),,top,THT,CANDIDATE,Reference safety ECO: 3-pin battery input; pin 3 is the pack-NTC contact. Specify mating housing/crimps and a pack with a 10k B25/85=3977K NTC wired between pin 3 and GND. R0 remains rejected/superseded for production.
+1,J_CAM,CAM,PinHeader_1x05_P2.54mm_Vertical,Samtec,TSW-105-07-G-S,,top,THT,CANDIDATE,Straight 1x5 2.54mm male header.
+1,J_CTD,CTD,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST,B4B-XH-A(LF)(SN),,top,THT,CANDIDATE,Board header only; specify mating housing and crimp contacts in harness BOM.
+1,J_DEBUG,DEBUG,PinHeader_1x04_P2.54mm_Vertical,Samtec,TSW-104-07-G-S,,top,THT,CANDIDATE,UART0 only; BOOT0 and EN require the documented service fixture.
+1,J_EMIT,EMIT,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,JST,B2B-XH-A(LF)(SN),,top,THT,CANDIDATE,Board header only; specify mating housing and crimp contacts in harness BOM.
+1,J_GPS,GPS,PinHeader_1x05_P2.54mm_Vertical,Samtec,TSW-105-07-G-S,,top,THT,CANDIDATE,Straight 1x5 2.54mm male header.
+1,J_HYDRO,HYDRO,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,JST,B2B-XH-A(LF)(SN),,top,THT,CANDIDATE,Board header only; specify mating housing and crimp contacts in harness BOM.
+1,J_KILL,KILL,PinHeader_1x02_P2.54mm_Vertical,Samtec,TSW-102-07-G-S,,top,THT,CANDIDATE,Straight 1x2 2.54mm male header.
+1,J_LORA,LORA,PinHeader_1x06_P2.54mm_Vertical,Samtec,TSW-106-07-G-S,,top,THT,CANDIDATE,Straight 1x6 2.54mm male header.
+1,J_PIR,PIR,PinHeader_1x03_P2.54mm_Vertical,Samtec,TSW-103-07-G-S,,top,THT,CANDIDATE,Straight 1x3 2.54mm male header.
+1,J_PWR,PWR,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,JST,B2B-XH-A(LF)(SN),,top,THT,CANDIDATE,Board header only; specify mating housing and crimp contacts in harness BOM.
+1,J_SD,microSD,microSD_HC_Molex_104031-0811,Molex,104031-0811,,top,SMT,CANDIDATE,"Molex specifies SMT and lead-free reflow; confirm current land-pattern orientation, paste apertures, shell anchoring, and line capability with assembler."
+1,J_SPK,SPK,PinHeader_1x02_P2.54mm_Vertical,Samtec,TSW-102-07-G-S,,top,THT,CANDIDATE,Straight 1x2 2.54mm male header.
+1,L_BOOST,22uH,L_7.3x7.3_H4.5,Bourns,SRR7045-220M,,bottom,SMT,SUPERSEDED,"Bourns data: Isat typ 1.3A, Irms 1.9A. Calculate peak inductor current at minimum VBAT/maximum load with tolerance and efficiency; MT3608 switch limit is not an output-current rating. R0 production program is rejected/superseded; retain rationale for audit only."
+1,Q_EMIT,2N7002,SOT-23,onsemi,2N7002LT1G,,top,SMT,CANDIDATE,Confirm vendor package/pin orientation against footprint.
+1,Q_PUMP,IRLML2502TRPBF,SOT-23,Infineon,IRLML2502TRPBF,,top,SMT,CANDIDATE,Confirm vendor package/pin orientation against footprint.
+2,"R_AA,R_GATE",100,R_0603_1608Metric,Yageo,RC0603FR-07100RL,,bottom,SMT,CANDIDATE,0603 1% resistor.
+6,"R_BIAS,R_ENBOOST,R_F,R_PGS,R_VB1,R_VB2",100k,R_0603_1608Metric,Yageo,RC0603FR-07100K0L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+2,"R_CHRG,R_STDBY",1k,R_0603_1608Metric,Yageo,RC0603FR-071K0L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+2,"R_DCHRG,R_DSTDBY",330,R_0603_1608Metric,Yageo,RC0603FR-07330RL,,bottom,SMT,CANDIDATE,0603 1% resistor.
+4,"R_EN,R_G,R_GPD,R_LDR",10k,R_0603_1608Metric,Yageo,RC0603FR-0710K0L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+1,R_GAIN,0R,R_0603_1608Metric,Yageo,RC0603JR-070RL,,bottom,SMT,CANDIDATE,0603 zero-ohm link.
+1,R_NTC,44.2k,R_0603_1608Metric,Yageo,RC0603FR-0744K2L,,bottom,SMT,SUPERSEDED,Reference safety ECO: fixed TEMP pull-down/parallel resistor changed from 10k to 44.2k. With R_NTCU=4.75k and the specified pack NTC this implements the TP4056 TEMP window; it is not independent validation. R0 remains rejected/superseded.
+1,R_NTCU,4.75k,R_0603_1608Metric,Yageo,RC0603FR-074K75L,,bottom,SMT,SUPERSEDED,"Reference safety ECO: TP4056 TEMP pull-up from charger VIN. If the pack NTC is absent, TEMP rises above the high threshold and charging is inhibited. R0 remains rejected/superseded."
+1,R_PG,100R,R_0603_1608Metric,Yageo,RC0603FR-07100RL,,bottom,SMT,CANDIDATE,0603 1% resistor.
+1,R_PROG,5.6k,R_0603_1608Metric,Yageo,RC0603FR-075K6L,,bottom,SMT,CANDIDATE,"Reference safety ECO: charge current reduced to approximately 0.196 A nominal (1100/5600). Verify pack acceptance, charge time, and thermal behavior before any experimental charge."
+1,R_FB1,200k,R_0603_1608Metric,Yageo,RC0603FR-07200K0L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+1,R_FB2,22k,R_0603_1608Metric,Yageo,RC0603FR-0722K0L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+2,"R_I2C_SCL,R_I2C_SDA",4.7k,R_0603_1608Metric,Yageo,RC0603FR-074K7L,,bottom,SMT,CANDIDATE,0603 1% resistor.
+1,U_ADC,ADS8681,QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm,Texas Instruments,ADS8681IRUMR,,top,SMT,CANDIDATE,Verify thermal-pad stencil and assembly profile.
+1,U_AFE,OPA333,SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,OPA333AIDR,,top,SMT,CANDIDATE,Confirm exact package/pin numbering.
+1,U_AMP,MAX98357AETE+,TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,Analog Devices,MAX98357AETE+T,,top,SMT,CANDIDATE,TQFN class-D amplifier; verify thermal copper and acoustic load in bring-up.
+1,U_BOOST,MT3608,SOT-23-6,Aerosemi,MT3608,,top,SMT,SUPERSEDED,"Use the Aerosemi datasheet for this candidate; its 4A switch-current limit is not a guaranteed output rating. Confirm the actual sourced manufacturer, load budget, duty/current limits, and thermal margin. R0 production program is rejected/superseded; retain rationale for audit only."
+1,U_CHG,TP4056,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm,Top Power ASIC,TP4056-42-ESOP8,,top,SMT,SUPERSEDED,HOLD: Top Power pin 8 is active-high CE. The original PCB tied it to GND; the current ECO revision routes CE to charger VIN/VCC with DRC/ERC/parity clean. Do not use J_PWR charging until the revised pad/net map and routed connection are independently verified and first-article charger safety tests pass. Package geometry is checked: the rotated 3.81x2.41mm GND land with four vias serves the 3.50x2.14mm exposed pad; CM paste/stencil and thermal approval remain open. R0 production program is rejected/superseded; retain rationale for audit only.
+1,U_CTD,ADS1220,TSSOP-16_4.4x5mm_P0.65mm,Texas Instruments,ADS1220IPWR,,top,SMT,CANDIDATE,Verify exact package/pin numbering.
+1,U_ENV,BME280,Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering,Bosch Sensortec,BME280,,top,SMT,CANDIDATE,Lifecycle and supply check required at quote.
+1,U_EXP,TCA9535DBT,SSOP-24_5.3x8.2mm_P0.65mm,Texas Instruments,TCA9535DBT,,top,SMT,CANDIDATE,Verify exact package/pin numbering.
+1,U_LDO,AMS1117-3.3,SOT-223-3_TabPin2,Advanced Monolithic Systems,AMS1117-3.3,,top,SMT,SUPERSEDED,"Confirm manufacturer-specific part, dropout, input/output range, thermal dissipation, and copper. R0 production program is rejected/superseded; retain rationale for audit only."
+1,U_LDR,GL5528,R_LDR_5.1x4.3mm_P3.4mm_Vertical,Unspecified,GL5528,,top,THT,SUPERSEDED,"Generic CdS photoresistor: select an exact source, characterize spectral/photometric tolerance, and verify cadmium/RoHS/REACH status for target markets; qualify an alternate if needed. R0 production program is rejected/superseded; retain rationale for audit only."
+1,U_MCU,ESP32-S3-WROOM-1-N16,ESP32-S3-WROOM-1,Espressif,ESP32-S3-WROOM-1-N16,,top,SMT,CANDIDATE,Native USB unavailable on this board; verify RF/antenna clearance and module supply.
+1,U_MIC,ICS-43434,InvenSense_ICS-43434-6_3.5x2.65mm,TDK InvenSense,ICS-43434,,top,SMT,SUPERSEDED,EOL part; production requires a qualified stock buy or a board respin to a current microphone. R0 production program is rejected/superseded; retain rationale for audit only.
+1,U_PRES,BMP390,Bosch_LGA-10_2x2mm_P0.5mm_BMP390,Bosch Sensortec,BMP390,,top,SMT,CANDIDATE,Use the 10-pad BMP390 land pattern; verify sensor orientation on first article.
+4,"U_SW_AMP,U_SW_CAM,U_SW_DAC,U_SW_ILLUM",TPS22918DBVR,SOT-23-6,Texas Instruments,TPS22918DBVR,,top,SMT,CANDIDATE,Verify exact package/pin numbering and load-switch current/thermal limits.
+1,D_PUMP_FLYBACK,SS14,SOD-123,Unspecified,SS14 SOD-123,,off-board,OFFBOARD,SUPERSEDED,"Select exact diode from pump stall current, inductive energy, and reverse-voltage requirements. R0 production program is rejected/superseded; retain rationale for audit only."
+1,NTC_BATT,10k NTC B3977,Offboard_Pack_NTC,Vishay BCcomponents,NTCLE100E3103JB0,,off-board,OFFBOARD,SUPERSEDED,"Reference pack thermistor candidate: 10k +/-5%, B25/85=3977K. Must be thermally coupled to the cell and wired between J_BAT pin 3 (NTC) and pin 2 (GND). Validate actual pack integration before any charge use."

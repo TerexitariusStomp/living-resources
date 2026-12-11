@@ -10,7 +10,8 @@ This file records the schematic boundary that must be captured before PCB layout
 4. ESP32-S3FH4R2 core, boot/debug, camera, USB, UART links
 5. RAK3172-T UART/RF/antenna population options
 6. environmental/I2C sensors, GNSS, RTC
-7. T5837 PDM, external ultrasonic/analog front end, C4D/CTD connectors
+7. SPH0641LU4H-1 PDM microphone, external ultrasonic/analog front end,
+   C4D/CTD connectors
 8. microSD, connectors, ESD, test points, labels/fiducials
 
 ## Mandatory ERC/design checks

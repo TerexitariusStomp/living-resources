@@ -30,16 +30,16 @@ Could not add 3D model for J1.
 File not found: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step
 STEP file '/home/shredder/Documents/living-resources/hardware/release/v3/mechanical/ecocell-v3-board.step' created.
 
-Export time 1.752 s
-10:25:57 PM: Debug: Adding duplicate image handler for 'PNG file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'JPEG file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'TIFF file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'GIF file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'PNM file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'PCX file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'IFF file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'Windows icon file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'Windows cursor file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'Windows animated cursor file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'TGA file'
-10:25:57 PM: Debug: Adding duplicate image handler for 'XPM file'
+Export time 2.192 s
+09:33:25 PM: Debug: Adding duplicate image handler for 'PNG file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'JPEG file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'TIFF file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'GIF file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'PNM file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'PCX file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'IFF file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'Windows icon file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'Windows cursor file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'TGA file'
+09:33:25 PM: Debug: Adding duplicate image handler for 'XPM file'

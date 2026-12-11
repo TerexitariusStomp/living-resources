@@ -1,31 +1,8 @@
 ** Drc report for ecocell-v3.kicad_pcb **
-** Created on 2026-12-07T22:25:51 **
+** Created on 2026-12-09T21:33:18 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 7 DRC violations **
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(110.0000 mm, 80.0000 mm): Segment on Edge.Cuts
-    @(13.3000 mm, 79.6800 mm): Segment of J1 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(110.0000 mm, 80.0000 mm): Segment on Edge.Cuts
-    @(22.7000 mm, 79.6800 mm): Segment of J1 on F.Silkscreen
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(28.1461 mm, 57.8733 mm): Track [SENSOR_3V3] on F.Cu, length 6.0470 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(26.4676 mm, 62.0000 mm): Track [CC2_RD] on B.Cu, length 7.7938 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(24.5052 mm, 71.7562 mm): Track [CC2_RD] on B.Cu, length 1.6338 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(48.3517 mm, 55.0794 mm): Track [PDM_CLK] on F.Cu, length 25.2627 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(22.3550 mm, 54.8577 mm): Track [PDM_DATA] on F.Cu, length 25.9048 mm
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 

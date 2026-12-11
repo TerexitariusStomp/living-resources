@@ -68,10 +68,13 @@ else
 	done
 endif
 	@set -e; for t in tools/edge/test_durable_ingest.py tools/edge/test_classify.py tools/edge/test_water_evidence.py; do PYTHONPATH=tools/edge $(PYTHON3) $$t; done
-	@PYTHONPATH=. $(PYTHON3) -m unittest tests.unit.test_v3_regulatory tests.unit.test_market_matrix tests.unit.test_release_v3
+	@PYTHONPATH=. $(PYTHON3) -m unittest tests.unit.test_v3_regulatory tests.unit.test_market_matrix tests.unit.test_release_v3 tests.unit.test_fulfillment_preflight tests.unit.test_uart_crossing tests.unit.test_v3_spool_tool
 	@$(PYTHON3) tools/compliance/check_market_matrix.py hardware/release/v3/compliance/MARKET-MATRIX.csv
 	@$(PYTHON3) tools/compliance/check_release_v3.py
-	@gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/common/c firmware/common/c/v3_regulatory.c firmware/common/c/v3_power.c firmware/common/c/v3_frame.c tests/unit/test_v3_firmware.c -o /tmp/test_v3_firmware && /tmp/test_v3_firmware
+	@gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/common/c firmware/common/c/v3_regulatory.c firmware/common/c/v3_power.c firmware/common/c/v3_frame.c firmware/common/c/v3_telemetry.c firmware/common/c/v3_spool.c tests/unit/test_v3_firmware.c -o /tmp/test_v3_firmware && /tmp/test_v3_firmware
+	@gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/u5/src firmware/u5/src/env_i2c.c firmware/u5/src/gnss_lpuart.c firmware/u5/src/rak_uart.c tests/unit/test_u5_sensors.c -o /tmp/test_u5_sensors && /tmp/test_u5_sensors
+	@gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/common/c -Ifirmware/u5/src firmware/common/c/v3_telemetry2.c firmware/common/c/v3_chunk.c firmware/u5/src/guano.c firmware/u5/src/audio_policy.c firmware/u5/src/sched_core.c firmware/u5/src/pps_core.c firmware/u5/src/rtc_rx8900.c firmware/u5/src/wav.c firmware/u5/src/sd_capacity.c tests/unit/test_v3_phase2.c -o /tmp/test_v3_phase2 && /tmp/test_v3_phase2
+	@$(PYTHON3) tools/firmware/check_licenses.py
 
 check-custom-budget:
 	@$(PYTHON3) -c 'import os,sys; exts=(".scm",".py",".rego"); roots="$(FIRST_PARTY)".split(); files=[os.path.join(dp,f) for r in roots for dp,_,fs in os.walk(r) for f in fs if f.endswith(exts)]+["AGENTS.md","Makefile"]; total=sum(len(open(f,errors="replace").readlines()) for f in files if os.path.isfile(f)); stubs=sum(len(open(f).readlines()) for f in "$(ADOPTED_STUBS)".split()); custom=total-stubs; print("adopted-stub LOC: %d | custom non-stub LOC: %d | total: %d | budget: %d" % (stubs,custom,total,$(CUSTOM_BUDGET))); sys.exit(1 if custom>$(CUSTOM_BUDGET) else 0)'

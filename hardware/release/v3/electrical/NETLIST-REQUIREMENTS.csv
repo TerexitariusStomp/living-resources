@@ -5,8 +5,9 @@ VBAT_PROT,XB8089AF,LM66100/CN3165 BAT,power,charge/discharge path; NTC supervise
 VSYS_OR,OR selection,TPS63802 IN,power,no backfeed to USB/solar/battery,transition/backfeed test
 SYS_3V3,TPS63802 OUT,U5/U_S3/U9,power,quiet bulk + local decoupling; brownout margin,rail sequence test
 U5_UART_S3,U5,U_S3,digital,provisioned frame/transport link,loopback + CRC test
-S3_UART_RAK,U_S3,U9 UART,digital,RUI3 AT/P2P bearer only,profile lock test
-U5_PDM_MIC,T5837,U5 MDF,digital,short clock/data route; clock integrity,acoustic sweep
+S3_UART_RAK,U_S3,U9 UART1,digital,conventionally crossed RUI3 custom/P2P bearer candidate; mode validation required,profile lock test
+U5_UART_RAK,U5,U9 UART2,digital,straight copper compensated by U5 USART pin swap; RUI3 AT/service port,profile lock test
+U5_PDM_MIC,SPH0641LU4H-1,U5 MDF,digital,short clock/data route; clock integrity,acoustic sweep
 U5_I2C_ENV,U5,"SHT40/HP203B/BH1730/RX8900/head ID",digital,devices on SYS_3V3; pull-ups on SENSOR_3V3; enable sensor rail before bus transactions,bus scan after rail enable
 U5_SPI_SD,U5,J4,digital,SDMMC routing; card detect/write protect,card stress test
 U5_USB,U5/J1 D+/D-,USB-FS,data,production recovery optional; ESD protected,enumeration test

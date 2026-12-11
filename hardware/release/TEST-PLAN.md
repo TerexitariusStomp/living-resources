@@ -1,5 +1,10 @@
 # EcoCell Ocean — Production Test & Calibration Plan
 
+
+> **Ocean R0 disposition:** rejected for production and superseded by v3.
+> This document is retained for historical/reference use only. It is not
+> authorization to fabricate, assemble, charge, deploy, or sell Ocean R0.
+
 Run order per serialized unit. Record every result on the unit traveler
 (`UNIT-TRAVELER.md`); a unit that fails any step is quarantined, not
 reworked past two attempts.
@@ -13,11 +18,24 @@ reworked past two attempts.
 
 ## 2. Bring-up
 
-1. Feed VIN at 4.2 V limited to 50 mA. Expect < 20 mA quiescent before
-   firmware load; a higher draw means stop and inspect.
-2. Program `firmware/node/main.py` image; record image SHA-256 on the
-   traveler.
-3. Verify boot: serial banner, RTC/PPS lock, watchdog armed.
+1. Leave `J_PWR` disconnected. Feed the battery rail at `J_BAT` from a
+   current-limited battery emulator within the selected cell's specified
+   voltage range. Start at a low current limit, inspect for abnormal draw,
+   and record the measured baseline; no validated quiescent-current limit
+   has been established yet.
+2. Verify `VBAT`, boosted `+5V`, and `+3V3` against the selected components'
+   operating ranges before connecting external loads.
+3. **HARD STOP: do not test or use onboard charging yet.** TP4056 pin 8
+   (`CE`) is routed to charger `VIN`/`VCC`, and the reference TEMP ECO now
+   provides a 3-pin pack-NTC input, 4.75k/44.2k divider, and reduced
+   `R_PROG=5.6 kΩ` (about 0.196 A nominal). These are unvalidated reference
+   corrections, not approval. Do not charge until the acceptance measurements
+   in `electrical/ECO-TP4056-TEMP.md`, independent review, pack validation,
+   charger copper/regulator review, and thermal limits are complete.
+4. Program `firmware/node/main.py` image using UART0 through `J_DEBUG` and
+   the BOOT0/EN service fixture in `electrical/BRING-UP.md`; record image
+   SHA-256 and tool versions on the traveler.
+5. Verify boot: serial banner, RTC/PPS lock, watchdog armed.
 
 ## 3. Functional test
 
@@ -64,11 +82,13 @@ calibration SAID (see `docs/ENV-HEADS.md`).
   recorded on this unit's deployment record — collection evidence, not
   a node measurement.
 
-## 5. Environmental (per serialized batch, sampled)
+## 5. Environmental qualification
 
 - Thermal soak −10…+50 °C: boot + uplink pass at endpoints.
-- Pressure hull leak test: per mechanical spec — **spec not yet
-  released; this step is blocked until the pressure spec lands.**
+- Pressure/leak qualification: follow `PRESSURE-SPEC.md` on the actual
+  assembled hull and penetrators. The 0.4 MPa working / 0.6 MPa proof
+  values are engineering targets, not validated ratings; do not deploy
+  until each required pressure and leak test is recorded on the traveler.
 
 ## 6. Emission duty audit
 

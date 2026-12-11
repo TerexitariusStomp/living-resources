@@ -1,5 +1,10 @@
 # EcoCell v3 quality plan
 
+**Status: procedure draft only.** No production lot, calibrated fixture,
+acceptance-limit set, serialized traveler, or passing first-article records
+are present. This plan is not a quality-system certification or evidence of
+unit conformity.
+
 Every shipped unit must have a serialized traveler containing:
 
 - PCBA lot, firmware hashes, serial number, MACs, and manifest ID

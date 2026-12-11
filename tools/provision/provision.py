@@ -17,7 +17,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.compliance.regulatory import assert_profile
+from tools.compliance.fulfillment_preflight import check_fulfillment
 from tools.provision.adapters import EspProvisionAdapter
+
+
+V3_RELEASE = Path(__file__).resolve().parents[2] / "hardware/release/v3"
 
 
 def credential_bundle() -> dict:
@@ -45,7 +49,15 @@ def main() -> int:
                     help="execute adapter commands; default only writes/renders the plan")
     args = ap.parse_args()
 
-    profile = assert_profile(args.profile)
+    try:
+        profile = assert_profile(args.profile)
+    except ValueError as error:
+        raise SystemExit(f"provisioning blocked: {error}") from error
+    blockers = check_fulfillment(V3_RELEASE, profile.market)
+    if blockers:
+        raise SystemExit(
+            "provisioning blocked by release controls: " + "; ".join(blockers)
+        )
     creds = credential_bundle()
     manifest = {
         "schema": "ecocell-v3-unit-manifest/1",

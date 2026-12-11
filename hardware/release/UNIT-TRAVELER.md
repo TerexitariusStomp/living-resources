@@ -1,5 +1,10 @@
 # EcoCell Ocean — Unit Traveler
 
+
+> **Ocean R0 disposition:** rejected for production and superseded by v3.
+> This document is retained for historical/reference use only. It is not
+> authorization to fabricate, assemble, charge, deploy, or sell Ocean R0.
+
 One traveler per serialized unit travels with the hardware through
 assembly, test, and deployment. Nothing ships without it.
 

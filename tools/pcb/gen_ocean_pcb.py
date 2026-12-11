@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Build the EcoCell ocean node PCB from the SKiDL netlist with pcbnew.
+"""Build a legacy routing prototype from the Ocean connectivity netlist.
 
 Reads hardware/release/electrical/ecocell-ocean.net, places every part on a
-90x60 mm 2-layer board with functional clustering, assigns pad nets, adds
-edge cuts, mounting holes and GND pours, then writes the native .kicad_pcb
-and a Specctra DSN for autorouting.
+fresh board with functional clustering, assigns pad nets, adds edge cuts,
+mounting holes and GND pours, then writes a prototype board and DSN.
 
-Usage: python3 tools/pcb/gen_ocean_pcb.py
+This pre-route generator must not overwrite the released, routed PCB.
+Set ECONODE_ALLOW_LEGACY_LAYOUT=1 only when intentionally regenerating its
+separate prototype output.
 """
 import os
+import sys
+if os.environ.get("ECONODE_ALLOW_LEGACY_LAYOUT") != "1":
+    raise SystemExit(
+        "refusing legacy pre-route generation; set "
+        "ECONODE_ALLOW_LEGACY_LAYOUT=1 to write the separate prototype"
+    )
+
 import xml.etree.ElementTree as ET
 
 import pcbnew
@@ -18,8 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ELEC = os.path.normpath(os.path.join(HERE, "..", "..", "hardware", "release",
                                      "electrical"))
 NETFILE = os.path.join(ELEC, "ecocell-ocean.net")
-PCB = os.path.join(ELEC, "ecocell-ocean.kicad_pcb")
-DSN = os.path.join(ELEC, "ecocell-ocean.dsn")
+PCB = os.path.join(ELEC, "ecocell-ocean-layout-prototype.kicad_pcb")
+DSN = os.path.join(ELEC, "ecocell-ocean-layout-prototype.dsn")
 PRO = os.path.join(ELEC, "ecocell-ocean.kicad_pro")
 FPLIBS = "/usr/share/kicad/footprints"
 

@@ -1,5 +1,9 @@
 # v3 enclosure requirements
 
+**Requirements draft — no enclosure variant is validated or approved for
+production, sale, or field deployment.** Calculations and part selections in
+the land/water design documents are not proof-test evidence.
+
 ## Environmental
 
 - target: IP67-class ingress protection for the land node
@@ -12,7 +16,7 @@
 ## RF/mechanical
 
 - approved antenna pair only; no arbitrary antenna substitutions
-- maintain WROOM and RAK antenna placement/ground clearances
+- maintain antenna placement/ground clearances required by the final approved ESP32-S3 and RAK radio integration; current bare-S3/RAK-NI engineering assumptions are not approval evidence
 - bulkhead RF path strain-relieved and marked with antenna ID
 - cable bend radius and gland compression verified
 - pogo programming access occurs before final enclosure closure only; no customer-facing debug opening is required

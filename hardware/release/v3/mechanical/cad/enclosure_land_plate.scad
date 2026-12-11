@@ -1,5 +1,5 @@
 // EcoCell v3 — land enclosure adapter plate
-// Fits Hammond 1554H2GY (180x120x60). 3D-print (PETG/ASA) or mill from 2-3mm
+// Fits Hammond 1554H2GY (180x120x60). Machine from 3 mm
 // acetal/FR4. Pockets require a printed/milled part; for laser-cut flat stock,
 // omit pockets and laminate a second gasket layer for the acoustic path.
 // Units: mm. All dimensions parametric — verify insert pattern against the
@@ -11,27 +11,32 @@ plate_y      = 100;    // plate width (fits 112 internal with gland clearance)
 plate_t      = 3;      // plate thickness
 corner_r     = 4;
 
-// enclosure M3 insert pattern (VERIFY against physical part before cutting)
-insert_dx    = 148;    // insert spacing X
-insert_dy    =  88;    // insert spacing Y
+// Enclosure M3 brass insert pattern from the Hammond 1554H drawing. The
+// 150.47 x 67.92 mm dimensions belong to the separate 1554HPL steel panel,
+// not the molded inserts. Verify the molded insert locations on the first
+// physical enclosure before cutting the adapter plate.
+insert_dx    = 132;    // insert spacing X
+insert_dy    =  84;    // insert spacing Y
 insert_hole  = 3.2;    // M3 clearance
 
-// EcoCell PCBA mounting holes (80x110 board; VERIFY against board drawing)
-board_dx     = 104;    // hole spacing along board length
-board_dy     =  74;    // hole spacing along board width
+// EcoCell PCBA mounting holes. Absolute board-coordinate positions verified
+// against ecocell-v3.kicad_pcb H1-H4 (110 x 80 mm board outline; x along the
+// 110 mm length, y across the 80 mm width). The pattern is intentionally
+// trapezoidal because antenna and edge connectors occupy the board corners.
+board_holes  = [[40, 4], [80, 4], [4, 76], [106, 76]];
 board_hole   = 2.7;    // M2.5 clearance
-board_off_x  = 10;     // board hole-pattern origin offset from plate corner
-board_off_y  = 13;
+board_off_x  = 20;     // board origin offset from plate corner
+board_off_y  = 10;
 
 // acoustic path: cavity under vent + channel to mic position
 vent_cav_d   = 12;     // vent cavity diameter (aligns with enclosure P3 vent)
 vent_cav_z   = 2.0;    // cavity depth
 channel_w    = 5;      // acoustic channel width
 channel_z    = 2.0;
-// mic position in board coordinates — MK1 location on the PCBA;
-// VERIFY against mechanical/ecocell-v3-board.step before cutting.
-mic_x        = board_off_x + 30;
-mic_y        = board_off_y + 40;
+// mic position in plate coordinates — MK1 bottom-port drill is at board
+// coordinate (20.0, 56.77), verified against the released PCB/drill file.
+mic_x        = board_off_x + 20.0;
+mic_y        = board_off_y + 56.77;
 mic_ring_d   = 10;     // foam ring seat diameter
 mic_ring_z   = 0.8;    // shallow seat for the foam gasket ring
 
@@ -60,8 +65,10 @@ difference() {
   holes_xy(insert_dx, insert_dy, insert_hole,
            (plate_x - insert_dx) / 2, (plate_y - insert_dy) / 2);
 
-  // board standoff holes
-  holes_xy(board_dx, board_dy, board_hole, board_off_x, board_off_y);
+  // board standoff holes, matched to H1-H4 in the released PCB
+  for (p = board_holes)
+    translate([board_off_x + p[0], board_off_y + p[1], -1])
+      cylinder(d = board_hole, h = plate_t + 2);
 
   // vent cavity (top face down)
   translate([plate_x/2, plate_y/2, plate_t - vent_cav_z])

@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -19,6 +22,27 @@ class ReleaseV3Tests(unittest.TestCase):
         rendered = adapter.run(steps, execute=False)
         self.assertIn("openocd", rendered[0])
         self.assertIn("esptool.py", rendered[1])
+
+    def test_provisioning_refuses_the_unapproved_candidate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "unit.json"
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "tools/provision/provision.py"),
+                    "--profile", str(ROOT / "firmware/common/profiles/us-dts.json"),
+                    "--serial", "TEST-001",
+                    "--hardware-rev", "v3.2-engineering-candidate",
+                    "--u5-hash", "0" * 64,
+                    "--s3-hash", "0" * 64,
+                    "--out", str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("provisioning blocked", result.stderr)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

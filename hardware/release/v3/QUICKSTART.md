@@ -1,14 +1,26 @@
-# EcoCell v3 quick start
+# EcoCell v3.2 engineering bring-up
 
-Draft: not approved for customer shipment.
+**Not a customer quick start.** No land or water field unit is released.
+Provisioning, QR identity, factory self-test, production credentials, and
+customer radio configuration are not implemented or validated. Do not deploy,
+submerge, connect a field battery/solar panel, record people, or enable radio
+transmission using this candidate.
 
-1. Inspect the node, antenna, battery connector, seals, and QR identity label.
-2. Mount the node with the approved bracket; keep antennas clear of metal and obstruction.
-3. Connect solar input or charged battery pack. Do not substitute unapproved packs.
-4. Power on and wait for provisioning state.
-5. Scan the unit QR code; use the unique provisioning credential supplied with the unit.
-6. Select country/market only if prompted. A non-supported market must block radio TX.
-7. Confirm recording scope, lane consent, time/GNSS fix, and self-test result.
-8. Install the SD card if shipped separately; verify spool/checkpoint status.
-9. Close and torque glands/seals; perform the field leak check if deployed wet-side.
-10. Record serial, site ID, consent scope, and operator in the deployment log.
+For an authorized engineering first article only:
+
+1. Confirm the board, BOM/CPL, fabrication ZIP, and firmware hashes match
+   `ENGINEERING-ORDER-PACKAGE.md`; open a serialized traveler.
+2. Inspect the bare PCBA and record lot, serial, orientation, photographs,
+   and any defects before applying power.
+3. Follow `MANUFACTURING-TEST.md`: use the specified current-limited bench
+   supply for initial checks. Do not connect a battery until the input path
+   has passed its documented checks.
+4. Flash only the hash-pinned engineering images under the bench traveler.
+   Do not provision production credentials. Keep the radio disabled.
+5. Run each functional check only with appropriate instruments and record
+   actual measurements, instrument IDs, and pass/fail disposition. Do not
+   substitute assumed limits for missing approved limits.
+6. On abnormal current, heating, smell, unexpected RF, or data corruption,
+   remove power, quarantine the article, and record the fault before rework.
+7. Do not proceed to enclosure mules until PCBA bring-up and fault
+   disposition are complete. The water enclosure has no deployment approval.

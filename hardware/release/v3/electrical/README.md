@@ -13,7 +13,7 @@ Generated design artifacts:
 - `ecocell-v3.kicad_pcb` — installed routed v3.2 engineering candidate
 - `ecocell-v3.kicad_pro` — KiCad project
 - `ecocell-v3.net` — exported netlist
-- `ecocell-v3.dsn` / `ecocell-v3.ses` — Specctra design/session files from the autoroute pass
+- `ecocell-v3.dsn` — current Specctra design export regenerated from the release PCB. The obsolete autoroute `.ses` result is retained only as `historical/ecocell-v3-autoroute-20261207.ses`; it predates manual completion/substitution work and is not a production artifact
 - `ecocell-v3-schematic.pdf` — review rendering
 - `ecocell-v3-cpl.csv` — generated component position file
 - `fab/` + `ecocell-v3-fab.zip` — generated Gerber + Excellon drill set
@@ -22,6 +22,7 @@ Generated design artifacts:
 - `../mechanical/step-export.log` — model-resolution diagnostics for that STEP
 - `drc-report.txt` / `drc-report-all.txt` — error-level and physical DRC reports
 - `drc-parity-report-all.txt` — complete warning-level schematic/PCB parity report
+- `ECO-V3-ROUTE-CLEANUP.md` — DRC/ERC findings and the narrowly scoped route/silkscreen cleanup
 - `PARITY-DISPOSITIONS.csv` — parity regression audit output (empty when clean)
 - `erc-report.txt` — current schematic ERC report (0 errors, 0 warnings)
 - `BOM-CONTROLLED.csv` — authoritative controlled part list; `BOM-DRAFT.csv` remains a compatibility mirror
@@ -32,9 +33,8 @@ Generated design artifacts:
 
 Regeneration: `python3 tools/pcb/gen_v3_sch.py` for the schematic. The
 production fab exporter (`python3 tools/pcb/export_v3_fab.py`) requires a
-candidate board with zero error-level DRC/parity violations. Full
-schematic/PCB parity is additionally clean (0 warnings) and regression-gated
-by `tools/pcb/audit_v3_parity.py`.
+candidate board with zero physical DRC violations and zero schematic/PCB
+parity warnings; `tools/pcb/audit_v3_parity.py` regression-gates both.
 
 Required before production release (engineering prototype status does not waive these):
 

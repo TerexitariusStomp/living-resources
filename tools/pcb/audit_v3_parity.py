@@ -40,58 +40,13 @@ with tempfile.TemporaryDirectory(prefix="ecocell-parity-") as temp:
 if report.get("unconnected_items"):
     fail("physical DRC must be clean before parity is audited")
 
-# Error-level violations are never acceptable.  Warnings must exactly
-# match the documented first-article accepted set (see
-# PRODUCTION-HARDENING-STATE.md): two inherent silk_edge_clearance items
-# on the J1 edge connector and five track_dangling stubs on low-speed
-# nets flagged for bring-up review.  Any new warning is a regression.
-ACCEPTED_WARNINGS = {
-    ("silk_edge_clearance", "J1"): 2,
-    ("track_dangling", "SENSOR_3V3"): 1,
-    ("track_dangling", "CC2_RD"): 2,
-    ("track_dangling", "PDM_CLK"): 1,
-    ("track_dangling", "PDM_DATA"): 1,
-}
-
-errors = []
-warning_counts = {}
-for violation in report.get("violations", []):
-    severity = violation.get("severity", "")
-    if severity == "error":
-        errors.append(violation)
-        continue
-    key = None
-    if violation.get("type") == "silk_edge_clearance":
-        for item in violation.get("items", []):
-            if " of J1 " in item.get("description", ""):
-                key = ("silk_edge_clearance", "J1")
-    elif violation.get("type") == "track_dangling":
-        for item in violation.get("items", []):
-            desc = item.get("description", "")
-            if "Track [" in desc:
-                net = desc.split("Track [", 1)[1].split("]", 1)[0]
-                key = ("track_dangling", net)
-    warning_counts[key] = warning_counts.get(key, 0) + 1
-
-if errors:
-    fail(f"physical DRC has {len(errors)} error-level violation(s)")
-
-extra = {k: v for k, v in warning_counts.items()
-         if ACCEPTED_WARNINGS.get(k, 0) < v}
-unknown = {k: v for k, v in warning_counts.items()
-           if k not in ACCEPTED_WARNINGS}
-missing = {k: v for k, v in ACCEPTED_WARNINGS.items()
-           if warning_counts.get(k, 0) != v}
-if extra or unknown:
-    fail(f"warning regression beyond accepted set: extra={extra} "
-         f"unknown={unknown}")
-if missing:
-    # Accepted warnings disappearing is not a failure — it means the
-    # underlying cleanup landed — but the set must not partially drift.
-    drift = {k for k in missing if warning_counts.get(k, 0) not in (0, v)}
-    if drift:
-        fail(f"accepted-warning drift: {drift}; update the audit after "
-             "reviewing the change")
+violations = report.get("violations", [])
+if violations:
+    counts = {}
+    for violation in violations:
+        key = (violation.get("severity", ""), violation.get("type", "unknown"))
+        counts[key] = counts.get(key, 0) + 1
+    fail(f"physical DRC must have zero violations; found {counts}")
 
 rows = []
 for violation in report.get("schematic_parity", []):

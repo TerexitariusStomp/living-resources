@@ -1,5 +1,10 @@
 # EcoCell v3.2 manufacturing test and provisioning procedure
 
+**Status: engineering test plan, not an executable or validated factory
+procedure.** Numeric acceptance limits, calibrated fixture definitions, a
+signed firmware/provisioning workflow, and first-article records are still
+missing. Do not use this document alone to accept production inventory.
+
 ## 1. Acceptance of bare PCBA
 
 Before firmware, inspect and record: PCBA lot, serial, photos of both sides, connector orientation, USB-C shell seating, SD socket seating, RF connector torque/solder, camera FPC actuator, solder joints under U_S3/U5/U11, and absence of solder balls around fine-pitch parts.
@@ -27,11 +32,13 @@ Use a current-limited bench supply first. Do not connect a battery until input-p
 
 Each serialized unit must pass:
 
-- U5/S3 boot and interprocessor UART exchange
+- U5/S3 boot and interprocessor UART exchange, proving GPIO41 is S3 RX and GPIO42 is S3 TX against the straight copper
+- U5/GNSS byte exchange at the ATGM332D-6N-74 default 115200 baud, proving the LPUART pin-swap configuration
+- U5/RAK UART2 AT exchange, proving the USART1 pin-swap configuration; S3/RAK UART1 crossing must be separately exercised if that bearer is enabled
 - RTC set/read and interrupt or FOUT behavior
 - I2C scan and valid readings from SHT40, HP203B, BH1730
 - microSD detect/mount/write/read/verify
-- GNSS UART data and active-antenna current/fault observation
+- GNSS UART data, checksum-valid NMEA/fix transition, and active-antenna current/fault observation
 - RAK3172 AT/RF smoke test using approved antenna and regional profile
 - camera detect plus frame capture through controlled lighting
 - PIR input stimulus test

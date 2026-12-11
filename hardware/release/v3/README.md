@@ -13,6 +13,8 @@ Current status: **pre-release / engineering implementation**. No v3 board is app
 - `compliance/` — market matrix, radio integration, tech file, safety/battery/privacy/export docs
 - `electrical/` — controlled electrical manufacturing package placeholder
 - `mechanical/` — controlled mechanical/install package placeholder
+- `ENGINEERING-ORDER-PACKAGE.md` — revision-hashed first-article scope and
+  exclusions; review package only, not order authorization
 
 ## Rule
 

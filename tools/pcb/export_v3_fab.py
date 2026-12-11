@@ -14,7 +14,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pcbnew
-from route_v3 import check_power_track_widths
+from route_v3 import check_power_track_widths, configure_routing_netclasses
 
 if not os.environ.get("KICAD10_3DMODEL_DIR"):
     user_model_dir = os.path.join(
@@ -26,6 +26,7 @@ ELEC = os.path.normpath(os.path.join(
     HERE, "..", "..", "hardware", "release", "v3", "electrical"))
 MECH = os.path.normpath(os.path.join(ELEC, "..", "mechanical"))
 PCB = os.path.join(ELEC, "ecocell-v3.kicad_pcb")
+DSN = os.path.join(ELEC, "ecocell-v3.dsn")
 SCH = os.path.join(ELEC, "ecocell-v3.kicad_sch")
 FAB = os.path.join(ELEC, "fab")
 os.makedirs(FAB, exist_ok=True)
@@ -46,8 +47,8 @@ def run(cmd):
     return r
 
 
-# Gate manufacturing exports on error-level DRC and schematic parity. Keep a
-# full report too so accepted cosmetic warnings remain visible in the record.
+# Gate manufacturing exports on error-level DRC and the complete parity
+# audit. Keep full reports in the package for review.
 run(["kicad-cli", "pcb", "drc", PCB, "--severity-error",
      "--schematic-parity", "--exit-code-violations",
      "-o", os.path.join(ELEC, "drc-report.txt")])
@@ -62,6 +63,9 @@ try:
     check_power_track_widths(candidate_board)
 except ValueError as exc:
     sys.exit(str(exc))
+configure_routing_netclasses(candidate_board)
+if not pcbnew.ExportSpecctraDSN(candidate_board, DSN):
+    sys.exit("failed to export Specctra DSN from the current board")
 
 # Export into a fresh directory so stale Gerbers can never leak into the zip.
 with tempfile.TemporaryDirectory(prefix="ecocell-v3-fab-", dir=ELEC) as fab_work:

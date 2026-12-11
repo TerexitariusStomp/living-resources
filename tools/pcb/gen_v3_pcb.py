@@ -8,6 +8,18 @@ the connectivity intent until the reviewed pin map and routing pass lands.
 
 import csv
 import os
+import sys
+
+if os.environ.get("ECOCELL_ALLOW_PRE_SUBSTITUTION_SCAFFOLD") != "1":
+    raise SystemExit(
+        "gen_v3_pcb.py is a pre-substitution placement scaffold only: it "
+        "still describes the superseded T5837/WROOM-era placement and would "
+        "overwrite the reviewed/routed v3.2 board. Use the checked-in "
+        "hardware/release/v3/electrical/ecocell-v3.kicad_pcb as the release "
+        "authority. Set ECOCELL_ALLOW_PRE_SUBSTITUTION_SCAFFOLD=1 only for "
+        "archaeological regeneration in a scratch tree."
+    )
+
 import pcbnew
 from pcbnew import VECTOR2I_MM
 

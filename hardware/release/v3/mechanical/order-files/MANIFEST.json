@@ -1,0 +1,43 @@
+{
+  "schema": "ecocell-v3-mechanical-meshes/1",
+  "status": "engineering-quote-and-fit-check-only",
+  "source_revision": "v3.2-engineering-candidate",
+  "files": {
+    "land_adapter_plate.stl": {
+      "source": "hardware/release/v3/mechanical/cad/enclosure_land_plate.scad",
+      "sha256": "b2efa8c8db491d3a5a44be9f5b2009007abd1335e4d9fdd1e0ee50385972d59c",
+      "bytes": 480494,
+      "openscad_defines": []
+    },
+    "water_internal_sled.stl": {
+      "source": "hardware/release/v3/mechanical/cad/enclosure_water_sled.scad",
+      "sha256": "7ed1d3d34277e778445266896d564f0829c6dcc134505c01e47a7506f20d094b",
+      "bytes": 162930,
+      "openscad_defines": []
+    },
+    "water_endcap_dry.stl": {
+      "source": "hardware/release/v3/mechanical/cad/enclosure_water_endcap.scad",
+      "sha256": "07026e6e7736038f16874f98844412ef8fe3b50059fc653d6a2e7c3e6fbb1619",
+      "bytes": 777144,
+      "openscad_defines": [
+        "pen_holes=[]",
+        "test_port=false"
+      ]
+    },
+    "water_endcap_pressure_test.stl": {
+      "source": "hardware/release/v3/mechanical/cad/enclosure_water_endcap.scad",
+      "sha256": "67c405e581e5fd158c427f30bd7546ea4c88a79069ec37e180d0e1ed695ae8c9",
+      "bytes": 863689,
+      "openscad_defines": [
+        "pen_holes=[]",
+        "test_port=true"
+      ]
+    },
+    "water_endcap_wet_candidate.stl": {
+      "source": "hardware/release/v3/mechanical/cad/enclosure_water_endcap.scad",
+      "sha256": "cd8972e2b3da5651aa511fab3ded1a910de7e92699c78a90c17cfc53a6f558e9",
+      "bytes": 1032135,
+      "openscad_defines": []
+    }
+  }
+}

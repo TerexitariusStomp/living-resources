@@ -37,7 +37,7 @@ class RegulatoryProfile:
     spreading_factor: int
     channels: tuple[int, ...]
     antenna_id: str
-    antenna_gain_dbi: float
+    antenna_gain_dbi: float | None
     firmware_image: str
     allowed: bool = True
     notes: str = ""
@@ -55,15 +55,24 @@ class RegulatoryProfile:
         errors: list[str] = []
         if not self.allowed:
             errors.append("profile is not sale-enabled")
-        if self.hardware_sku not in {"RAK3172-TE-9-SM-I", "RAK3172-TE-9-SM-NI",
-                                     "RAK3172-T-9-SM-NI"}:
-            errors.append(f"unsupported RAK hardware SKU: {self.hardware_sku}")
-        if not self.antenna_id:
+        errors.extend(self.validate_radio_parameters())
+        return errors
+
+    def validate_radio_parameters(self) -> list[str]:
+        """Validate RF parameter consistency without asserting sale approval."""
+        errors: list[str] = []
+        if self.hardware_sku != "RAK3172-T-9-SM-NI":
+            errors.append(
+                f"unsupported v3.2 RAK hardware SKU: {self.hardware_sku}"
+            )
+        if not self.antenna_id or self.antenna_id.startswith("unselected"):
             errors.append("antenna identity is required")
-        if self.antenna_gain_dbi > 6.0:
+        if self.antenna_gain_dbi is None:
+            errors.append("antenna gain is required")
+        elif self.antenna_gain_dbi > 6.0:
             errors.append("antenna gain exceeds conservative integration limit")
         if self.firmware_image != "RAK3172-T_latest":
-            errors.append("RAK3172-T/TE hardware must run RAK3172-T_latest RUI3 firmware")
+            errors.append("RAK3172-T hardware must run RAK3172-T_latest RUI3 firmware")
         if not self.channels:
             errors.append("at least one channel is required")
         for hz in self.channels:

@@ -20,7 +20,7 @@ The v3.2 design is intended for reproducible first-article manufacture and contr
 
 ## USB-C and ESD
 
-- `J1` is GCT USB4105-GF-A-120. CC1/CC2 each use 5.1 kΩ Rd. Shell is grounded; SBU pins are not used.
+- `J1` is the substituted Korean Hroparts TYPE-C-31-M-12 (LCSC C165948). CC1/CC2 each use 5.1 kΩ Rd. Shell is grounded; SBU pins are not used.
 - USBLC6-2SC6 (`U8`) is placed at the USB connector. The connector-side data nets are `USB_DP_CONN`/`USB_DM_CONN`; the protected side is `USB_DP_ESD`/`USB_DM_ESD`; R25/R26 are 33 Ω series resistors before ESP32-S3 GPIO20/GPIO19. USBLC6 pin 5 is bypassed to GND with C41=100 nF.
 - The USB connector shell overhangs the board edge by design for cable access. The controlled project copper-to-edge minimum is 0.30 mm, matching the intended fab capability; the shell pads are approximately 0.345 mm from the outline. All other copper must meet or exceed the same 0.30 mm floor.
 
@@ -41,6 +41,41 @@ This is **not** a charge amplifier, low-noise piezo preamplifier, biased hydroph
 
 - RX8900CE pinout was corrected/verified: FOE/VDD/VBAT are supplied, FOUT is available to U5, I2C is on the shared bus, and `/INT` is `RTC_INT` with 100 kΩ pull-up (R35).
 - BH1730 `/INT` is open-drain and connects to U5 PB10 as `LIGHT_INT` with 100 kΩ pull-up (R34) to `SYS_3V3`. Do not rely on it as an input-only CMOS signal.
+
+## Current firmware runtime boundary
+
+The U5/S3 firmware now has a compile-tested telemetry path. U5 samples power
+status and the SHT40, HP203B and BH1730, marks each field valid only when its
+driver read succeeds, writes CRC-protected ENV/PWR v1 records to the
+append-only FAT32 `ECV3LOG.BIN`, then attempts local USART2 wire-v2
+forwarding. The wire-v2 CRC covers frame kind and length as well as payload,
+and the S3 validates version, length, range and framing CRC. Firmware never
+formats cards. The formats are documented in `firmware/common/frame_schema.json`.
+
+This implementation does not imply the complete product data path: there is
+no acknowledgement/deletion or capacity policy, GNSS/RTC time discipline,
+audio or camera capture, RAK session, network uplink, consent service or
+on-target sensor test. RF remains blocked. Keep the corresponding release
+gates open until real implementation and evidence exist.
+
+
+## UART crossing scheme
+
+The v3.2 copper routes several adjacent UART pins straight rather than
+pre-crossed. Firmware owns the crossing deliberately:
+
+- U5 LPUART1 PG7/PG8 connects straight to ATGM332D TXD0/RXD0; U5 firmware
+  enables the STM32 USART TX/RX pin-swap feature, making PG7=RX and PG8=TX.
+- U5 USART1 PA9/PA10 connects straight to RAK3172 UART2 TX/RX; U5 firmware
+  enables the same pin-swap feature, making PA9=RX and PA10=TX.
+- U5 USART2 PA2/PA3 connects straight to S3 GPIO41/42; S3 firmware assigns
+  GPIO41=RX and GPIO42=TX through the GPIO matrix.
+- S3 GPIO9/10 to RAK UART1 is conventionally crossed in copper
+  (S3 TX -> RAK RX, S3 RX -> RAK TX).
+
+This is machine-checkable design intent, not on-target validation. The first
+article must loop back or observe each byte path before relying on radio,
+GNSS, or interprocessor traffic.
 
 ## Debug and production-test access
 

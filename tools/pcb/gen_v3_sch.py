@@ -328,6 +328,10 @@ COMPS = [
     ("C36", "100nF 0603 camera rail", "Capacitor_SMD:C_0603", [("1", "CAM_3V3"), ("2", "GND")]),
     ("J_ANT_GNSS", "GNSS passive antenna IPEX", "RF_Connector:IPEX", [
         ("1", "GNSS_ANT"), ("2", "GND")]),
+    ("H1", "M2.5 NPTH", "MountingHole:MountingHole_2.7mm", []),
+    ("H2", "M2.5 NPTH", "MountingHole:MountingHole_2.7mm", []),
+    ("H3", "M2.5 NPTH", "MountingHole:MountingHole_2.7mm", []),
+    ("H4", "M2.5 NPTH", "MountingHole:MountingHole_2.7mm", []),
 ]
 
 P = 2.54
@@ -385,6 +389,7 @@ for i, (ref, value, fp, pins) in enumerate(COMPS):
     fp = FOOTPRINT_MAP.get(fp, fp)
     excluded_from_bom = legacy_ref in {
         "C42", "C43", "TP_U5RX", "FID1", "FID2", "FID3",
+        "H1", "H2", "H3", "H4",
     }
     if legacy_ref in EXTRA_NC_PINS:
         prefix, extra_pads = EXTRA_NC_PINS[legacy_ref]
