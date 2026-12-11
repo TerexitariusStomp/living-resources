@@ -22,8 +22,9 @@ static bool nvs_ensure(void)
     esp_err_t err = nvs_flash_init();
     if (err == ESP_ERR_NVS_NO_FREE_PAGES ||
         err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
-        if (nvs_flash_erase() != ESP_OK) { return false; }
-        err = nvs_flash_init();
+        /* Never silently erase manufacturing, calibration, consent, or
+         * provisioning state. Recovery requires an explicit service action. */
+        return false;
     }
     nvs_ready = (err == ESP_OK);
     return nvs_ready;

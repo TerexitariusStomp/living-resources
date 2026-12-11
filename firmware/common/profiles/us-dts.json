@@ -1,7 +1,7 @@
 {
-  "profile_id": "us-dts-500k-sf8-rak3172te-v1",
+  "profile_id": "us-dts-500k-sf8-rak3172tni-eng-v1",
   "market": "US",
-  "hardware_sku": "RAK3172-TE-9-SM-I",
+  "hardware_sku": "RAK3172-T-9-SM-NI",
   "wifi_country": "US",
   "lora_band": {
     "name": "US915-DTS",
@@ -24,9 +24,9 @@
     912600000,
     914200000
   ],
-  "antenna_id": "rak-certified-2.3dbi-ipex-v1",
-  "antenna_gain_dbi": 2.3,
+  "antenna_id": "unselected-engineering-antenna",
+  "antenna_gain_dbi": null,
   "firmware_image": "RAK3172-T_latest",
-  "allowed": true,
-  "notes": "Initial US sale baseline pending final grant/lab verification; blocks arbitrary fixed-channel narrowband P2P."
+  "allowed": false,
+  "notes": "Engineering radio-parameter profile only. The v3.2 candidate uses a bare ESP32-S3FH4R2 and RAK3172-T-9-SM-NI; neither the host radio path nor the -NI antenna integration is approved for sale. This profile must remain blocked until the market-specific grant, antenna, host EMC, and release gates are closed."
 }

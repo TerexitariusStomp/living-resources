@@ -18,5 +18,6 @@ typedef struct {
 
 bool v3_frame_meta_valid(const v3_frame_meta_t *meta);
 uint16_t v3_frame_crc16(const void *data, uint32_t len);
+uint16_t v3_link_crc16(uint8_t kind, uint16_t len, const void *payload);
 
 #endif

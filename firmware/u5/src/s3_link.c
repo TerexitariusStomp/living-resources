@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /*
  * U5->S3 framed transport on USART2 (PA2/PA3, AF7, 115200).
- * Wire format: 0xA5 'V3' kind len16 payload crc16 — the same CRC16 as
- * firmware/common/c/v3_frame.c so host tests cover the on-wire path.
+ * Wire format: 0xA5 '4' kind len16 payload crc16. CRC covers kind, length,
+ * and payload so corrupted headers cannot relabel or truncate valid data.
  */
 
 #include "s3_link.h"
@@ -17,7 +17,7 @@ static u5_uart_t link;
 
 #define S3_LINK_MAGIC0 0xA5u
 #define S3_LINK_MAX_PAYLOAD 240u
-#define S3_LINK_MAGIC1 '3'
+#define S3_LINK_MAGIC1 '4'
 
 bool s3_link_init(void)
 {
@@ -32,9 +32,9 @@ bool s3_link_init(void)
 
 int s3_link_send(uint8_t kind, const uint8_t *payload, uint16_t len)
 {
-    if (len > S3_LINK_MAX_PAYLOAD) { return -1; }
+    if (len > S3_LINK_MAX_PAYLOAD || (len && !payload)) { return -1; }
     uint8_t buf[S3_LINK_MAX_PAYLOAD + 8];
-    uint16_t crc = v3_frame_crc16(payload, len);
+    uint16_t crc = v3_link_crc16(kind, len, payload);
     buf[0] = S3_LINK_MAGIC0;
     buf[1] = S3_LINK_MAGIC1;
     buf[2] = kind;
@@ -51,9 +51,10 @@ int s3_link_send(uint8_t kind, const uint8_t *payload, uint16_t len)
 #endif
 }
 
-int s3_link_read_frame(uint8_t *buf, uint16_t max, uint32_t to_ms)
+int s3_link_read_frame(uint8_t *kind, uint8_t *buf, uint16_t max, uint32_t to_ms)
 {
 #if defined(STM32U575xx)
+    if (!kind || !buf || max < 2u) { return -2; }
     uint8_t h[5];
     for (;;) {
         if (HAL_UART_Receive(&link.handle, h, 1, to_ms) != HAL_OK) { return -1; }
@@ -66,11 +67,12 @@ int s3_link_read_frame(uint8_t *buf, uint16_t max, uint32_t to_ms)
     if (HAL_UART_Receive(&link.handle, buf, (uint16_t)(len + 2), to_ms) != HAL_OK) {
         return -1;
     }
-    uint16_t crc = v3_frame_crc16(buf, len);
+    *kind = h[2];
+    uint16_t crc = v3_link_crc16(h[2], len, buf);
     if ((buf[len] | (buf[len + 1] << 8)) != crc) { return -3; }
     return (int)len;
 #else
-    (void)buf; (void)max; (void)to_ms;
+    (void)kind; (void)buf; (void)max; (void)to_ms;
     return -1;
 #endif
 }

@@ -21,13 +21,16 @@ TARGET := ecocell-u5
 CFLAGS := -mcpu=cortex-m33 -mthumb -mfpu=fpv5-sp-d16 -mfloat-abi=hard \
   -DSTM32U575xx -DUSE_HAL_DRIVER \
   -Os -ffunction-sections -fdata-sections -Wall -Wextra \
-  -Isrc -Iplatform -I$(CUBE_DEV)/Include -I$(CUBE_CMSIS) \
+  -Isrc -Iplatform -Ithird_party/fatfs/src \
+  -I$(CUBE_DEV)/Include -I$(CUBE_CMSIS) \
   -I$(CUBE_HAL)/Inc -I../common/c
 
 CSRCS := src/main.c \
   src/power_sense.c \
   src/uartx.c \
   src/rak_uart.c \
+  src/rak_session.c \
+  src/lorawan_session.c \
   src/gnss_lpuart.c \
   src/env_i2c.c \
   src/s3_link.c \
@@ -35,9 +38,24 @@ CSRCS := src/main.c \
   src/syscalls.c \
   src/pdm_adf.c \
   src/sd_spool.c \
+  src/guano.c \
+  src/audio_policy.c \
+  src/sched_core.c \
+  src/pps_core.c \
+  src/pps_capture.c \
+  src/rtc_rx8900.c \
+  src/wav.c \
+  src/audio_spool.c \
+  src/sd_capacity.c \
+  src/img_spool.c \
+  third_party/fatfs/src/ff.c \
   ../common/c/v3_power.c \
   ../common/c/v3_regulatory.c \
   ../common/c/v3_frame.c \
+  ../common/c/v3_telemetry.c \
+  ../common/c/v3_telemetry2.c \
+  ../common/c/v3_chunk.c \
+  ../common/c/v3_spool.c \
   $(CUBE_DEV)/Source/Templates/system_stm32u5xx.c \
   $(CUBE_HAL)/Src/stm32u5xx_hal.c \
   $(CUBE_HAL)/Src/stm32u5xx_hal_cortex.c \
@@ -60,7 +78,10 @@ CSRCS := src/main.c \
   $(CUBE_HAL)/Src/stm32u5xx_hal_sd.c \
   $(CUBE_HAL)/Src/stm32u5xx_ll_sdmmc.c \
   $(CUBE_HAL)/Src/stm32u5xx_hal_sd_ex.c \
-  $(CUBE_HAL)/Src/stm32u5xx_hal_dma.c
+  $(CUBE_HAL)/Src/stm32u5xx_hal_dma.c \
+  $(CUBE_HAL)/Src/stm32u5xx_hal_dma_ex.c \
+  $(CUBE_HAL)/Src/stm32u5xx_hal_tim.c \
+  $(CUBE_HAL)/Src/stm32u5xx_hal_tim_ex.c
 
 ASRCS := $(CUBE_DEV)/Source/Templates/gcc/startup_stm32u575xx.s
 
@@ -72,7 +93,8 @@ LDFLAGS := -mcpu=cortex-m33 -mthumb -mfpu=fpv5-sp-d16 -mfloat-abi=hard \
   -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map --specs=nano.specs \
   --specs=nosys.specs
 
-vpath %.c src ../common/c $(CUBE_DEV)/Source/Templates $(CUBE_HAL)/Src
+vpath %.c src ../common/c third_party/fatfs/src \
+  $(CUBE_DEV)/Source/Templates $(CUBE_HAL)/Src
 
 all: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).bin $(BUILD)/$(TARGET).hex
 	$(SIZE) $(BUILD)/$(TARGET).elf

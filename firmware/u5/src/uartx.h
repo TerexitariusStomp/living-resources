@@ -16,6 +16,10 @@ typedef struct {
 bool u5_uart_init(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
                   GPIO_TypeDef *tx_port, uint16_t tx_pin,
                   GPIO_TypeDef *rx_port, uint16_t rx_pin, uint32_t af);
+/* Same as u5_uart_init, with the USART TX/RX pin-swap feature enabled. */
+bool u5_uart_init_swapped(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
+                          GPIO_TypeDef *tx_port, uint16_t tx_pin,
+                          GPIO_TypeDef *rx_port, uint16_t rx_pin, uint32_t af);
 int  u5_uart_write(u5_uart_t *u, const uint8_t *buf, uint16_t len, uint32_t to_ms);
 int  u5_uart_read_line(u5_uart_t *u, char *buf, uint16_t max, uint32_t to_ms);
 #endif

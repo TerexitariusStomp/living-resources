@@ -1,0 +1,7 @@
+## SPDX-License-Identifier: AGPL-3.0-or-later
+## Pinned camera component — see firmware/ADOPTED-OSS.md (Apache-2.0).
+dependencies:
+  espressif/esp32-camera:
+    version: "2.0.15"
+    rules:
+      - if: "target in [esp32s3]"

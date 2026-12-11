@@ -8,6 +8,6 @@
 
 bool s3_link_init(void);
 int  s3_link_send(uint8_t kind, const uint8_t *payload, uint16_t len);
-int  s3_link_read_frame(uint8_t *buf, uint16_t max, uint32_t to_ms);
+int  s3_link_read_frame(uint8_t *kind, uint8_t *buf, uint16_t max, uint32_t to_ms);
 
 #endif

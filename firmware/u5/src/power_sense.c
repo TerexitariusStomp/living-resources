@@ -31,6 +31,20 @@ bool u5_power_sense_init(void)
     g.Pin = GPIO_PIN_4 | GPIO_PIN_5;
     HAL_GPIO_Init(GPIOC, &g);
 
+    /* Status inputs are externally pulled open-drain signals per PIN-MAP:
+     * PA7 CHG_STAT, PB1 PWR_PG, PB10 LIGHT_INT. Configure them explicitly;
+     * otherwise their reads are floating input-state accidents. */
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    g.Mode = GPIO_MODE_INPUT;
+    g.Pull = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_LOW;
+    g.Alternate = 0;
+    g.Pin = GPIO_PIN_7;
+    HAL_GPIO_Init(GPIOA, &g);
+    g.Pin = GPIO_PIN_1 | GPIO_PIN_10;
+    HAL_GPIO_Init(GPIOB, &g);
+
     u5_adc.Instance = ADC1;
     u5_adc.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV4;
     u5_adc.Init.Resolution = ADC_RESOLUTION_12B;

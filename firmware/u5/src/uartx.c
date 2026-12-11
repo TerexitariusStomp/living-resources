@@ -23,9 +23,10 @@ static void gpio_clk_enable(GPIO_TypeDef *port)
     else if (port == GPIOG) { __HAL_RCC_GPIOG_CLK_ENABLE(); }
 }
 
-bool u5_uart_init(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
-                  GPIO_TypeDef *tx_port, uint16_t tx_pin,
-                  GPIO_TypeDef *rx_port, uint16_t rx_pin, uint32_t af)
+static bool uart_init_common(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
+                             GPIO_TypeDef *tx_port, uint16_t tx_pin,
+                             GPIO_TypeDef *rx_port, uint16_t rx_pin,
+                             uint32_t af, bool swap)
 {
     GPIO_InitTypeDef g = {0};
     g.Mode = GPIO_MODE_AF_PP;
@@ -51,7 +52,27 @@ bool u5_uart_init(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
     u->handle.Init.OverSampling = UART_OVERSAMPLING_16;
     u->handle.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
     u->handle.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+    if (swap) {
+        u->handle.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_SWAP_INIT;
+        u->handle.AdvancedInit.Swap = UART_ADVFEATURE_SWAP_ENABLE;
+    }
     return HAL_UART_Init(&u->handle) == HAL_OK;
+}
+
+bool u5_uart_init(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
+                  GPIO_TypeDef *tx_port, uint16_t tx_pin,
+                  GPIO_TypeDef *rx_port, uint16_t rx_pin, uint32_t af)
+{
+    return uart_init_common(u, inst, baud, tx_port, tx_pin,
+                            rx_port, rx_pin, af, false);
+}
+
+bool u5_uart_init_swapped(u5_uart_t *u, USART_TypeDef *inst, uint32_t baud,
+                          GPIO_TypeDef *tx_port, uint16_t tx_pin,
+                          GPIO_TypeDef *rx_port, uint16_t rx_pin, uint32_t af)
+{
+    return uart_init_common(u, inst, baud, tx_port, tx_pin,
+                            rx_port, rx_pin, af, true);
 }
 
 int u5_uart_write(u5_uart_t *u, const uint8_t *buf, uint16_t len, uint32_t to_ms)

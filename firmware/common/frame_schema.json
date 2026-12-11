@@ -2,15 +2,211 @@
   "schema": "ecocell.v3",
   "version": 1,
   "frames": {
-    "DET1": {"required": ["node", "ts", "lane", "score", "evidence_said"]},
-    "ENV1": {"required": ["node", "ts", "temp_c", "rh_pct", "pressure_pa", "lux"]},
-    "PWR1": {"required": ["node", "ts", "vbat_mv", "ibus_ma", "charge_state", "power_mode"]},
-    "IMG1": {"required": ["node", "ts", "sha256", "bytes", "consent_scope"]},
-    "AUD1": {"required": ["node", "ts", "seq", "codec", "sample_rate", "payload_said"]},
-    "TST1": {"required": ["node", "ts", "checks", "result"]}
+    "DET1": {
+      "required": [
+        "node",
+        "ts",
+        "lane",
+        "score",
+        "evidence_said"
+      ]
+    },
+    "ENV1": {
+      "required": [
+        "node",
+        "ts",
+        "temp_c",
+        "rh_pct",
+        "pressure_pa",
+        "lux"
+      ]
+    },
+    "PWR1": {
+      "required": [
+        "node",
+        "ts",
+        "vbat_mv",
+        "ibus_ma",
+        "charge_state",
+        "power_mode"
+      ]
+    },
+    "IMG1": {
+      "required": [
+        "node",
+        "ts",
+        "sha256",
+        "bytes",
+        "consent_scope"
+      ]
+    },
+    "AUD1": {
+      "required": [
+        "node",
+        "ts",
+        "seq",
+        "codec",
+        "sample_rate",
+        "payload_said"
+      ]
+    },
+    "TST1": {
+      "required": [
+        "node",
+        "ts",
+        "checks",
+        "result"
+      ]
+    }
   },
   "metadata_required": [
-    "hardware_rev", "firmware_rev", "radio_region", "regulatory_profile",
-    "antenna_id", "calibration_ids", "clock_source", "consent_scope"
-  ]
+    "hardware_rev",
+    "firmware_rev",
+    "radio_region",
+    "regulatory_profile",
+    "antenna_id",
+    "calibration_ids",
+    "clock_source",
+    "consent_scope"
+  ],
+  "local_mcu_wire": {
+    "scope": "U5-to-S3 UART only; not the uplink JSON or a witnessed receipt",
+    "framing": "A5 34 kind length_le16 payload crc16_le",
+    "crc": "CRC-16/Modbus, initial 0xFFFF, polynomial 0xA001; covers kind, length, and payload (not sync bytes)",
+    "version": 3,
+    "time_field": "epoch_s+epoch_ms with clock_source quality (uptime/rtc/gnss-nmea/gnss-pps); uptime_ms retained for monotonic ordering",
+    "kinds": {
+      "0x11": {
+        "name": "ENV",
+        "length": 24,
+        "fields_le": [
+          "version:u8",
+          "reserved:u8=0",
+          "sequence:u32",
+          "uptime_ms:u32",
+          "valid:u16",
+          "temp_c100:i16",
+          "rh_x100:u16",
+          "pressure_pa:i32",
+          "baro_temp_c100:i16",
+          "lux_x10:u16"
+        ],
+        "valid_bits": {
+          "temp": 0,
+          "relative_humidity": 1,
+          "pressure": 2,
+          "barometer_temperature": 3,
+          "illuminance": 4
+        }
+      },
+      "0x12": {
+        "name": "POWER",
+        "length": 18,
+        "fields_le": [
+          "version:u8",
+          "reserved:u8=0",
+          "sequence:u32",
+          "uptime_ms:u32",
+          "valid:u16",
+          "vbat_mv:u16",
+          "ibus_ma:i16",
+          "charge_active:u8",
+          "power_good:u8"
+        ],
+        "valid_bits": {
+          "battery_voltage": 0,
+          "input_current": 1,
+          "charge_state": 2,
+          "power_good": 3
+        }
+      },
+      "0x13": {
+        "name": "GNSS",
+        "length": 30,
+        "notes": "v2 layout: version,reserved,epoch16,lat_e7,lon_e7,sats,hdop_x10,fix_valid"
+      },
+      "0x14": {
+        "name": "HEALTH",
+        "length": 31,
+        "notes": "v2 layout: epoch16,vbat_mv,sd_free_kb,fault_count,temp_c100,clock_source,uptime_days"
+      },
+      "0x15": {
+        "name": "TRIG",
+        "length": 21,
+        "notes": "trigger event: audio activity, PIR, bio-window, manual"
+      },
+      "0x16": {
+        "name": "DEPLOY",
+        "length": 50,
+        "notes": "deployment session open/close with position, consent, node id"
+      },
+      "0x20": {
+        "name": "TIME_SYNC",
+        "length": 18,
+        "notes": "epoch push U5->S3"
+      },
+      "0x21": {
+        "name": "CAM_PWR_REQ",
+        "notes": "S3 requests U5 camera rail"
+      },
+      "0x22": {
+        "name": "CAM_PWR_GRANT",
+        "notes": "U5 camera rail state reply"
+      },
+      "0x23": {
+        "name": "IMG_META",
+        "notes": "image object metadata incl consent/deployment"
+      },
+      "0x24": {
+        "name": "IMG_CHUNK",
+        "notes": "chunked transfer: object_id u32, seq u16, count u16, total_len u32, data; in-order reassembly only"
+      },
+      "0x25": {
+        "name": "AUDIO_META",
+        "notes": "audio file metadata incl guano field mirror"
+      },
+      "0x26": {
+        "name": "ACK",
+        "notes": "uplink acknowledgment chain metadata"
+      }
+    },
+    "payload_versions": {
+      "1": "legacy ENV/PWR, uptime only",
+      "2": "extends records with 16-byte epoch block (sequence,uptime_ms,epoch_s,epoch_ms,clock_source)"
+    }
+  },
+  "on_card_log": {
+    "file": "ECV3LOG.BIN",
+    "filesystem": "preformatted FAT12/16/32; firmware never formats or repairs",
+    "file_header": {
+      "bytes": 16,
+      "magic_ascii": "ECOCELLG",
+      "version_offset": 8,
+      "version": 1,
+      "crc": "CRC-16/Modbus over bytes 0..13, stored little-endian at 14"
+    },
+    "record": {
+      "magic_ascii": "ECV3",
+      "header_bytes": 8,
+      "fields_le": [
+        "magic:4 bytes",
+        "version:u8=1",
+        "kind:u8",
+        "payload_length:u16",
+        "payload:payload_length bytes",
+        "crc16:u16"
+      ],
+      "crc": "CRC-16/Modbus over record header and payload",
+      "maximum_payload_bytes": 240,
+      "recovery": "decoder scans for next valid magic+CRC after damaged bytes; never edits input"
+    },
+    "retention": "append-only; no ACK deletion or automatic capacity reclamation",
+    "time_field": "uptime_ms; not UTC and not GNSS-disciplined"
+  },
+  "audio_files": {
+    "format": "WAV PCM 16-bit, 48000 Hz default (16/24/48kHz configurable; up to 96kHz ultrasonic validation-flagged)",
+    "layout": "/audio/YYYYMMDD/HHMMSS.wav, 60-second segmentation",
+    "metadata": "GUANO 1.0 embedded chunk: timestamp+precision, position, temperature, fixed gain, node/firmware/deployment IDs, clock source",
+    "schedule_default": "1 minute every 5 minutes full 24h per UK/NERC ecoacoustics good practice; dawn/dusk bio-windows increase density; acoustic activity triggering extends recording"
+  }
 }

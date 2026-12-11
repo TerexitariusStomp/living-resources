@@ -13,8 +13,7 @@ static void fail(char *error, size_t len, const char *message)
 
 static bool sku_allowed(const char *sku)
 {
-    return sku && (!strcmp(sku, "RAK3172-TE-9-SM-I") ||
-                   !strcmp(sku, "RAK3172-TE-9-SM-NI"));
+    return sku && !strcmp(sku, "RAK3172-T-9-SM-NI");
 }
 
 bool v3_profile_validate(const v3_radio_profile_t *p,
@@ -26,7 +25,7 @@ bool v3_profile_validate(const v3_radio_profile_t *p,
     if (!p->antenna_id || !p->antenna_id[0]) { fail(error, error_len, "missing antenna identity"); return false; }
     if (p->antenna_gain_dbi > 6.0f) { fail(error, error_len, "antenna gain exceeds limit"); return false; }
     if (!p->firmware_image || strcmp(p->firmware_image, "RAK3172-T_latest")) {
-        fail(error, error_len, "wrong RAK3172-T/TE firmware image"); return false;
+        fail(error, error_len, "wrong RAK3172-T firmware image"); return false;
     }
     if (p->max_hz <= p->min_hz) { fail(error, error_len, "invalid radio band"); return false; }
     if (p->mode == V3_LORA_US_DTS) {
