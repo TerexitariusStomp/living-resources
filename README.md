@@ -30,6 +30,20 @@ different product. See `spec/living-resources.md`.
 - Every refusal is a structured value; every emission is logged and
   receipted.
 
+## EcoCell v3 hardware program — current status
+
+The concrete dual-MCU field node (STM32U575 + ESP32-S3, GNSS-disciplined
+ms-class time, science-scheduled acoustic recording, PIR camera-trap
+bursts, capacity-managed storage, LoRa/LoRaWAN seams, edge Wi-Fi upload)
+lives under `hardware/release/v3/` and `firmware/{u5,s3,common}/`.
+
+Honest state: the firmware is compile-verified and host-tested but has
+**never run on silicon** — first-article PCBAs are being ordered for bench
+validation. The hardware is order-ready experimental engineering, not a
+product: 26 release gates remain open and nothing here is offered for
+sale or deployment. See `hardware/release/v3/PRODUCTION-HARDENING-STATE.md`
+for the exact truth of what is proven and what is not.
+
 ## Quickstart
 
 ```bash
